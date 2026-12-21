@@ -5,7 +5,8 @@
     python tools/ball_videos.py rings    out.mp4      a ball escapes 100 spinning rings, "huss" for every ring
 
 --seed N gives a different run. breakout and rings are real bounces: the program tries throws from --seed on until one
-has a good length. plinko is a fair coin flip at every peg, which is what makes the bell curve.
+has a good length. plinko is a fair coin flip at every peg, which is what makes the bell curve (it uses the neatest
+of 40 runs).
 """
 import argparse
 import math
@@ -169,9 +170,16 @@ def thumb(img, cx, cy, s, col):
 # ------------------------------------------------------------------ 1. plinko
 
 def plinko(a):
-    ROWS, N, PX, PY, TOP, FLOOR = 12, 300, 72.0, 45.0, 470.0, 1590.0
+    ROWS, N, PX, PY, TOP, FLOOR = 12, 300, 72.0, 45.0, 490.0, 1612.0
     BR, PR, HOP, T, REL, D = 12.0, 7.0, 15.0, 0.125, 16.0, 24.0
-    cx, grav, rng = W / 2, 3200.0, random.Random(a.seed)
+    cx, grav = W / 2, 3200.0
+
+    def miss(seed):                                                      # how far this run lands from the ideal curve
+        g, c = random.Random(seed), [0] * (ROWS + 1)
+        for _ in range(N):
+            c[sum(g.choice((-0.5, 0.5)) > 0 for _ in range(ROWS))] += 1
+        return sum((v - N * math.comb(ROWS, k) / 2 ** ROWS) ** 2 for k, v in enumerate(c))
+    rng = random.Random(min(range(a.seed, a.seed + 40), key=miss))
     balls, count = [], [0] * (ROWS + 1)
     for i in range(N):
         t0 = 0.35 + REL * (i / N) ** 0.62                            # slow start, then it pours
@@ -225,7 +233,7 @@ def plinko(a):
                 u = t - b["t"]
                 if u < 0.2:
                     v = u / 0.2
-                    pos.append((cx, TOP - PR - BR - 90 * (1 - v * v), b["col"]))
+                    pos.append((cx, TOP - PR - BR - 75 * (1 - v * v), b["col"]))
                 elif u < 0.2 + ROWS * T:
                     r, v = divmod((u - 0.2) / T, 1.0)
                     r = int(r)
