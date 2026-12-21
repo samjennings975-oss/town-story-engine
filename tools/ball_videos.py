@@ -14,6 +14,7 @@ import math
 import os
 import random
 import subprocess
+import sys
 import tempfile
 import wave
 
@@ -21,6 +22,9 @@ import cv2
 import numpy as np
 
 import ball_escape as K
+sys.path[:0] = [K.ROOT, os.path.join(K.ROOT, "audio_tools")]
+import make_voice  # noqa: E402
+import settings  # noqa: E402
 from ball_escape import BG, FPS, H, W, circle, hue, stamp
 
 SR = 44100
@@ -41,17 +45,16 @@ def label(text, size, color, maxw=940):
 _tts = None
 
 
-def say(text, voice="am_puck", speed=1.05, phonemes=False):
-    """Kokoro speech as float samples at SR, silence trimmed, peak 1."""
+def say(text):
+    """The narrator (voice and speed from settings.json) as float samples at SR, peak 1."""
     global _tts
     if _tts is None:
         from kokoro_onnx import Kokoro
         d = os.path.join(os.path.expanduser("~"), ".cache", "kokoro")
         _tts = Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
-    s, sr = _tts.create(text, voice=voice, speed=speed, lang="en-us", is_phonemes=phonemes)
-    s = np.asarray(s, np.float32)
-    on = np.where(np.abs(s) > 0.015 * np.abs(s).max())[0]
-    return pitch(s[on[0]:on[-1]] / np.abs(s).max(), sr / SR)
+    v = settings.load()["voice"]
+    s, sr = make_voice.kokoro_sentences(_tts, text, v["kokoro_voice"], v["speed"], v["pause"])
+    return pitch(s / np.abs(s).max(), sr / SR)
 
 
 def pitch(s, k):
@@ -501,7 +504,7 @@ def rings(a):
     pops = [e for e in ev if e[1] == "pop"]
     print("seed %d: 100 rings in %.1f s, %d bounces, %.1f s" % (seed, end, len(ev) - 100, dur), flush=True)
     mix = Mix(dur)
-    mix.add(0.0, say("Will the ball get through one hundred rings in fifty seconds?", speed=1.15), 0.8, True)
+    mix.add(0.0, say("Will the ball get through one hundred rings in fifty seconds?"), 0.8, True)
     short = [fart(k, 0.17 + 0.02 * (k % 4), 105 + 9 * k) for k in range(8)]
     long = [fart(20 + k, 0.42 + 0.09 * k, 88 + 10 * k) for k in range(4)]
     free, chain, last = 0.0, 0, -9.0
@@ -665,7 +668,7 @@ def sphere(a):
     dur = len(fr) / FPS
     print("seed %d: first hit %.1f s, %d balls at %.1f s, %.1f s" % (seed, first, FULL, boom, dur), flush=True)
     mix = Mix(dur)
-    mix.add(0.0, say("These balls duplicate every time they touch!", speed=1.15), 0.8, True)
+    mix.add(0.0, say("These balls duplicate every time they touch!"), 0.8, True)
     mix.add(boom + 0.8, say("Five hundred balls!"), 0.8, True)
     last = -1.0
     for t, kind, n in ev:
