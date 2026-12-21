@@ -716,6 +716,7 @@ def turkey(loc=(0, 0, 0), yaw=0.0, scale=1.0, style="turkey"):
     """Blocky Roblox-style turkey, faces +y at yaw 0, ~3.6 studs tall (a kid-sized character). Root empty."""
     root = bpy.data.objects.new("turkey", None)
     bpy.context.scene.collection.objects.link(root)
+    style, _, extra = str(style).partition(":")             # "pigeon:hat" = wearing the mayor's top hat
     if style == "pigeon":                                   # grey pigeon: same build, no fan, pink feet
         brown, dark = mat("pg_body", "#8c94a3", 0.7), mat("pg_dark", "#5d6573", 0.7)
     else:
@@ -728,7 +729,14 @@ def turkey(loc=(0, 0, 0), yaw=0.0, scale=1.0, style="turkey"):
     B.box((0, 0.95, 2.75), (0.7, 0.7, 1.2), brown)                 # neck
     B.box((0, 1.1, 3.45), (0.85, 0.85, 0.8), dark)                 # head
     B.box((0, 1.65, 3.4), (0.3, 0.45, 0.25), orange)               # beak
-    B.box((0, 1.6, 3.05), (0.22, 0.2, 0.55), red)                  # wattle
+    if style == "pigeon":
+        B.box((0, 0.95, 2.62), (0.78, 0.78, 0.4), mat("pg_neck", "#3f9c86", 0.4))   # shiny green neck band
+    else:
+        B.box((0, 1.6, 3.05), (0.22, 0.2, 0.55), red)              # wattle
+    if extra == "hat":
+        B.box((0, 1.05, 3.9), (1.35, 1.35, 0.12), blk)             # brim
+        B.box((0, 1.05, 4.1), (0.92, 0.92, 0.28), mat("pg_hatband", "#22b8c4", 0.5))
+        B.box((0, 1.05, 4.6), (0.9, 0.9, 0.75), blk)
     for sx in (-1, 1):
         B.box((sx * 0.3, 1.5, 3.62), (0.2, 0.06, 0.2), white)      # eyes
         B.box((sx * 0.3, 1.53, 3.62), (0.1, 0.04, 0.12), blk)
