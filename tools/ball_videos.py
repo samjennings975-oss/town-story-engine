@@ -2,7 +2,8 @@
 
     python tools/ball_videos.py plinko   out.mp4      balls drop through pegs and pile up into a bell curve
     python tools/ball_videos.py breakout out.mp4      a ball smashes through three brick walls before time runs out
-    python tools/ball_videos.py rings    out.mp4      a ball escapes 100 spinning rings, "huss" for every ring
+    python tools/ball_videos.py rings    out.mp4      a ball escapes 100 spinning rings in 50 s, a fart for every ring
+    python tools/ball_videos.py sphere   out.mp4      3D: balls in a glass sphere duplicate every time they touch
 
 --seed N gives a different run. breakout and rings are real bounces: the program tries throws from --seed on until one
 has a good length. plinko is a fair coin flip at every peg, which is what makes the bell curve (it uses the neatest
@@ -70,6 +71,24 @@ def noise(length, decay, smooth=1, seed=0):
     if smooth > 1:
         s = np.convolve(s, np.ones(smooth) / smooth, "same") * math.sqrt(smooth)
     return (s * np.exp(-decay * np.arange(len(s)) / SR)).astype(np.float32)
+
+
+def fart(seed, length, f0):
+    """A raspberry: a low flapping buzz that wobbles, sags and sputters out. Made from scratch, no recording."""
+    g = np.random.default_rng(seed)
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    wob = np.interp(t, np.linspace(0, length, 9), g.uniform(0.82, 1.2, 9))
+    f = f0 * wob * np.interp(t, [0, length * 0.15, length], [0.8, 1.15, 0.7 if seed % 3 else 1.35])
+    ph = np.cumsum(f) / SR
+    beat = g.uniform(0.55, 1.0, int(ph[-1]) + 2)[ph.astype(int)]                # every flap a bit different
+    u = ph % 1
+    s = beat * (np.exp(-u * 13) - 0.35 * np.exp(-((u - 0.45) / 0.12) ** 2)) + 0.22 * g.normal(0, 1, n) * np.exp(-u * 4)
+    s = s - np.convolve(s, np.ones(420) / 420, "same")                         # no rumble
+    s = np.convolve(s, np.hanning(14) / np.hanning(14).sum(), "same")           # soft, not fizzy
+    s = s + 9 * np.diff(s, prepend=0)                                          # brighter, so phone speakers play it
+    s *= np.minimum(1, t / 0.012) * np.minimum(1, (length - t) / (0.25 * length)) ** 0.8
+    return np.tanh(2.2 * s / np.abs(s).max()).astype(np.float32)
 
 
 def scale(k):
@@ -422,7 +441,7 @@ def breakout(a):
 
 # ------------------------------------------------------------------ 3. 100 rings
 
-RCX, RCY, R0, GAPR, RBR, RINGS = 540.0, 1000.0, 215.0, 26.0, 24.0, 100
+RCX, RCY, R0, GAPR, RBR, RINGS, CLOCK = 540.0, 1040.0, 215.0, 26.0, 24.0, 100, 50.0
 
 
 def ring_gap(k):
@@ -474,7 +493,7 @@ def sim_rings(seed, longest=60.0):
 def rings(a):
     for seed in range(a.seed, a.seed + 3000):
         fr, ev, end, ang = sim_rings(seed)
-        if end and 38 < end < 50:
+        if end and CLOCK - 1.2 < end < CLOCK - 0.3:
             break
     else:
         raise SystemExit("no good run found")
@@ -482,23 +501,23 @@ def rings(a):
     pops = [e for e in ev if e[1] == "pop"]
     print("seed %d: 100 rings in %.1f s, %d bounces, %.1f s" % (seed, end, len(ev) - 100, dur), flush=True)
     mix = Mix(dur)
-    mix.add(0.0, say("Will the ball get through one hundred rings?", speed=1.15), 0.8, True)
-    huss = [say("hˈʌs!", v, 1.0, True)[:int(0.34 * SR)] for v in ("am_puck", "am_adam")]
-    for h in huss:
-        h[-2500:] *= np.linspace(1, 0, 2500)
+    mix.add(0.0, say("Will the ball get through one hundred rings in fifty seconds?", speed=1.15), 0.8, True)
+    short = [fart(k, 0.17 + 0.02 * (k % 4), 105 + 9 * k) for k in range(8)]
+    long = [fart(20 + k, 0.42 + 0.09 * k, 88 + 10 * k) for k in range(4)]
     free, chain, last = 0.0, 0, -9.0
-    for i, e in enumerate(pops):                                        # a run of rings: huss huss huss, going up
+    for i, e in enumerate(pops):                                        # a run of rings = a run of farts, going up
         chain = chain + 1 if e[0] - last < 0.45 else 0
         last = e[0]
         t = max(e[0], free)
-        s = pitch(huss[i % 2], 0.95 * 2 ** (min(chain, 12) / 12))
-        mix.add(t, s, 0.62)
-        free = t + 0.12
-        alone = chain == 0 and (i + 1 == len(pops) or pops[i + 1][0] - e[0] > 0.3)
-        if alone:
-            mix.add(t + 0.17, pitch(huss[(i + 1) % 2], 1.06), 0.62)
-            free = t + 0.29
-        mix.add(e[0], tone([scale(3 + min(chain, 11))], 0.3, 12), 0.06)
+        ends = i + 1 == len(pops) or pops[i + 1][0] - e[0] > 0.4         # the last of a run gets a long one
+        if ends:
+            mix.add(t, long[i % 4], 0.6)
+        else:
+            mix.add(t, pitch(short[i % 8], 0.9 * 2 ** (min(chain, 12) / 14)), 0.55)
+        free = t + 0.13
+    for k in range(10):
+        if CLOCK - 10 + k < end:
+            mix.add(CLOCK - 10 + k, tone([660 if k < 5 else 880], 0.12, 25), 0.10 if k < 5 else 0.18)
     step = 0
     for e in ev:
         step = 0 if e[1] == "pop" else step + 1
@@ -507,10 +526,12 @@ def rings(a):
     for k in range(8):
         mix.add(end + 0.07 * k, tone([scale(5 + k)], 1.6, 3), 0.15)
     mix.add(end, noise(0.9, 5, 8), 0.2)
-    mix.add(end + 0.45, say("It did it! One hundred rings!"), 0.8, True)
+    mix.add(end + 0.1, fart(50, 1.1, 74), 0.7)
+    mix.add(end + 0.95, say("It did it!"), 0.8, True)
     t1, t2 = label("WILL THE BALL GET", 80, WHITE), label("THROUGH 100 RINGS?", 86, hue(0.14))
     won = label("100 RINGS BROKEN!", 100, hue(0.36))
-    left = {k: label("%d / 100" % k, 84, hue(0.02 + 0.34 * k / 100, 0.6)) for k in range(RINGS + 1)}
+    left = {k: label("%d/100" % k, 88, hue(0.02 + 0.34 * k / 100, 0.6, 0.75)) for k in range(RINGS + 1)}
+    clock = {k: label("%04.1f" % (k / 10), 104, WHITE if k > 100 else (80, 70, 240)) for k in range(int(CLOCK * 10) + 1)}
 
     def frames():
         tr, sp, i, bump, fly, burst = Trail(), Sparks(), 0, 0.0, [], False
@@ -541,6 +562,12 @@ def rings(a):
                     a0 = ang[q[0]] + 0.75 * t
                     arc(img, RCX, RCY, q[1] + 60 * (1 - q[2]), a0 + 0.5, a0 + 5.78, hue(q[0] * 0.031, 0.3, q[2]), max(1, int(12 * q[2])))
             fly = [q for q in fly if q[2] > 0]
+            lab = left[cur]
+            if bump > 0.05:
+                z = 1 + 0.18 * bump
+                lab = (cv2.resize(lab[0], None, fx=z, fy=z), cv2.resize(lab[1], None, fx=z, fy=z)[..., None])
+                bump *= 0.82
+            stamp(img, lab, RCX, RCY)
             col = hue(0.14 + cur * 0.031, 0.35)
             tr.step(img, x, y, RBR, col)
             if cur == RINGS and not burst:
@@ -548,27 +575,214 @@ def rings(a):
                 sp.burst(x, y, 220, None, 1200, 1.6)
             sp.draw(img)
             ball(img, x, y, RBR, col)
-            cv2.rectangle(img, (0, 0), (W, 400), BG, -1)               # clear strips so the words are easy to read
-            cv2.rectangle(img, (0, 1600), (W, H), BG, -1)
+            cv2.rectangle(img, (0, 0), (W, 480), BG, -1)               # a clear strip so the words are easy to read
             if cur < RINGS:
-                stamp(img, t1, W / 2, 225)
-                stamp(img, t2, W / 2, 325)
+                stamp(img, t1, W / 2, 180)
+                stamp(img, t2, W / 2, 280)
             else:
-                stamp(img, won, W / 2, 275)
-            lab = left[cur]
-            if bump > 0.05:
-                z = 1 + 0.18 * bump
-                lab = (cv2.resize(lab[0], None, fx=z, fy=z), cv2.resize(lab[1], None, fx=z, fy=z)[..., None])
-                bump *= 0.82
-            stamp(img, lab, W / 2, 1665)
+                stamp(img, won, W / 2, 230)
+            stamp(img, clock[max(0, int(math.ceil((CLOCK - (t if end > t else end)) * 10 - 1e-6)))], W / 2, 405)
+            yield img
+    encode(frames(), mix, a.out)
+
+
+# ------------------------------------------------------------------ 4. duplicating balls in a 3D glass sphere
+
+SBR, FULL, AGAIN = 0.088, 500, 1.15                                     # ball size (sphere = 1), how many, rest time
+
+
+def sim_sphere(seed, longest=45.0):
+    from scipy.spatial import cKDTree
+    g = np.random.default_rng(seed)
+    P = np.array([[-0.62, 0.25, 0.1], [0.62, 0.3, -0.1]]) + g.uniform(-0.05, 0.05, (2, 3))
+    V = np.array([[1.1, 0.35, -0.15], [-1.1, 0.3, 0.15]])
+    col, rest, born = [0.0, 0.55], np.zeros(2), [-9.0, -9.0]
+    t, dt, fr, ev, boom = 0.0, 1.0 / FPS / 4, [], [], None
+    while t < longest and (boom is None or t < boom + 2.8):
+        for _ in range(4):
+            t += dt
+            V[:, 1] -= 1.5 * dt
+            P += V * dt
+            if boom is not None:
+                continue
+            d = np.linalg.norm(P, axis=1)
+            o = np.where(d > 1 - SBR)[0]
+            if len(o):
+                n = P[o] / d[o, None]
+                vn = (V[o] * n).sum(1)
+                hit = vn > 0
+                V[o[hit]] -= 2 * vn[hit, None] * n[hit]
+                P[o] = n * (1 - SBR)
+                if len(P) < 12:
+                    ev += [(t, "wall", len(P))] * int(hit.sum() > 0)
+            new = []
+            for i, j in cKDTree(P).query_pairs(2 * SBR):
+                n = P[j] - P[i]
+                dist = np.linalg.norm(n) or 1e-6
+                n = n / dist
+                push = n * (2 * SBR - dist) / 2
+                P[i] -= push
+                P[j] += push
+                vn = (V[i] - V[j]) @ n
+                if vn <= 0:
+                    continue
+                V[i] -= vn * n
+                V[j] += vn * n
+                if rest[i] <= t and rest[j] <= t and len(P) + len(new) < FULL:
+                    side = np.cross(n, g.normal(0, 1, 3))
+                    side /= np.linalg.norm(side) or 1
+                    c = (P[i] + P[j]) / 2 + side * SBR * 1.6
+                    if np.linalg.norm(c) > 1 - SBR:
+                        c = (P[i] + P[j]) / 2 - side * SBR * 1.6
+                        side = -side
+                    new.append((c, side * 1.2, (col[i] + 0.17) % 1))
+                    rest[i] = rest[j] = t + AGAIN * g.uniform(0.8, 1.2)
+            for c, v, h in new:
+                P, V = np.vstack([P, c]), np.vstack([V, v])
+                rest = np.append(rest, t + AGAIN * g.uniform(0.8, 1.2))
+                col.append(h)
+                born.append(t)
+                ev.append((t, "dup", len(P)))
+            sp = np.linalg.norm(V, axis=1)
+            V *= (np.clip(sp, 0.9, 2.3) / np.maximum(sp, 1e-6))[:, None]
+            if len(P) >= FULL:
+                boom = t + 0.0
+                V = P / np.linalg.norm(P, axis=1)[:, None] * g.uniform(1.5, 4.5, (len(P), 1)) + g.normal(0, 0.4, P.shape)
+                V[:, 1] += 1.0
+        fr.append((t, P.astype(np.float32).copy(), len(P)))
+    return fr, ev, boom, col, born
+
+
+def sphere(a):
+    for seed in range(a.seed, a.seed + 200):
+        fr, ev, boom, col, born = sim_sphere(seed)
+        first = next((e[0] for e in ev if e[1] == "dup"), 99)
+        hits = [0.0] + [e[0] for e in ev if e[1] == "dup"]
+        if boom and 22 < boom < 34 and max(b - c for b, c in zip(hits[1:], hits)) < 2.6:     # never a dull wait
+            break
+    else:
+        raise SystemExit("no good run found")
+    dur = len(fr) / FPS
+    print("seed %d: first hit %.1f s, %d balls at %.1f s, %.1f s" % (seed, first, FULL, boom, dur), flush=True)
+    mix = Mix(dur)
+    mix.add(0.0, say("These balls duplicate every time they touch!", speed=1.15), 0.8, True)
+    mix.add(boom + 0.8, say("Five hundred balls!"), 0.8, True)
+    last = -1.0
+    for t, kind, n in ev:
+        if kind == "wall":
+            mix.add(t, tone([scale(2)], 0.25, 18), 0.06)
+        elif t - last > 0.035:
+            last = t
+            k = min(15, int(math.log2(n) * 1.8))
+            mix.add(t, pitch(tone([scale(k)], 0.4, 13), 1 + 0.02 * (n % 5)), 0.2 if n < 40 else 0.11)
+    mix.add(boom, noise(1.4, 4, 10), 0.4)
+    mix.add(boom, tone([48, 70], 1.0, 5), 0.4)
+    mix.add(boom, noise(0.8, 9, 1, 2), 0.12)                             # glass
+    for k in range(7):
+        mix.add(boom + 0.07 * k, tone([scale(7 + k)], 1.4, 4), 0.12)
+
+    CXS, CYS, CAM, F = 540.0, 1010.0, 4.2, 455.0 * math.sqrt(4.2 ** 2 - 1)
+    yy, xx = np.mgrid[0:H // 2, 0:W // 2].astype(np.float32)
+    rho = np.hypot(xx * 2 - CXS, yy * 2 - CYS) / 455.0
+    rim = np.where(rho < 1, 0.10 + 0.55 * np.clip(rho, 0, 1) ** 9, 0.42 * np.exp(-(rho - 1) * 16))
+    glass = cv2.resize((rim[..., None] * np.array((235, 170, 110), np.float32)).astype(np.uint8), (W, H))
+    shine = np.exp(-(((xx * 2 - 385) * 0.8 + (yy * 2 - 720) * 0.6) / 95) ** 2 - ((-(xx * 2 - 385) * 0.6 + (yy * 2 - 720) * 0.8) / 34) ** 2)
+    shine = cv2.resize((shine[..., None] * np.array((120, 115, 110), np.float32)).astype(np.uint8), (W, H))
+    cache = {}
+
+    def sprite(r, h, q):
+        """A lit 3D ball: r pixels, colour h (0..23), depth shade q (0 far .. 7 near) -> premultiplied BGR, 255 - alpha."""
+        if (r, h, q) not in cache:
+            v, u = np.mgrid[-r - 1:r + 2, -r - 1:r + 2].astype(np.float32) / r
+            d2 = u * u + v * v
+            z = np.sqrt(np.clip(1 - d2, 0, 1))
+            lam = np.clip(-0.48 * u - 0.62 * v + 0.62 * z, 0, 1)
+            spec = np.clip(-0.36 * u - 0.46 * v + 0.81 * z, 0, 1) ** 40
+            c = np.array(hue(h / 24, 0.72), np.float32)
+            rgb = c * (0.30 + 0.80 * lam + 0.18 * (1 - z) ** 3)[..., None] + 235 * spec[..., None]
+            k = 0.42 + 0.58 * q / 7
+            rgb = np.clip(rgb, 0, 255) * k + np.array(BG, np.float32) * (1 - k)
+            al = np.clip((1 - np.sqrt(d2)) * r + 0.5, 0, 1)[..., None]
+            cache[(r, h, q)] = ((rgb * al).astype(np.uint8), (255 - al * 255).astype(np.uint16))
+        return cache[(r, h, q)]
+
+    circ = np.linspace(0, 6.28318, 73)
+    wires = [np.stack([np.cos(circ) * math.cos(m), np.sin(circ), np.cos(circ) * math.sin(m)], 1) for m in np.arange(6) * math.pi / 6]
+    wires += [np.stack([np.cos(circ) * math.cos(b), np.full(73, math.sin(b)), np.sin(circ) * math.cos(b)], 1) for b in (-0.9, -0.45, 0, 0.45, 0.9)]
+    t1, t2 = label("BALLS DUPLICATE", 90, WHITE), label("every time they touch", 66, hue(0.14))
+    w1, w2 = label("%d BALLS!" % FULL, 124, hue(0.36)), label("the sphere exploded", 60, WHITE)
+
+    def frames():
+        sp, rng, shake, burst, nums = Sparks(), random.Random(2), 0.0, False, {}
+        for t, P, n in fr:
+            yaw, tilt = 0.32 * t, 0.26 + 0.08 * math.sin(t * 0.5)
+            cy, sy, ct, st = math.cos(yaw), math.sin(yaw), math.cos(tilt), math.sin(tilt)
+            M = np.array([[cy, 0, sy], [sy * st, ct, -cy * st], [-sy * ct, st, cy * ct]], np.float32)
+            img = np.full((H, W, 3), BG, np.uint8)
+            front = None
+            if t < boom:
+                cv2.add(img, glass, img)
+                front = shine.copy()
+                for w in wires:
+                    q = w @ M.T
+                    s = F / (CAM - q[:, 2])
+                    xy = (np.stack([CXS + q[:, 0] * s, CYS - q[:, 1] * s], 1) * 16).astype(np.int32)
+                    for lay, c, mask in ((img, (92, 66, 52), q[:, 2] < 0.05), (front, (70, 56, 46), q[:, 2] > -0.05)):
+                        for run in np.split(np.arange(73), np.where(np.diff(mask.astype(int)))[0] + 1):
+                            if mask[run[0]] and len(run) > 1:
+                                cv2.polylines(lay, [xy[run]], False, c, 3, cv2.LINE_AA, 4)
+            q = P @ M.T
+            dep = CAM - q[:, 2]
+            for i in np.argsort(-dep):
+                if dep[i] < 1.0:
+                    continue
+                s = F / dep[i]
+                grow = min(1.0, 0.35 + (t - born[i]) / 0.16)
+                r = max(3, int(round(SBR * s * grow)))
+                x, y = int(CXS + q[i, 0] * s), int(CYS - q[i, 1] * s)
+                x0, y0 = x - r - 1, y - r - 1
+                m = 2 * r + 3
+                if x0 >= W or y0 >= H or x0 + m <= 0 or y0 + m <= 0:
+                    continue
+                rgb, inv = sprite(r, int(col[i] * 24) % 24, int(np.clip((q[i, 2] + 1) * 3.99, 0, 7)))
+                u0, v0, u1, v1 = max(0, -x0), max(0, -y0), min(m, W - x0), min(m, H - y0)
+                roi = img[y0 + v0:y0 + v1, x0 + u0:x0 + u1]
+                roi[:] = (roi * inv[v0:v1, u0:u1] // 255).astype(np.uint8) + rgb[v0:v1, u0:u1]
+                if n < 120 and 0 <= t - born[i] < 0.13:                  # a white flash where a new ball appears
+                    k = (t - born[i]) / 0.13
+                    circle(img, x, y, r * (1.1 + 1.5 * k), WHITE, max(1, int(9 * (1 - k))))
+            if front is not None:
+                cv2.add(img, front, img)
+            if t >= boom and not burst:
+                burst, shake = True, 34.0
+                for k in range(170):
+                    an = rng.uniform(0, 6.283)
+                    sp.burst(CXS + 455 * math.cos(an), CYS + 455 * math.sin(an), 1, (250, 225, 200), 1300, 1.3, 12)
+            sp.draw(img)
+            if burst and t - boom < 0.25:
+                img = cv2.addWeighted(img, 1, np.full_like(img, 255), 0.75 * (1 - (t - boom) / 0.25), 0)
+            if shake > 0.6:
+                img = cv2.warpAffine(img, np.float32([[1, 0, rng.uniform(-shake, shake)], [0, 1, rng.uniform(-shake, shake)]]),
+                                     (W, H), borderValue=BG)
+                shake *= 0.88
+            if t < boom:
+                stamp(img, t1, W / 2, 240)
+                stamp(img, t2, W / 2, 335)
+                if n not in nums:
+                    nums[n] = label(str(n), 130, WHITE)
+                stamp(img, nums[n], W / 2, 455)
+            else:
+                img[170:440] = img[170:440] // 5 * 2                      # darker behind the words
+                stamp(img, w1, W / 2, 260)
+                stamp(img, w2, W / 2, 375)
             yield img
     encode(frames(), mix, a.out)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["plinko", "breakout", "rings"])
+    ap.add_argument("kind", choices=["plinko", "breakout", "rings", "sphere"])
     ap.add_argument("out")
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
-    dict(plinko=plinko, breakout=breakout, rings=rings)[args.kind](args)
+    dict(plinko=plinko, breakout=breakout, rings=rings, sphere=sphere)[args.kind](args)
