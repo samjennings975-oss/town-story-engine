@@ -186,18 +186,23 @@ def captions(fdir, data):
     if not caps and not flashes:
         return
     fps = data["fps"]
-    for f in sorted(glob.glob(os.path.join(fdir, "*.png"))):
+
+    def one(f):
         t = (int(os.path.basename(f)[:-4]) - 1) / fps
         live = [c for c in caps if c[0] <= t + 1e-6 < c[1]]
         fa, fcol = _flash_alpha(flashes, t)
         if not live and fa <= 0:
-            continue
+            return
         img = Image.open(f).convert("RGBA")
         if fa > 0:
             img = Image.blend(img, Image.new("RGBA", img.size, fcol + (255,)), min(1.0, fa))
         if live:
             _draw_caps(img, live, t, fps)
-        img.convert("RGB").save(f)
+        img.convert("RGB").save(f, compress_level=1)     # working file: fast to write matters more than small
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max(1, (os.cpu_count() or 2) - 1)) as ex:
+        list(ex.map(one, sorted(glob.glob(os.path.join(fdir, "*.png")))))
 
 
 def sheet(fdir, out, fps, per=None, cols=6, w=180):
