@@ -80,7 +80,8 @@ def main():
     if os.path.isdir(fdir) and not args.frames:
         for f in glob.glob(os.path.join(fdir, "*.png")):
             os.remove(f)
-    cmd = [blender_exe(), "-b", "--python", os.path.join(HERE, "render", "blender_render.py"), "--", bake, fdir,
+    gpu = _settings().load().get("gpu_backend")      # settings.json "gpu_backend": "opengl" (some laptops need it)
+    cmd = [blender_exe()] + (["--gpu-backend", gpu] if gpu else []) + ["-b", "--python", os.path.join(HERE, "render", "blender_render.py"), "--", bake, fdir,
            "--res", args.res, "--samples", str(args.samples), "--blur", str(args.blur), "--dof", str(args.dof)]
     if args.frames:
         cmd += ["--frames", args.frames]

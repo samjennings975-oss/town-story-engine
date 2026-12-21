@@ -995,6 +995,11 @@
     "verb:run",
     "prop:finish_ribbon"
    ]
-  }
- ]
+  },
+    {"words": ["fish", "fishes"], "need": ["creature:fish", "held:fish", "held:fish_blue", "held:fish_pink"]},
+    {"words": ["river", "riverbank"], "need": ["set:river", "set:underwater"]},
+    {"words": ["rod", "rods"], "need": ["held:fishing_rod", "held:fishing_rod_backwards"]},
+    {"words": ["water", "underwater"], "need": ["set:river", "set:underwater"]},
+    {"words": ["hat"], "need": ["held:top_hat", "prop:top_hat"]}
+  ]
 }

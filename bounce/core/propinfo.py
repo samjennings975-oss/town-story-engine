@@ -70,6 +70,13 @@ PROPS = {
     "map_stack":    dict(size=(2.6, 2.0, 9.8)),
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
+    # the fish town (2026-12-21)
+    "fishing_rod":  dict(size=(0.6, 6.0, 3.4), hand=True, grip=(0.0, 0.0, -1.75)),
+    "fishing_rod_backwards": dict(size=(0.6, 6.0, 3.4), hand=True, grip=(0.0, 0.0, -1.75)),
+    "fish":         dict(size=(1.9, 0.7, 1.3), hand=True),
+    "fish_blue":    dict(size=(1.9, 0.7, 1.3), hand=True),
+    "fish_pink":    dict(size=(1.9, 0.7, 1.3), hand=True),
+    "top_hat":      dict(size=(2.1, 2.1, 1.4), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}

@@ -80,9 +80,9 @@ class Kit:
                 bm.faces.new((a, b, c, d))
         return self._ob(bm, color, loc, rot, rough, emit, 0.0, True)
 
-    def sphere(self, r, loc, color, scale=(1, 1, 1), rough=0.5, emit=0.0):
+    def sphere(self, r, loc, color, scale=(1, 1, 1), rough=0.5, emit=0.0, segs=20):
         bm = bmesh.new()
-        bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=r)
+        bmesh.ops.create_uvsphere(bm, u_segments=segs, v_segments=segs * 3 // 5, radius=r)
         bmesh.ops.scale(bm, vec=scale, verts=bm.verts)
         return self._ob(bm, color, loc, (0, 0, 0), rough, emit, 0.0, True)
 
@@ -348,6 +348,60 @@ def pool_noodle(k):
     k.cyl(0.12, 5.02, (0, 1.9, 0.32), "#be185d", rot=(90, 0, 0), sides=10, bevel=0.0)   # hollow core
 
 
+def _rod(k, d):
+    """Fishing rod held at the origin; d = 1: tip away from the holder, d = -1: held backwards (tip over the shoulder)."""
+    c, s = math.cos(math.radians(32)), math.sin(math.radians(32))
+    at = lambda u: (0, d * u * c, u * s)                                         # noqa: E731  point along the rod
+    tilt = (-(90 - 32) * d, 0, 0)
+    k.cyl(0.15, 1.7, at(0.1), "#7c4a24", rot=tilt, sides=12)                     # cork handle
+    k.cyl(0.085, 5.6, at(3.2), "#ef4444", rot=tilt, r2=0.035, sides=10, bevel=0.0)
+    k.cyl(0.3, 0.28, (0, at(0.7)[1], at(0.7)[2] - 0.3), "#cbd5e1", rot=(0, 90, 0), sides=16)   # reel
+    _x, ty, tz = at(6.0)
+    drop = 6.2 if d > 0 else 2.6
+    k.cyl(0.025, drop, (0, ty, tz - drop / 2), "#f8fafc", sides=6, bevel=0.0)    # line
+    if d > 0:
+        k.sphere(0.26, (0, ty, tz - drop), "#ef4444")                             # float
+        k.sphere(0.2, (0, ty, tz - drop + 0.2), "#ffffff")
+    else:
+        k.torus(0.2, 0.05, (0, ty, tz - drop - 0.2), "#cbd5e1", rot=(90, 0, 0), seg=16, ring=6)   # hook, in the air
+
+
+def fishing_rod(k):
+    _rod(k, 1)
+
+
+def fishing_rod_backwards(k):
+    _rod(k, -1)
+
+
+def _hand_fish(k, body, fin):
+    """A palm-sized cartoon fish seen from the side (nose toward +x)."""
+    for sy in (-1, 1):
+        k.sphere(0.17, (0.52, sy * 0.24, 0.72), "#ffffff", scale=(1, 0.6, 1), rough=0.2)
+        k.sphere(0.09, (0.56, sy * 0.33, 0.72), "#111111", scale=(1, 0.5, 1), rough=0.2)
+    k.sphere(0.6, (0.1, 0, 0.6), body, scale=(1.35, 0.5, 0.85), rough=0.3)
+    k.box((0.55, 0.12, 0.55), (-0.85, 0, 0.6), fin, rot=(0, 45, 0), bevel=0.05)
+    k.box((0.6, 0.1, 0.3), (0.05, 0, 1.12), fin, bevel=0.04)
+
+
+def fish(k):
+    _hand_fish(k, "#ff8a1f", "#ffd23f")
+
+
+def fish_blue(k):
+    _hand_fish(k, "#2f7df0", "#7dd3fc")
+
+
+def fish_pink(k):
+    _hand_fish(k, "#f25aa3", "#c084fc")
+
+
+def top_hat(k):
+    k.cyl(1.05, 0.14, (0, 0, 0.07), "#17181d", sides=28)
+    k.cyl(0.68, 1.3, (0, 0, 0.75), "#17181d", sides=28)
+    k.cyl(0.7, 0.26, (0, 0, 0.3), "#22d3ee", sides=28, bevel=0.0)
+
+
 def oven_mitt(k):
     k.box((0.75, 0.6, 1.0), (0, 0, 0.5), "#ef4444", rough=0.9, bevel=0.22)
     k.box((0.3, 0.45, 0.55), (0.42, 0.05, 0.62), "#ef4444", rot=(0, 25, 0), rough=0.9, bevel=0.12)  # thumb
@@ -611,7 +665,8 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
+    "fishing_rod fishing_rod_backwards fish fish_blue fish_pink top_hat").split()}
 
 
 def build(name, parent=None):

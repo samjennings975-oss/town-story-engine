@@ -89,6 +89,15 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
     ambient=dict(color="#b48ad8", strength=0.55),
     sky=[(0.0, "#ffcf8a"), (0.05, "#ff9a62"), (0.2, "#e2607a"), (0.55, "#6a4aa8"), (1.0, "#2d2a6e")],
     clouds=[(0.5, "#d9879a"), (0.75, "#ffd2a8")])
+LOOKS["underwater"] = dict(    # the river bed: everything sinks into blue, soft light from above
+    exposure=0.15, sat=1.1, contrast=0.04, lift=(0.0, 0.01, 0.03),
+    bloom=0.5, bloom_threshold=0.85, bloom_size=0.6,
+    haze=dict(color="#1f86c4", start=16.0, scale=26.0, max=0.92),
+    dof=((18.0, 0.0), (10.0, 3.0), (5.5, 6.0)),
+    sun=dict(energy=2.2, elev=70.0, az=-30.0, color="#c8f2ff", angle=6.0),
+    ambient=dict(color="#7fc4f0", strength=0.75),
+    sky=[(0.0, "#1f86c4"), (0.3, "#3fb0e6"), (1.0, "#b5ecff")],
+    clouds=[(0.5, "#3fb0e6"), (0.75, "#8fdcff")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -1228,9 +1237,13 @@ def _sign(p, fps):
     rim = box("sign_rim", (0, -0.03, 0), (w + 0.3, 0.2, 1.7 * sz + 0.3), emit_mat("sign_rim", p.get("color", "#facc15"), 1.5),
               bevel=0.4)
     rim.parent = root
-    t = sets_school.text(txt, (0, 0.2, -0.45 * sz), 1.15 * sz, "#ffffff", emit=2.5)
+    t = sets_school.text(txt, (0, 0.2, 0.0), 1.15 * sz, "#ffffff", emit=2.5)
     t.parent = root
     root.location = (x, y, z)
+    root.rotation_euler = (0, 0, math.radians(p.get("yaw", 0)))
+    for (tt, px, py) in p.get("path", []):                       # "follow": the sign travels with its actor
+        root.location = (px, py, z)
+        root.keyframe_insert("location", frame=int(round(tt * fps)) + 1)
     s0 = p.get("show", 0.0)
     for (tt, sc) in ((max(0.0, s0 - 0.01), 0.001), (s0, 0.2), (s0 + 0.12, 1.2), (s0 + 0.22, 1.0)):
         root.scale = (sc, sc, sc)
@@ -1293,6 +1306,17 @@ def prop(p, fps=24):
                     w.rotation_euler = (0, math.radians(-sx * (30 + 25 * math.sin(i / fps * 2 * math.pi * rate))),
                                         math.radians(sx * 10))           # V-shaped, beating around 30 deg up
                     w.keyframe_insert("rotation_euler", frame=i + 1)
+        fishy = [o for o in _all_children(r) if o.name.startswith(("fishtail", "fishjaw"))]
+        if fishy and p.get("path"):           # fish: the tail always wags, the jaw flaps while it talks
+            for i in range(int(p["path"][-1][0] * fps) + 2):
+                t = i / fps
+                talking = any(a <= t < b for a, b in p.get("talk", []))
+                for o in fishy:
+                    if o.name.startswith("fishtail"):
+                        o.rotation_euler = (0, 0, math.radians(24 * math.sin(t * 2 * math.pi * 1.7)))
+                    else:
+                        o.rotation_euler = (math.radians(-34 * abs(math.sin(t * math.pi * 4.2)) if talking else 0), 0, 0)
+                    o.keyframe_insert("rotation_euler", frame=i + 1)
         if p.get("kind") == "turkey" and p.get("path"):
             sc = p.get("scale", 1.0) * (p.get("size_mult", 1.0))
             MOVERS.append(dict(objs=_all_children(r), keys=[(k[0], k[1], k[2], k[4] if len(k) > 4 else z)

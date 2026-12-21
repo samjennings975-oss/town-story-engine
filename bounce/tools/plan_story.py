@@ -280,7 +280,8 @@ def add_turkeys(S, b, at, actors):
                      base * _lerp(sk, t, 1.0))
                     for (t, x_, y_, yw, z, pt) in keys]
         S.props.append(dict(kind="turkey", pos=(x, y, 0.0), yaw=yaw, scale=tk.get("scale", 1.0), path=keys,
-                            vis=vis, style=tk.get("style", "turkey")))
+                            vis=vis, style=tk.get("style", "turkey"),
+                            talk=[(at(a), at(z)) for a, z in tk.get("talk", [])]))
         out[tk["id"]] = (x, y)
     return out
 
@@ -790,7 +791,8 @@ def build_beat(plan, i):
     for fr in b.get("frames", []):                   # invisible framing box for "prop:<name>" shots (aerials):
         S.props.append(dict(kind="frame", name=fr["name"], pos=tuple(fr["pos"]), size=tuple(fr["size"]), yaw=0))
     for sg in b.get("signs", []):                    # floating sign: {"text": "3 DAYS", "over": "lily" | "pos": [x,y,z],
-        show = at(sg.get("show", 0.0))               #   "show": "w0", "hide": "w5", "color": "#facc15", "size": 1.0}
+        show = at(sg.get("show", 0.0))               #   "show": "w0", "hide": "w5", "color": "#facc15", "size": 1.0,
+                                                     #   "yaw": 0, "follow": true (moves with "over")}
         if sg.get("over") in actors:
             o = actors[sg["over"]]
             pos = (o.value("root.x", show), o.value("root.y", show), sg.get("z", 6.4))
@@ -800,7 +802,11 @@ def build_beat(plan, i):
         if "hide" in sg:
             vis.append([at(sg["hide"]), False])
         S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
-                            size=sg.get("size", 1.0), name="sign"))
+                            size=sg.get("size", 1.0), name="sign", yaw=sg.get("yaw", 0)))
+        if sg.get("follow") and sg.get("over") in actors:        # "follow": true = stays over a moving actor
+            o = actors[sg["over"]]
+            S.props[-1]["path"] = [(k / FPS, o.value("root.x", k / FPS), o.value("root.y", k / FPS))
+                                   for k in range(int(dur * FPS) + 1)]
         S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
     for pr in b.get("props", []):
         if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
