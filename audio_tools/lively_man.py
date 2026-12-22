@@ -22,7 +22,8 @@ VOICE = "am_fenrir"
 SPEED = 0.83            # the same pace as 0.86 had with the old spelling (within 1%, measured on 38 sentences)
 PAUSE = 0.42
 # Leibniz is said LIBE-nits, not LAYB-niz. The others are spellings that came out as the wrong word when a speech recogniser listened back ("now pi" -> "nelpie", "writers" -> "rioters")
-FIX = {"nˈW": "nˈaʊ", "lˈAbnɪz": "lˈIbnɪts", "ɾəɹ": "ɾɚ"}
+FIX = {"nˈW": "nˈaʊ", "lˈAbnɪz": "lˈIbnɪts", "ɾəɹ": "ɾɚ",
+       "dˈip bˈæs": "dˈip bˈAs"}     # deep bass, the sound and not the fish
 _tools = None
 
 
