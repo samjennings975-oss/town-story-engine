@@ -43,6 +43,7 @@ on every core, check sheets and thumbnails. Before drawing a person, place or ob
 | `pendulum_video.py` | | pendulums, live matrices, `maths`, `grid`, `arrow` |
 | `piston_function.py` | | `Ink` glowing lines, `tex` equations, 3D `surface`, graphs, sound field, star |
 | `dont_wave_back.py` | `kid` (Noah, Mia), `tall_man`, `long_hand` | night street, bedroom, front door, hall, clock, `whisper` |
+| `babysitting_rules.py` | `mia_back` (Mia from behind), `fingers` | fridge, `note`, baby monitor, `night_vision`, cot, big house, kitchen, living room, door handle, `torch`, number slams, a sound track that loops |
 | `invisible_button.py` | `body` + `show`: leo, mum, guard, shoppers | shed, garden, bank, town, game shop, kitchen, bedroom, cars, gamepad |
 | `memory_card.py` | `mx` (Max), ellie, ben, bully | park (day, eve, night), school yard, classroom, hall, save point, menus, `dissolve`, `grey` |
 
@@ -54,6 +55,7 @@ New people and places that could be used again belong in the new video's file as
   second. For a shorter video write fewer words. Never speed it up.
 - One voice for everyone in a story. The 3D stories use it too (`make_voice.py`).
 - A second voice, a deep man, was chosen for one 3D story: `audio_tools/cast_voices.py`, `"voice": "supertonic:6"`.
+- Creepy extras for horror (a baby, a giggle, a fake mum): `audio_tools/creepy_voices.py`.
 - Kokoro is Apache 2.0, so it is fine for a channel that earns money. Check the licence before using any other voice, music
   or sound. The music here is made in code; `assets/sfx` is covered by `assets/sfx/LICENSES.md`.
 
