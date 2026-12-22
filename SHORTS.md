@@ -20,6 +20,7 @@ Then run everything with `.venv/bin/python`. It is for Linux and cloud machines.
 | serious academic maths, no people | `tools/starters/serious.py` | `piston_function.py` | about 7 min for 2 min of video |
 | 2D horror, "In this town" | `tools/starters/horror.py` | `dont_wave_back.py` | about 3 min |
 | PS2 game look, funny or creepy story | `tools/starters/ps2.py` | `invisible_button.py`, `memory_card.py`, `ps2_look.py` | about 2.5 min |
+| cartoon, funny "In this town" (a 5 second test so far) | `tools/cartoon_look.py` | the note at its top: `tyler`, `frog`, `fish`, `worm`, `bank`, `deep` | seconds for the test |
 | satisfying ball videos | `tools/ball_videos.py` (plinko, breakout, rings, sphere), `tools/ball_escape.py` | the note at the top of each | about 40 s |
 | 3D Roblox-style "In this town" | the `make-town-video` skill | `examples/fish_power`, `examples/drawings_alive` | 1.5 h or more: draw it on a computer with a graphics chip |
 
