@@ -27,6 +27,7 @@ def main():
     ap.add_argument("--samples", default="4")
     ap.add_argument("--quality", default="preview")
     ap.add_argument("--cols", type=int, default=8)
+    ap.add_argument("--plain", action="store_true", help="no beat number written on the pictures")
     ap.add_argument("--out")
     a = ap.parse_args()
     fps, segs, _f, build = plan_story.load(os.path.abspath(a.clip))
@@ -59,7 +60,8 @@ def main():
     sheet = Image.new("RGB", (w * a.cols, h * rows))
     for k, (i, f, p) in enumerate(shots):
         im = Image.open(p).convert("RGB")
-        ImageDraw.Draw(im).text((6, 6), "beat %d  %.2fs" % (i, (f - 1) / fps), fill=(255, 0, 80), font_size=20)
+        if not a.plain:
+            ImageDraw.Draw(im).text((6, 6), "beat %d  %.2fs" % (i, (f - 1) / fps), fill=(255, 0, 80), font_size=20)
         sheet.paste(im, (k % a.cols * w, k // a.cols * h))
     out = a.out or os.path.join(a.clip, "stills.jpg")
     sheet.save(out, quality=88)
