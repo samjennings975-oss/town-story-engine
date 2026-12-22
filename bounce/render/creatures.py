@@ -10,15 +10,17 @@ Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size 
   gatekeeper  the maze's stone giant ("gatekeeper[:reach|:wide][:red]"); use scale 3.5-4.5
   fish        a cartoon fish, "fish[:blue|:pink|:gold][:crown]"; scale 0.5-0.8 small, 3-4 for the giant talking one.
               It wags its tail, and beat "turkeys" entry "talk": [["w3", "w9"]] opens and shuts its mouth
+  doodle_dog, stickman, dragon, potato_cat   the living drawings (render/doodles.py)
 
 Wing pivots are empties named "bugwing_L/R"; sets.prop() keyframes their flap along the prop's path.
 Used through the turkey/creature system: plan beat "turkeys": [{"id": "q", "style": "queen", "scale": 4, ...}].
 """
 import math
 
+import doodles
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "fish")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "fish") + doodles.STYLES
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -240,7 +242,9 @@ def fish(k, colour="orange", crown=False):
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
-    if style == "beetle":
+    if style in doodles.STYLES:
+        doodles.build(k, style, arg.split(":") if arg else [])
+    elif style == "beetle":
         beetle(k, cap=arg or None)
     elif style == "ladybug":
         ladybug(k, sash=(arg == "sash"))

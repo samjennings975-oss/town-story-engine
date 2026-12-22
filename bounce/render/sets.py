@@ -1317,7 +1317,9 @@ def prop(p, fps=24):
                     else:
                         o.rotation_euler = (math.radians(-34 * abs(math.sin(t * math.pi * 4.2)) if talking else 0), 0, 0)
                     o.keyframe_insert("rotation_euler", frame=i + 1)
-        if p.get("kind") == "turkey" and p.get("path"):
+        if p.get("kind") == "turkey" and p.get("path"):       # living drawings: legs, jaws, tails, wings
+            import doodles
+            doodles.animate(_all_children(r), fps, p["path"], p.get("talk", []), p["path"][-1][0])
             sc = p.get("scale", 1.0) * (p.get("size_mult", 1.0))
             MOVERS.append(dict(objs=_all_children(r), keys=[(k[0], k[1], k[2], k[4] if len(k) > 4 else z)
                                                              for k in p["path"]], half=(1.6 * sc, 1.6 * sc, 1.9 * sc),

@@ -28,6 +28,35 @@ SFX = {
     'fall': lambda: np.sin(2 * np.pi * np.cumsum(1100 - 800 * (t_(0.5) / 0.5)) / SR) * np.sin(np.pi * t_(0.5) / 0.5) * 0.6,
     'tick': lambda: tone(2400, 0.04, 0.001, (1,)) * 0.5,
 }
+def _growl(d, f, rough=0.5):
+    """A throaty voice: a buzz at pitch f (a function of time, Hz) with noise riding on every pulse."""
+    t = t_(d); ph = np.cumsum(f(t)) / SR
+    buzz = sum(np.sin(2 * np.pi * h * ph) / h ** 0.7 for h in range(1, 16))
+    return smooth(buzz * (1 + 0.6 * np.sin(np.pi * ph)) + rough * 6 * smooth(noise(d), 12) * (0.5 + 0.5 * np.sin(2 * np.pi * ph)), 8)
+def _put(d, parts):
+    out = np.zeros(int(d * SR))
+    for t, x in parts:
+        i = int(t * SR); m = min(len(x), len(out) - i); out[i:i + m] += x[:m]
+    return out
+def _roar():
+    d = 1.3; t = t_(d); return np.tanh(_growl(d, lambda t: 62 + 55 * np.sin(np.pi * np.minimum(1, t / d * 1.3)), 0.9) * 0.5) * np.minimum(1, t / 0.08) * np.minimum(1, (d - t) / 0.45)
+def _sob():      # big silly crying: "a-hoo, hoo, hoo"
+    def hoo(d, top):
+        t = t_(d); return np.tanh(_growl(d, lambda t: top * (1 - 0.35 * t / d) * (1 + 0.04 * np.sin(2 * np.pi * 7 * t)), 0.15) * 0.4) * np.sin(np.pi * t / d) ** 0.6
+    return _put(2.1, [(0, hoo(0.75, 330)), (0.85, hoo(0.35, 290)), (1.25, hoo(0.35, 270)), (1.65, hoo(0.42, 250))])
+def _crunch():   # brick and wood breaking: a low hit and a shower of short cracks
+    r = np.random.RandomState(3); parts = [(0, SFX['thud']() * 1.2)]
+    for k in range(26):
+        L = r.uniform(0.015, 0.06); parts.append((r.beta(1.2, 3) * 0.5, smooth(noise(L), r.randint(2, 14)) * env(L, 0.001) * r.uniform(0.5, 1.6)))
+    return _put(0.65, parts)
+def _burp():
+    d = 0.75; t = t_(d); return np.tanh(_growl(d, lambda t: 78 - 22 * t / d + 9 * np.sin(2 * np.pi * 11 * t), 0.5) * 0.6) * np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.2)
+def _pee():      # a thin trickle with little bubbles
+    d = 1.5; t = t_(d); x = (noise(d) - smooth(noise(d), 9)) * 0.10
+    r = np.random.RandomState(5); x += _put(d, [(k * 0.03 + r.uniform(0, 0.02), tone(r.uniform(900, 2200), 0.05, 0.003, (1,)) * r.uniform(0.1, 0.4)) for k in range(46)])
+    return x * np.minimum(1, t / 0.08) * np.minimum(1, (d - t) / 0.3)
+def _snap(): return _put(0.16, [(0, noise(0.02) * env(0.02, 0.0005)), (0.012, tone(1500, 0.07, 0.0005, (1, 0.6, 0.4)) * 0.8), (0.03, noise(0.03) * env(0.03, 0.001) * 0.4)])
+SFX.update(dragon_roar=_roar, dragon_sob=_sob, crunch=_crunch, burp=_burp, pee=_pee, snap=_snap)
 def bed(d):  # 112 bpm, C major I-V-vi-IV, marimba plucks + soft bass + shaker. Deliberately simple and quiet.
     out = np.zeros(int(d * SR) + SR); beat = 60 / 112; chords = [[261.6, 329.6, 392.0], [196.0, 246.9, 293.7], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6]]
     def put(x, t, g=1.0):

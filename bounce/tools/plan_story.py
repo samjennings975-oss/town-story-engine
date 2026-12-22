@@ -18,6 +18,7 @@ plan.json
             {"who": "leo", "do": "face", "face": "love", "at": "w5"},
             {"who": "leo", "do": "fall", "at": "w9"}],                          fall: the IMPACT lands at that word
      "shots": [{"at": "w0", "on": "leo", "size": "medium", "height": "chest", "az": 45, "follow": true}],  optional
+     "lead": 1.5,               the beat starts this long before its first word (action before the line)
      "life": [4, 2],            extras: walkers, idle groups (default from the set; [0, 0] = nobody)
      "bus": "w2",               a school bus passes behind (school_front)
      "sfx": [["sparkle", "w5", 0.5]],
@@ -100,8 +101,8 @@ class Plan:
                 b["_wt"].append(times[j][0])
                 k = j + 1
         for i, b in enumerate(beats):
-            t0 = 0.0 if i == 0 else b["_wt"][0]
-            t1 = beats[i + 1]["_wt"][0] if i + 1 < len(beats) else dur
+            t0 = 0.0 if i == 0 else b["_wt"][0] - b.get("lead", 0.0)
+            t1 = beats[i + 1]["_wt"][0] - beats[i + 1].get("lead", 0.0) if i + 1 < len(beats) else dur
             b["_t0"], b["_t1"] = t0, t1
         self.duration = dur
 
@@ -279,6 +280,16 @@ def add_turkeys(S, b, at, actors):
             keys = [(t, x_, y_, yw, (_lerp(zk, t, z) if zk else z) + hov * math.sin(t * 2 * math.pi * 1.4), pt,
                      base * _lerp(sk, t, 1.0))
                     for (t, x_, y_, yw, z, pt) in keys]
+        pk = [(at(w), v) for w, v in tk.get("pitch_keys", [])]      # lean / topple / roll: [["w3", 0], ["w4", -88]]
+        if pk:
+            def _pitch(t):
+                if t <= pk[0][0]:
+                    return pk[0][1]
+                for (ta, va), (tb, vb) in zip(pk, pk[1:]):
+                    if ta <= t <= tb:
+                        return va + (vb - va) * (t - ta) / max(1e-6, tb - ta)
+                return pk[-1][1]
+            keys = [k[:5] + (_pitch(k[0]),) + k[6:] for k in keys]
         S.props.append(dict(kind="turkey", pos=(x, y, 0.0), yaw=yaw, scale=tk.get("scale", 1.0), path=keys,
                             vis=vis, style=tk.get("style", "turkey"),
                             talk=[(at(a), at(z)) for a, z in tk.get("talk", [])]))
@@ -748,6 +759,10 @@ def build_beat(plan, i):
             S.effect(t, "sfx", name="whoosh", gain=0.5)
         elif verb == "land":
             fly_to(a, t, 0.0, d.get("dur", 0.45))
+        elif verb == "erase":                        # {"part": "Left Arm"}: the end of that limb is rubbed out
+            a.erased = getattr(a, "erased", []) + [[d.get("part", "Left Arm"), round(t, 3)]]
+            S.effect(t, "sfx", name="ui_scratch", gain=0.8)
+            reactions.append((t, a))
         elif verb == "hide":
             a.show(t, False)
         elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears

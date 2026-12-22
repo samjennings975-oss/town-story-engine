@@ -77,6 +77,22 @@ PROPS = {
     "fish_blue":    dict(size=(1.9, 0.7, 1.3), hand=True),
     "fish_pink":    dict(size=(1.9, 0.7, 1.3), hand=True),
     "top_hat":      dict(size=(2.1, 2.1, 1.4), hand=True),
+    # drawings come alive (2026-12-22)
+    "sketchbook":   dict(size=(3.4, 2.3, 0.28)),
+    "sketchpad":    dict(size=(1.7, 0.2, 2.0), hand=True),
+    "dragon_drawing": dict(size=(2.6, 0.2, 3.0), hand=True),
+    "cat_drawing":  dict(size=(2.6, 0.1, 3.0), hand=True),
+    "pencil":       dict(size=(0.4, 0.4, 2.7), hand=True),
+    "pencil_stub":  dict(size=(0.4, 0.4, 1.3), hand=True),
+    "eraser":       dict(size=(0.8, 0.5, 1.25), hand=True),
+    "pee_puddle":   dict(size=(2.4, 2.0, 0.06)),
+    "pee_arc":      dict(size=(2.2, 0.2, 1.7)),
+    "toon_school":  dict(size=(26.0, 10.0, 12.0)),
+    "toon_school_bit": dict(size=(26.0, 10.0, 11.5)),
+    "toon_school_bit2": dict(size=(12.0, 10.0, 9.0)),
+    "school_rubble": dict(size=(22.0, 8.0, 4.6)),
+    "giant_pencil": dict(size=(8.0, 7.0, 40.0)),
+    "giant_eraser": dict(size=(8.0, 7.0, 40.0)),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
