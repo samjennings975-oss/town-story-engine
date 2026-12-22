@@ -2,8 +2,8 @@
 
     python audio_tools/lively_man.py script.txt out.wav
 
-Needs: pip install kokoro-onnx soundfile "misaki[en]", the en_core_web_sm spaCy model, and the free Kokoro voice
-(setup_check.py --kokoro).
+Needs Python 3.12. bash shorts_setup.sh installs it all. By hand: pip install kokoro-onnx soundfile "misaki[en]", the
+en_core_web_sm spaCy model, and the free Kokoro voice (setup_check.py --kokoro).
 
 Two things used to blur the edges of words:
   spelling  kokoro-onnx spells sounds the espeak way ("tʃ", "oʊ", "ɜː"), but the voice learned misaki's way ("ʧ", "O",
@@ -30,6 +30,12 @@ def _load():
     global _tools
     if _tools is None:
         from kokoro_onnx import Kokoro
+        try:                                                      # if torch is there, its newest version lost this, and misaki still asks for it
+            import torch
+            if not hasattr(torch.jit, "script"):
+                torch.jit.script = lambda f=None, *a, **k: f
+        except ImportError:
+            pass
         from misaki import en, espeak
         d = os.path.join(os.path.expanduser("~"), ".cache", "kokoro")
         _tools = (Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin")),
@@ -64,13 +70,18 @@ def sentence(text, speed=SPEED):
     return soft_trim(np.asarray(s, np.float32))
 
 
-def narrate(text, speed=SPEED, pause=PAUSE):
-    out = []
+def sentences(text, speed=SPEED, pause=PAUSE):
+    """One or more sentences, like sentence()."""
+    out, tail = [], 0
     for part in re.findall(r"[^.!?]+[.!?]+[\"']*|[^.!?]+$", text):
         if part.strip():
             s, tail = sentence(part, speed)
             out += [s, np.zeros(max(0, int(SR * pause) - tail), np.float32)]
-    return np.concatenate(out[:-1])
+    return np.concatenate(out[:-1]), tail
+
+
+def narrate(text, speed=SPEED, pause=PAUSE):
+    return sentences(text, speed, pause)[0]
 
 
 if __name__ == "__main__":

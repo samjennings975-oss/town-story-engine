@@ -85,8 +85,15 @@ def kokoro(text, voice, speed, out_dir):
     import soundfile as sf
     from kokoro_onnx import Kokoro
     kokoro_download()
-    tts = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx"), os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
-    samples, sr = kokoro_sentences(tts, text, voice, float(speed), settings.load()["voice"].get("pause", 0.42))
+    pause = settings.load()["voice"].get("pause", 0.42)
+    try:                                                          # the chosen narrator, with clean word edges
+        import lively_man
+        if voice != lively_man.VOICE:
+            raise ImportError
+        samples, sr = lively_man.narrate(text, float(speed) * lively_man.SPEED / 0.86, pause), lively_man.SR      # same pace: see its note
+    except ImportError:                                           # another voice, or its spelling tool is not installed
+        tts = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx"), os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
+        samples, sr = kokoro_sentences(tts, text, voice, float(speed), pause)
     path = os.path.join(out_dir, "vo_raw.wav")
     sf.write(path, np.asarray(samples, dtype=np.float32), sr)
     return path
