@@ -926,7 +926,7 @@ def main():
             f.writelines("file '%s'\n" % j[3] for j in jobs)
         film.sound(os.path.join(tmp, "a.wav"))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "list.txt"), "-i", os.path.join(tmp, "a.wav"),
-                        "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.out], check=True)
+                        "-c:v", "copy", "-af", getattr(film, "master", "loudnorm=I=-16:TP=-1.5"), "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.out], check=True)
     print("done ->", a.out)
 
 
