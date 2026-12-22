@@ -54,8 +54,9 @@ def kept(name, make):
 
 
 def centre(s):
-    """Middle of the zoom at depth s (halvings): straight towards TARGET."""
-    k = 1 - 2.0 ** -s
+    """Middle of the zoom at depth s (halvings): glides to TARGET early on. Every picture still lies inside the one before."""
+    k = min(1.0, s / 1.6)
+    k = k * k * (3 - 2 * k)
     return TARGET[0] * k, TARGET[1] * k
 
 
@@ -853,8 +854,8 @@ class Film(WK.Wide):
         k = min(int(deep), LEVELS)
         cy = lerp(475, 540, (size - 0.8) / 0.2)
         c, half = centre(deep), FULL / 2 ** deep
-        for j, seen in ((k, 1.0), (k + 1, min(1, (deep - k) * 3))):
-            if j > LEVELS or seen <= 0:
+        for j, seen in ((k - 1, a), (k, a), (k + 1, a * min(1, (deep - k) * 3))):
+            if not 0 <= j <= LEVELS or seen <= 0:
                 continue
             img = self.flip_image(j) if keys is None else keys
             if keys is not None and j > 0:
@@ -863,11 +864,10 @@ class Film(WK.Wide):
             q = H / 2 * size / half
             x, y, w, h = MID + (cc[0] - c[0]) * q, cy - (cc[1] - c[1]) * q, hh * q * W / H, hh * q
             ink.c.save()
-            if j == 0:                                            # only one square of starts: angles repeat outside it
-                e = PI * q
-                ink.c.clipRect(skia.Rect.MakeLTRB(x - e, y - e, x + e, y + e))
+            e, x0, y0 = PI * q, MID - c[0] * q, cy + c[1] * q     # only one square of starts: angles repeat outside it
+            ink.c.clipRect(skia.Rect.MakeLTRB(x0 - e, y0 - e, x0 + e, y0 + e))
             ink.c.drawImageRect(img, skia.Rect.MakeLTRB(x - w, y - h, x + w, y + h), skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kNone),
-                                skia.Paint(Color=skia.Color(255, 255, 255, int(255 * a * seen))))
+                                skia.Paint(Color=skia.Color(255, 255, 255, int(255 * seen))))
             ink.c.restore()
 
     def flip_image(self, j):
@@ -880,7 +880,6 @@ class Film(WK.Wide):
                 e = np.minimum(np.minimum(xx, W - 1 - xx), np.minimum(yy, H - 1 - yy)) / 60
                 e = np.clip(e, 0, 1)
                 b[..., 3] = 255 * e
-                b[..., :3] = b[..., :3] * e[..., None]
             c[j] = skia.Image.fromarray(b, colorType=skia.kRGBA_8888_ColorType)
         return c[j]
 
@@ -906,8 +905,8 @@ class Film(WK.Wide):
             p = rod(ink, (a, b), 1640, 440, 125, GREY, h2, 7, 13)
             ink.line(p[:2], AMB, 7, h2, 0.6)
             ink.line(p[1:], ICE, 7, h2, 0.6)
-        ink.text("top arm", MID + e, cy + e + 34, 40, AMB, frame * ease(now, at("h2", "top"), 0.4) * (now < S["h3"] + 0.3), 1)
-        ink.text("bottom arm", MID - e - 20, cy - e + 20, 40, ICE, frame * ease(now, at("h2", "bottom"), 0.4), 1)
+        ink.text("top arm", MID + e, cy + e + 34, 40, AMB, frame * ease(now, at("h2", "top"), 0.4) * h2, 1)
+        ink.text("bottom arm", MID - e - 20, cy - e + 20, 40, ICE, frame * ease(now, at("h2", "bottom"), 0.4) * h2, 1)
         small = ease(now, at("h3", "million") - 1.3, 1.5)
         grid = ease(now, S["h3"] - 0.3, 0.8) * (1 - ease(small, 0.55, 0.45))
         if grid > 0.01:
@@ -920,14 +919,15 @@ class Film(WK.Wide):
                     rod(ink, row(T[i * n + j], s, 120), x, y, 15 * (1 - small) + 0.5, ICE, grid, 2.4, 4, 0.25)
         go = at("h3", "million") - 0.3
         if now > go:
-            tau = 0.3 * math.exp(max(0, now - go) / (E["h3"] + 7.0 - go) * math.log(FLIPSECS / 0.3))
+            tau = 0.7 * math.exp(max(0, now - go) / (E["h3"] + 7.0 - go) * math.log(FLIPSECS / 0.7))
             if tau < FLIPSECS:
                 c = np.where((DATA["F"] < tau)[..., None], DATA["keys"][0], arr(0x121B33).astype(np.uint8))
                 self.picture_of_flips(ink, 0, 0.8, ease(now, go, 0.6), image(c))
                 ink.text("%.1f s" % tau, MID + e + 60, 860, 70, WHITE, ease(now, go + 0.3, 0.4), 0)
             else:
                 back = ease(now, S["h6"] - 0.1, 0.6) * (1 - ease(now, S["h7"] - 0.5, 0.5))
-                self.picture_of_flips(ink, deep, size, 1 - 0.62 * back)
+                self.picture_of_flips(ink, deep, size)
+                ink.c.drawRect(skia.Rect.MakeWH(W, H), fill(BG, 0.68 * back))
                 if back > 0:
                     self.neighbours(ink, back)
             leg = ease(now, go + 1.0, 0.6) * frame * (now < S["h7"])
@@ -956,6 +956,7 @@ class Film(WK.Wide):
             s = 2.5 * max(0, now - S["h6"] - 0.5)                   # 2.5 times faster than real
             # the picture of the two dots themselves
             ink.c.drawRect(skia.Rect.MakeXYWH(MID - 62 + 62 * i, 90, 60, 60), fill(int(flip_hex(f)), k))
+            ink.c.drawRect(skia.Rect.MakeXYWH(MID - 62 + 62 * i, 90, 60, 60), pen(col, 3, k))
             ink.line([(MID - 32 + 62 * i, 160), (x, 290)], col, 2.5, 0.7 * k, 0.3)
             n = int(min(s, 60) * 240)
             if n > 8:
@@ -972,8 +973,8 @@ class Film(WK.Wide):
         self.frame(self.when("h5"), False)                        # makes the ink
         ink = self.ink
         ink.begin()
-        self.picture_of_flips(ink, 0.62, 1.0)
-        shade = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(1500, 0)], [skia.Color(5, 8, 16, 245), skia.Color(5, 8, 16, 0)], [0.25, 1])
+        self.picture_of_flips(ink, 2.05, 1.0)
+        shade = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(1200, 0)], [skia.Color(5, 8, 16, 245), skia.Color(5, 8, 16, 0)], [0.5, 1])
         ink.c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Shader=shade))
         for s, y, size, col in (("How", 260, 190, WHITE), ("Chaos", 560, 390, AMB), ("Is Born", 800, 210, WHITE)):
             ink.c.drawString(s, 90, y, serif(size), pen(BG, 24, 0.8))
