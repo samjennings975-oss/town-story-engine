@@ -224,6 +224,8 @@ class Short:
     SCRIPT, SCENES, MUSIC, QUIET, THUMB = [], [], None, [], None
     NUMBERS = {}                                                  # said as words, shown as numbers: {("three", "a", "m"): "3 AM"}
     SAY = {}                                                      # {line id: words spelled the way they sound}, when a line comes out wrong
+    VOICE_SPEED = 1.0                                             # for VOICE only
+    VOICE = None                                                  # None is the lively man; "supertonic:6" is the deep man (audio_tools/cast_voices.py)
     SPEED, START, FPS = 0.83, 0.12, 60                            # the approved pace: write fewer words, never speed it up
     MASTER = "loudnorm=I=-16:TP=-1.5"
     CRF, RATE = 20, 12                                            # picture quality (lower is better) and the most megabits a second
@@ -258,11 +260,11 @@ class Short:
         os.makedirs(folder, exist_ok=True)
         clips, words, new, self.tails = {}, {}, [], {}
         for sid, text, _, _ in self.lines:
-            key = hashlib.md5(("%s|%s|%s" % (text, self.SAY.get(sid), self.SPEED)).encode()).hexdigest()[:10]
+            key = hashlib.md5(("%s|%s|%s" % (text, self.SAY.get(sid), (self.VOICE, self.VOICE_SPEED) if self.VOICE else self.SPEED)).encode()).hexdigest()[:10]
             path = os.path.join(folder, "%s-%s.npz" % (sid, key))
             if not os.path.exists(path):
                 import lively_man
-                s, tail = lively_man.sentences(self.SAY.get(sid, text), self.SPEED)
+                s, tail = self.other_voice(self.SAY.get(sid, text)) if self.VOICE else lively_man.sentences(self.SAY.get(sid, text), self.SPEED)
                 tts = lively_man._load()[0]
                 ph = [len(tts.tokenizer.phonemize(w.strip(",.?!"), "en-us").replace("ˈ", "").replace("ˌ", "")) for w in text.split()]
                 np.savez(path, s=s, ph=ph, tail=tail)
@@ -277,6 +279,17 @@ class Short:
             import hear
             hear.check(new)
         return clips, words
+
+    def other_voice(self, text, pause=0.5):
+        """One line in VOICE, with a pause between its sentences."""
+        import cast_voices as CV
+        if not hasattr(Short, "_other"):
+            Short._other = CV.Voices()
+        parts = []
+        for q in re.findall(r"[^.!?]+[.!?]+|[^.!?]+$", text):
+            parts += [CV.trim(Short._other.say(q.strip(), {"voice": self.VOICE, "speed": self.VOICE_SPEED}), tail=0.09), np.zeros(int(pause * CV.SR), np.float32)]
+        s = CV.resample(np.concatenate(parts[:-1]), CV.SR, V.SR)
+        return s, int(0.09 * V.SR)
 
     def shown(self, ws):
         out, i = [], 0

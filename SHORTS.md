@@ -21,7 +21,7 @@ Then run everything with `.venv/bin/python`. It is for Linux and cloud machines.
 | 2D horror, "In this town" | `tools/starters/horror.py` | `dont_wave_back.py` | about 3 min |
 | PS2 game look, funny or creepy story | `tools/starters/ps2.py` | `invisible_button.py`, `memory_card.py`, `ps2_look.py` | about 2.5 min |
 | cartoon, funny "In this town" (a 5 second test so far) | `tools/cartoon_look.py` | the note at its top: `tyler`, `frog`, `fish`, `worm`, `bank`, `deep` | seconds for the test |
-| darker cartoon for young teenagers (two test pictures so far) | `tools/teen_look.py` | `person` (dylan, ellie, sue), `george`, `lit`, `prom`, `woods` | |
+| darker cartoon for young teenagers, serious "In this town" | `tools/dylan_lies.py` (people and light: `tools/teen_look.py`) | `person` (dylan, ellie, sue, mum, nan, gardener, tom, ana, raj, jen), `lit`, town with bell, woods, kitchen, nan's, garden, bedroom, prom hall | about 6 min for 48 s |
 | satisfying ball videos | `tools/ball_videos.py` (plinko, breakout, rings, sphere), `tools/ball_escape.py` | the note at the top of each | about 40 s |
 | 3D Roblox-style "In this town" | the `make-town-video` skill | `examples/fish_power`, `examples/drawings_alive` | 1.5 h or more: draw it on a computer with a graphics chip |
 
@@ -55,7 +55,7 @@ New people and places that could be used again belong in the new video's file as
 - "Lively man": `audio_tools/lively_man.py`, Kokoro `am_fenrir`, speed 0.83 (0.80 serious, 0.75 horror), about 2.9 words a
   second. For a shorter video write fewer words. Never speed it up.
 - One voice for everyone in a story. The 3D stories use it too (`make_voice.py`).
-- A second voice, a deep man, was chosen for one 3D story: `audio_tools/cast_voices.py`, `"voice": "supertonic:6"`.
+- A second voice, a deep man, was chosen for one 3D story: `audio_tools/cast_voices.py`, `"voice": "supertonic:6"`. In a 2D Short: `VOICE = "supertonic:6"` (and `VOICE_SPEED`).
 - Kokoro is Apache 2.0, so it is fine for a channel that earns money. Check the licence before using any other voice, music
   or sound. The music here is made in code; `assets/sfx` is covered by `assets/sfx/LICENSES.md`.
 
