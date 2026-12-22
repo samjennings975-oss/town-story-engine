@@ -42,6 +42,7 @@ on every core, check sheets and thumbnails. Before drawing a person, place or ob
 | `archimedes_pi.py` | `person` (Archimedes, soldier) | ship, polygons, map, `box`, `label` |
 | `pendulum_video.py` | | pendulums, live matrices, `maths`, `grid`, `arrow` |
 | `piston_function.py` | | `Ink` glowing lines, `tex` equations, 3D `surface`, graphs, sound field, star |
+| `hairy_ball.py` | | fur on a ball or doughnut (`Canvas3D`, `grow`), globe with wind, a video with no narrator |
 | `dont_wave_back.py` | `kid` (Noah, Mia), `tall_man`, `long_hand` | night street, bedroom, front door, hall, clock, `whisper` |
 | `invisible_button.py` | `body` + `show`: leo, mum, guard, shoppers | shed, garden, bank, town, game shop, kitchen, bedroom, cars, gamepad |
 | `memory_card.py` | `mx` (Max), ellie, ben, bully | park (day, eve, night), school yard, classroom, hall, save point, menus, `dissolve`, `grey` |
