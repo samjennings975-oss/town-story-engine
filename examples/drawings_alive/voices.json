@@ -1,0 +1,172 @@
+{
+ "voices": {
+  "narrator": {
+   "voice": "supertonic:6"
+  },
+  "max": {
+   "voice": "supertonic:6"
+  },
+  "dog": {
+   "voice": "supertonic:6"
+  },
+  "cat": {
+   "voice": "supertonic:6"
+  },
+  "kyle": {
+   "voice": "supertonic:6"
+  },
+  "stickman": {
+   "voice": "supertonic:6"
+  },
+  "child": {
+   "voice": "supertonic:6"
+  }
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "In this town, whatever you draw comes alive. Max can't draw.",
+   "gap": 1.2
+  },
+  {
+   "who": "dog",
+   "text": "Why have I got five legs?",
+   "gap": 0.42
+  },
+  {
+   "who": "max",
+   "text": "I got carried away!",
+   "gap": 0.42
+  },
+  {
+   "who": "dog",
+   "text": "And one ear?",
+   "gap": 0.42
+  },
+  {
+   "who": "max",
+   "text": "I ran out of paper!",
+   "gap": 0.45
+  },
+  {
+   "who": "dog",
+   "text": "Whoever drew you wasn't great either.",
+   "gap": 0.42
+  },
+  {
+   "who": "max",
+   "text": "What?",
+   "gap": 0.42
+  },
+  {
+   "who": "dog",
+   "text": "Nothing.",
+   "gap": 2.0
+  },
+  {
+   "who": "narrator",
+   "text": "At school, the best drawing makes the rules. And Kyle took art lessons.",
+   "gap": 0.4
+  },
+  {
+   "who": "kyle",
+   "text": "Meet Inferno. I rule the school now.",
+   "gap": 2.6
+  },
+  {
+   "who": "kyle",
+   "text": "…I ruled the school.",
+   "gap": 2.4,
+   "say": "I ruled the school."
+  },
+  {
+   "who": "stickman",
+   "text": "I have no elbows, sir.",
+   "gap": 0.42
+  },
+  {
+   "who": "max",
+   "text": "Attack!",
+   "gap": 2.6
+  },
+  {
+   "who": "stickman",
+   "text": "Tell my wife… I also have no wife.",
+   "gap": 2.0,
+   "say": "Tell my wife. I also have no wife."
+  },
+  {
+   "who": "dog",
+   "text": "Draw something good.",
+   "gap": 0.42
+  },
+  {
+   "who": "max",
+   "text": "I can't!",
+   "gap": 0.42,
+   "say": "I can't!"
+  },
+  {
+   "who": "dog",
+   "text": "Then draw something bad. Really bad.",
+   "gap": 2.0
+  },
+  {
+   "who": "cat",
+   "text": "AAAAAAAAAAAH!",
+   "gap": 0.6,
+   "say": "Aaaaaaaaaaaaaah!"
+  },
+  {
+   "who": "cat",
+   "text": "…Hello.",
+   "gap": 3.0,
+   "say": "Hello."
+  },
+  {
+   "who": "kyle",
+   "text": "What IS that?",
+   "gap": 0.42,
+   "say": "What is that?"
+  },
+  {
+   "who": "max",
+   "text": "I don't know!",
+   "gap": 0.42
+  },
+  {
+   "who": "cat",
+   "text": "NEITHER DO I!",
+   "gap": 0.42,
+   "say": "Neither do I!"
+  },
+  {
+   "who": "cat",
+   "text": "AAAAAAAH!",
+   "gap": 2.4,
+   "say": "Aaaaaaaaaaaaaah!"
+  },
+  {
+   "who": "max",
+   "text": "Wait…",
+   "gap": 2.2,
+   "say": "Wait..."
+  },
+  {
+   "who": "child",
+   "text": "Mum, this one came out wrong.",
+   "gap": 2.2
+  },
+  {
+   "who": "dog",
+   "text": "Told you that kid couldn't draw.",
+   "gap": 0.5
+  },
+  {
+   "who": "cat",
+   "text": "Aaaaaah.",
+   "gap": 0.42,
+   "say": "Aaaaaaaaaaaaaah!"
+  }
+ ]
+}

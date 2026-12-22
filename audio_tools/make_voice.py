@@ -23,13 +23,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import settings  # noqa: E402
 
-DEFAULT_VOICE = {"edge": "en-US-AndrewNeural", "kokoro": "am_puck", "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ"}
+DEFAULT_VOICE = {"edge": "en-US-AndrewNeural", "kokoro": "am_fenrir", "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ"}
 SOME_VOICES = {
     "edge": ["en-US-AndrewNeural (young man, default)", "en-US-BrianNeural (relaxed man)",
              "en-US-ChristopherNeural (deep man)", "en-US-EricNeural (bright man)", "en-US-AvaNeural (young woman)",
              "en-US-JennyNeural (friendly woman)", "en-US-AnaNeural (kid girl)", "en-GB-RyanNeural (British man)",
              "...all of them: python -m edge_tts --list-voices"],
-    "kokoro": ["am_puck (young man, default)", "am_michael (man)", "am_adam (deep man)", "am_echo (man)",
+    "kokoro": ["am_fenrir (lively man, default)", "am_puck (young man)", "am_michael (man)", "am_adam (deep man)", "am_echo (man)",
                "af_heart (woman)", "af_bella (woman)", "af_nicole (soft woman)", "bm_george (British man)"],
     "elevenlabs": ["TX3LPaxmHKxFdv7VOQHJ (Liam, default)", "pNInz6obpgDQGcFmaJgB (Adam)",
                    "ErXwobaYiN019PkySvjV (Antoni)", "...or paste any voice id from elevenlabs.io/app/voice-library"],
@@ -65,13 +65,35 @@ def kokoro_download():
             os.replace(dst + ".part", dst)
 
 
+def kokoro_sentences(tts, text, voice, speed, pause):
+    """Each sentence spoken on its own with a real pause between them, so it never sounds rushed."""
+    import re
+    import numpy as np
+    out, sr = [], 24000
+    for part in re.findall(r"[^.!?]+[.!?]+[\"']*|[^.!?]+$", text):
+        if not part.strip():
+            continue
+        s, sr = tts.create(part.strip(), voice=voice, speed=speed, lang="en-us")
+        s = np.asarray(s, dtype=np.float32)
+        on = np.where(np.abs(s) > 0.01 * np.abs(s).max())[0]
+        out += [s[on[0]:on[-1] + 1], np.zeros(int(sr * pause), np.float32)]
+    return np.concatenate(out[:-1]), sr
+
+
 def kokoro(text, voice, speed, out_dir):
     import numpy as np
     import soundfile as sf
     from kokoro_onnx import Kokoro
     kokoro_download()
-    tts = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx"), os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
-    samples, sr = tts.create(text, voice=voice, speed=float(speed), lang="en-us")
+    pause = settings.load()["voice"].get("pause", 0.42)
+    try:                                                          # the chosen narrator, with clean word edges
+        import lively_man
+        if voice != lively_man.VOICE:
+            raise ImportError
+        samples, sr = lively_man.narrate(text, float(speed) * lively_man.SPEED / 0.86, pause), lively_man.SR      # same pace: see its note
+    except ImportError:                                           # another voice, or its spelling tool is not installed
+        tts = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx"), os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
+        samples, sr = kokoro_sentences(tts, text, voice, float(speed), pause)
     path = os.path.join(out_dir, "vo_raw.wav")
     sf.write(path, np.asarray(samples, dtype=np.float32), sr)
     return path

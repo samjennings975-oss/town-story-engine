@@ -171,6 +171,21 @@ for aname, items in (data.get("held") or {}).items():
     for kind, t0, t1 in items:
         HELD.setdefault(aname, []).append((_hand_item(kind, arm), t0, t1))
 
+# rubbed-out limbs (plan verb "erase"): a copy of the arm that stops short, swapped in at its time
+ERASED = {}
+for aname, cuts in (data.get("erased") or {}).items():
+    for part, t0 in cuts:
+        limb = rigs[aname]["parts"][part]
+        me = limb.data.copy()
+        zs = [v.co.z for v in me.vertices]
+        cut = min(zs) + 0.42 * (max(zs) - min(zs))
+        for v in me.vertices:
+            v.co.z = max(v.co.z, cut)
+        short = bpy.data.objects.new(limb.name + "_erased", me)
+        short.parent, short.matrix_local = limb.parent, limb.matrix_local.copy()
+        rigs[aname]["collection"].objects.link(short)
+        ERASED.setdefault(aname, []).append((limb, short, t0))
+
 for aname, rig in rigs.items():
     if any("girth" in fr["actors"].get(aname, {}) for fr in frames[:: max(1, len(frames) // 40)] + frames[-1:]):
         tor = rig["parts"]["Torso"]
@@ -374,7 +389,7 @@ def _make_hole(aname):
 
 
 for aname in rigs:
-    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
+    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.2 for fr in frames):
         _make_hole(aname)
 
 GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
@@ -574,6 +589,9 @@ def _apply_frame(scn, *_):
         for ob in rigs[name]["collection"].objects:
             ob.hide_render = not vis
         t_now = (scn.frame_current - 1) / data["fps"]
+        for limb, short, t0 in ERASED.get(name, []):
+            limb.hide_render = not vis or t_now >= t0
+            short.hide_render = not vis or t_now < t0
         for objs, t0, t1 in HELD.get(name, []):
             show = vis and t0 <= t_now <= t1
             for o in objs:
@@ -609,7 +627,7 @@ HOLE_Z = {}                         # (actor, frame) -> floor height under that 
 for _fi, _fr in enumerate(frames):
     for _n in HOLES:
         _st = _fr["actors"].get(_n)
-        if _st and _st["loc"][2] < -0.08:
+        if _st and _st["loc"][2] < -0.2:
             HOLE_Z[(_n, _fi + 1)] = _ground_z(_st["loc"][0], _st["loc"][1])
 bpy.app.handlers.frame_change_pre.append(_apply_frame)
 

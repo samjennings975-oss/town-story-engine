@@ -8,15 +8,19 @@ Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size 
   queen       the Cootie Queen: crowned, angry face, purple-spotted, big wings; use scale 3.5-4.5
   dog         a friendly brown dog with floppy ears and a red collar (scale 0.8)
   gatekeeper  the maze's stone giant ("gatekeeper[:reach|:wide][:red]"); use scale 3.5-4.5
+  fish        a cartoon fish, "fish[:blue|:pink|:gold][:crown]"; scale 0.5-0.8 small, 3-4 for the giant talking one.
+              It wags its tail, and beat "turkeys" entry "talk": [["w3", "w9"]] opens and shuts its mouth
+  doodle_dog, stickman, dragon, potato_cat   the living drawings (render/doodles.py)
 
 Wing pivots are empties named "bugwing_L/R"; sets.prop() keyframes their flap along the prop's path.
 Used through the turkey/creature system: plan beat "turkeys": [{"id": "q", "style": "queen", "scale": 4, ...}].
 """
 import math
 
+import doodles
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "fish") + doodles.STYLES
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -194,10 +198,53 @@ def gatekeeper(k, pose="down", red=False):
             piv.rotation_euler = (math.radians(6), math.radians(sx * 6), 0)
 
 
+def _pivot(k, name, loc, parts):
+    """An empty the renderer animates (tail wag, jaw), with the given parts hung on it."""
+    import bpy
+    piv = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(piv)
+    piv.parent = k.root
+    piv.location = loc
+    for o in parts:
+        o.parent = piv
+    return piv
+
+
+def fish(k, colour="orange", crown=False):
+    body, fin, belly = {"orange": ("#ff8a1f", "#ffd23f", "#ffe3b0"), "blue": ("#2f7df0", "#7dd3fc", "#dbeafe"),
+                        "pink": ("#f25aa3", "#c084fc", "#ffe0ef"), "gold": ("#f5b301", "#ff7a1a", "#fff0b8")}[colour]
+    k.sphere(1.35, (0, 0, 1.6), body, scale=(0.82, 1.3, 1.0), rough=0.25, segs=60)               # body
+    k.sphere(1.2, (0, 0.15, 1.12), belly, scale=(0.76, 1.22, 0.86), rough=0.3, segs=60)              # pale belly
+    for z, y in ((2.2, -0.35), (1.7, -0.75), (2.0, -1.0)):                                   # scales
+        for sx in (-1, 1):
+            k.sphere(0.24, (sx * (0.98 - 0.2 * abs(y) - 0.25 * (z - 1.7)), y, z), fin, scale=(0.3, 1, 1), rough=0.3)
+    for i, (y, h) in enumerate(((0.35, 0.7), (-0.15, 1.0), (-0.65, 0.75))):                  # back fin
+        k.box((0.16, 0.6, h), (0, y, 2.85 + h * 0.18), fin, rot=(18, 0, 0), bevel=0.06)
+    for sx in (-1, 1):                                                                       # side fins
+        k.box((1.0, 0.65, 0.14), (sx * 1.3, 0.05, 1.25), fin, rot=(0, sx * 28, sx * -20), bevel=0.05)
+    _eyes(k, 0.62, 1.32, 2.12, r=0.42)
+    for sx in (-1, 1):                                                                       # brows
+        k.box((0.62, 0.16, 0.14), (sx * 0.62, 1.42, 2.72), fin, rot=(0, sx * 14, 0), bevel=0.05)
+    k.box((1.15, 0.45, 0.24), (0, 1.66, 1.46), "#ff6b6b", bevel=0.1)                         # upper lip
+    k.box((0.95, 0.4, 0.3), (0, 1.66, 1.24), "#5b1020", bevel=0.05)                          # mouth inside
+    _pivot(k, "fishjaw", (0, 1.1, 1.2), [k.box((1.05, 0.95, 0.26), (0, 0.45, 0.02), "#ff6b6b", bevel=0.1)])
+    _pivot(k, "fishtail", (0, -1.6, 1.6), [
+        k.box((0.2, 0.7, 0.6), (0, -0.2, 0), body, bevel=0.08),
+        k.box((0.18, 1.3, 0.6), (0, -0.85, 0.5), fin, rot=(-38, 0, 0), bevel=0.08),
+        k.box((0.18, 1.3, 0.6), (0, -0.85, -0.5), fin, rot=(38, 0, 0), bevel=0.08)])
+    if crown:
+        k.cyl(0.62, 0.32, (0, 0.75, 3.0), "#facc15", sides=20, rough=0.25)
+        for a in range(6):
+            x, y = 0.52 * math.cos(a * math.pi / 3), 0.52 * math.sin(a * math.pi / 3)
+            k.cyl(0.17, 0.42, (x, 0.75 + y, 3.35), "#facc15", r2=0.02, sides=6, rough=0.25, bevel=0.0)
+
+
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
-    if style == "beetle":
+    if style in doodles.STYLES:
+        doodles.build(k, style, arg.split(":") if arg else [])
+    elif style == "beetle":
         beetle(k, cap=arg or None)
     elif style == "ladybug":
         ladybug(k, sash=(arg == "sash"))
@@ -212,6 +259,9 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
         opts = arg.split(":") if arg else []
         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
+    elif style == "fish":                            # "fish", "fish:blue", "fish:gold:crown"
+        opts = arg.split(":") if arg else []
+        fish(k, colour=next((o for o in opts if o in ("blue", "pink", "gold")), "orange"), crown="crown" in opts)
     else:
         raise ValueError("unknown creature style %r" % style_spec)
     k.root.location = loc

@@ -21,7 +21,7 @@ beginners. Show them the script as plain text and ask before building.
 
 | thing | target |
 |---|---|
-| narration pace | about 4.3 words per second, no pauses over 0.8 s |
+| narration pace | about 2.9 words per second with the default voice (chosen by the user: never rush it). The word counts below are for a fast 4.3 words per second voice: use about two thirds of them |
 | first sentence | 12 words or fewer, contains the rule AND its consequence |
 | shots | a new picture about every second |
 | narrator | first person ("I") works best; third person is fine too |

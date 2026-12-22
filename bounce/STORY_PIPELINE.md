@@ -262,7 +262,7 @@ actor and the distance to the camera.
 - A block of extras stands behind the leader. They walk where he walks, pop in on a cue (`appear`), copy an action
   (`loop`), or turn around one by one and leave (`leave`).
 - Keep n at 40 or fewer per beat (render time). A high wide shot sells "hundreds".
-- Pigeons: a turkey with `"style": "pigeon", "scale": 0.35`.
+- Pigeons: a turkey with `"style": "pigeon", "scale": 0.35`. `"pigeon:hat"` wears the mayor's top hat.
 
 ### Translated versions (dubs)
 

@@ -1,0 +1,4485 @@
+{
+ "cast": {
+  "max": "ben",
+  "kyle": "kyle",
+  "mia": "mia",
+  "theo": "theo",
+  "zoe": "zoe",
+  "milo": "milo"
+ },
+ "beats": [
+  {
+   "text": "In this town, whatever you draw comes alive.",
+   "set": "park",
+   "place": {
+    "max": [
+     7,
+     1.5,
+     90
+    ],
+    "mia": [
+     -9,
+     -7,
+     0
+    ],
+    "theo": [
+     -25.5,
+     -6,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -22,
+      1.5
+     ]
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "max",
+     "do": "turn",
+     "at": "w5-0.05",
+     "yaw": -50
+    },
+    {
+     "who": "max",
+     "do": "shock",
+     "at": "w5+0.15"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "doodle_dog",
+     "at": [
+      11.4,
+      1.0,
+      90
+     ],
+     "walk": [
+      [
+       0,
+       -16.2,
+       0.4
+      ],
+      [
+       1.62,
+       -16.8,
+       1.6
+      ]
+     ],
+     "speed": 17.5,
+     "scale": 1.15,
+     "talk": [
+      [
+       0,
+       "w3"
+      ],
+      [
+       "w5",
+       "w7"
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "wide",
+     "az": 36,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": "max",
+     "size": "wide",
+     "az": 24,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "prop:caught",
+     "size": "wide",
+     "az": 4,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w6"
+    }
+   ],
+   "frames": [
+    {
+     "name": "caught",
+     "pos": [
+      -19.4,
+      1.2,
+      0
+     ],
+     "size": [
+      8.4,
+      3,
+      5
+     ]
+    }
+   ],
+   "not_shown": {
+    "draw": "the living drawing itself is on screen",
+    "drew": "the living drawing itself is on screen",
+    "drawing": "the drawings are on screen"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Max can't draw.",
+   "set": "park",
+   "place": {
+    "max": [
+     2.6,
+     0.5,
+     -18
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "draw",
+     "at": 0,
+     "item": "pencil",
+     "until": "w2+0.5"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w2+0.4",
+     "face": "worried"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "doodle_dog",
+     "at": [
+      -2.8,
+      0.2,
+      22
+     ]
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "medium",
+     "az": -10,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w2+0.35",
+     "on": "prop:dog",
+     "size": "medium",
+     "az": 8,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w2+0.5"
+    }
+   ],
+   "frames": [
+    {
+     "name": "dog",
+     "pos": [
+      -2.8,
+      0.4,
+      0
+     ],
+     "size": [
+      4,
+      3,
+      4.3
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "sketchbook",
+     "pos": [
+      5.6,
+      1.6,
+      0.0
+     ],
+     "yaw": 20
+    }
+   ],
+   "signs": [
+    {
+     "text": "MAX",
+     "over": "max",
+     "show": 0,
+     "hide": "w2",
+     "z": 6.7
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w2+0.4",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Why have I got five legs? I got carried away!",
+   "set": "park",
+   "place": {
+    "max": [
+     2.6,
+     0.5,
+     -28
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "at": "w6",
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 70,
+      "rarm.raise": 40,
+      "larm.raise": 40
+     },
+     "face": "scream"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "doodle_dog",
+     "at": [
+      -2.8,
+      0.2,
+      22
+     ],
+     "talk": [
+      [
+       "w0",
+       "w5+0.35"
+      ]
+     ]
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:dog",
+     "size": "medium",
+     "az": 12,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w4-0.1",
+     "on": "prop:dog",
+     "size": "medium",
+     "az": 38,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w6",
+     "on": "max",
+     "size": "close",
+     "az": -12,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w8"
+    }
+   ],
+   "frames": [
+    {
+     "name": "dog",
+     "pos": [
+      -2.8,
+      0.4,
+      0
+     ],
+     "size": [
+      4,
+      3,
+      4.3
+     ]
+    },
+    {
+     "name": "legs",
+     "pos": [
+      -2.9,
+      0.6,
+      0
+     ],
+     "size": [
+      3.4,
+      3,
+      2.6
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "sketchbook",
+     "pos": [
+      5.6,
+      1.6,
+      0.0
+     ],
+     "yaw": 20
+    }
+   ],
+   "not_shown": {
+    "carried": "'carried away' is a figure of speech"
+   }
+  },
+  {
+   "text": "And one ear? I ran out of paper!",
+   "set": "park",
+   "place": {
+    "max": [
+     2.6,
+     0.5,
+     -28
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "max",
+     "do": "shock",
+     "at": "w3"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "doodle_dog",
+     "at": [
+      -2.8,
+      0.2,
+      22
+     ],
+     "talk": [
+      [
+       "w0",
+       "w2+0.45"
+      ]
+     ]
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:head",
+     "size": "medium",
+     "az": 14,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3",
+     "on": "max",
+     "size": "medium",
+     "az": -20,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w7"
+    }
+   ],
+   "frames": [
+    {
+     "name": "dog",
+     "pos": [
+      -2.8,
+      0.4,
+      0
+     ],
+     "size": [
+      4,
+      3,
+      4.3
+     ]
+    },
+    {
+     "name": "legs",
+     "pos": [
+      -2.9,
+      0.6,
+      0
+     ],
+     "size": [
+      3.4,
+      3,
+      2.6
+     ]
+    },
+    {
+     "name": "head",
+     "pos": [
+      -3.2,
+      1.6,
+      1.6
+     ],
+     "size": [
+      2.6,
+      2.6,
+      2.8
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "sketchbook",
+     "pos": [
+      5.6,
+      1.6,
+      0.0
+     ],
+     "yaw": 20
+    }
+   ],
+   "not_shown": {
+    "ran": "said as an excuse: 'ran out of paper'",
+    "run": "excuse"
+   }
+  },
+  {
+   "text": "Whoever drew you wasn't great either. What?",
+   "set": "park",
+   "place": {
+    "max": [
+     2.6,
+     0.5,
+     -28
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w3",
+     "face": "sus"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    },
+    {
+     "who": "max",
+     "do": "look",
+     "at": "w3",
+     "turn": -12
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "doodle_dog",
+     "at": [
+      -2.8,
+      0.2,
+      22
+     ],
+     "talk": [
+      [
+       "w0",
+       "w5+0.4"
+      ]
+     ]
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "max",
+      "prop:dog"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3",
+     "on": "prop:head",
+     "size": "medium",
+     "az": 10,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w5+0.45",
+     "on": "max",
+     "size": "close",
+     "az": -14,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w6"
+    }
+   ],
+   "frames": [
+    {
+     "name": "dog",
+     "pos": [
+      -2.8,
+      0.4,
+      0
+     ],
+     "size": [
+      4,
+      3,
+      4.3
+     ]
+    },
+    {
+     "name": "legs",
+     "pos": [
+      -2.9,
+      0.6,
+      0
+     ],
+     "size": [
+      3.4,
+      3,
+      2.6
+     ]
+    },
+    {
+     "name": "head",
+     "pos": [
+      -3.2,
+      1.6,
+      1.6
+     ],
+     "size": [
+      2.6,
+      2.6,
+      2.8
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "sketchbook",
+     "pos": [
+      5.6,
+      1.6,
+      0.0
+     ],
+     "yaw": 20
+    }
+   ],
+   "not_shown": {
+    "draw": "the living drawing itself is on screen",
+    "drew": "the living drawing itself is on screen",
+    "drawing": "the drawings are on screen"
+   }
+  },
+  {
+   "text": "Nothing.",
+   "set": "park",
+   "place": {
+    "max": [
+     3.7,
+     -0.6,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w0+1.35",
+     "face": "scream"
+    },
+    {
+     "who": "max",
+     "do": "shock",
+     "at": "w0+1.6"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "doodle_dog",
+     "at": [
+      -2.8,
+      0.2,
+      22
+     ],
+     "talk": [
+      [
+       "w0",
+       "w0+0.7"
+      ]
+     ],
+     "hide": "w0+1.0"
+    },
+    {
+     "id": "e",
+     "style": "doodle_dog:pee",
+     "at": [
+      0.0,
+      1.0,
+      180
+     ],
+     "show": "w0+1.0"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:head",
+     "size": "medium",
+     "az": 12,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w0+1.0",
+     "on": [
+      "max",
+      "prop:peeing"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w0+1.7"
+    }
+   ],
+   "frames": [
+    {
+     "name": "dog",
+     "pos": [
+      -2.8,
+      0.4,
+      0
+     ],
+     "size": [
+      4,
+      3,
+      4.3
+     ]
+    },
+    {
+     "name": "legs",
+     "pos": [
+      -2.9,
+      0.6,
+      0
+     ],
+     "size": [
+      3.4,
+      3,
+      2.6
+     ]
+    },
+    {
+     "name": "head",
+     "pos": [
+      -3.2,
+      1.6,
+      1.6
+     ],
+     "size": [
+      2.6,
+      2.6,
+      2.8
+     ]
+    },
+    {
+     "name": "peeing",
+     "pos": [
+      -1.4,
+      1,
+      0
+     ],
+     "size": [
+      7,
+      3,
+      4.2
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "sketchbook",
+     "pos": [
+      -3.1,
+      1.4,
+      0.0
+     ],
+     "yaw": 8
+    },
+    {
+     "prop": "pee_arc",
+     "pos": [
+      -0.9,
+      0.9,
+      0.0
+     ],
+     "yaw": 180,
+     "show": "w0+1.2"
+    },
+    {
+     "prop": "pee_puddle",
+     "pos": [
+      -3.1,
+      1.6,
+      0.28
+     ],
+     "show": "w0+1.4",
+     "path": [
+      [
+       "w0+1.4",
+       -3.1,
+       1.6,
+       0,
+       0.28,
+       0,
+       0.2
+      ],
+      [
+       "w0+2.6",
+       -3.1,
+       1.6,
+       0,
+       0.28,
+       0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "pee",
+     "w0+1.2",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "At school, the best drawing makes the rules.",
+   "set": "school_yard",
+   "place": {
+    "kyle": [
+     0,
+     0,
+     0
+    ],
+    "mia": [
+     5.2,
+     -1.5,
+     -20
+    ],
+    "theo": [
+     -5.2,
+     -1.5,
+     20
+    ],
+    "zoe": [
+     9.5,
+     -3.5,
+     -35
+    ],
+    "milo": [
+     -9.5,
+     -3.5,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "hold",
+     "at": 0,
+     "item": "sketchpad",
+     "face": "happy",
+     "hold": 99
+    },
+    {
+     "who": "theo",
+     "do": "hold",
+     "at": 0,
+     "item": "sketchpad",
+     "face": "happy",
+     "hold": 99
+    },
+    {
+     "who": "zoe",
+     "do": "hold",
+     "at": 0,
+     "item": "sketchpad",
+     "face": "happy",
+     "hold": 99
+    },
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "sketchpad",
+     "face": "happy",
+     "hold": 99
+    },
+    {
+     "who": "kyle",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0,
+      2.5
+     ]
+    },
+    {
+     "who": "kyle",
+     "do": "hold",
+     "at": "w3",
+     "item": "dragon_drawing",
+     "face": "smug",
+     "hold": 99
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "turkeys": [],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mia",
+      "kyle",
+      "theo"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w4",
+     "on": "kyle",
+     "size": "medium",
+     "az": -12,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w7"
+    }
+   ],
+   "props": [
+    {
+     "prop": "toon_school",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ],
+     "name": "school"
+    }
+   ],
+   "not_shown": {
+    "draw": "the living drawing itself is on screen",
+    "drew": "the living drawing itself is on screen",
+    "drawing": "the drawings are on screen"
+   },
+   "signs": [
+    {
+     "text": "BEST DRAWING",
+     "pos": [
+      0,
+      2.5,
+      7.2
+     ],
+     "show": "w4",
+     "size": 0.45
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w4",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "And Kyle took art lessons.",
+   "set": "school_yard",
+   "place": {
+    "kyle": [
+     0,
+     1.0,
+     10
+    ],
+    "max": [
+     4.6,
+     -1.0,
+     -35
+    ]
+   },
+   "do": [
+    {
+     "who": "kyle",
+     "do": "draw",
+     "at": 0,
+     "item": "pencil",
+     "until": "w4+0.3"
+    },
+    {
+     "who": "kyle",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "turkeys": [],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kyle",
+     "size": "close",
+     "az": 8,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3",
+     "on": [
+      "kyle",
+      "max"
+     ],
+     "size": "medium",
+     "az": -10,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "props": [
+    {
+     "prop": "toon_school",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ],
+     "name": "school"
+    }
+   ],
+   "signs": [
+    {
+     "text": "KYLE",
+     "over": "kyle",
+     "show": 0,
+     "hide": "w3",
+     "z": 6.7
+    }
+   ]
+  },
+  {
+   "text": "Meet Inferno. I rule the school now.",
+   "set": "school_yard",
+   "place": {
+    "kyle": [
+     3.4,
+     1.0,
+     -14
+    ],
+    "max": [
+     -4.4,
+     0.0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "kyle",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "kyle",
+     "do": "pose",
+     "at": "w1",
+     "pose": {
+      "rarm.raise": 95,
+      "larm.raise": 95
+     },
+     "face": "grin",
+     "hold": 1.8
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w1",
+     "face": "terror"
+    },
+    {
+     "who": "max",
+     "do": "shock",
+     "at": "w1+0.3"
+    },
+    {
+     "who": "kyle",
+     "do": "turn",
+     "at": "w6+1.0",
+     "yaw": 40
+    },
+    {
+     "who": "kyle",
+     "do": "face",
+     "at": "w6+1.0",
+     "face": "shock"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "i",
+     "style": "dragon",
+     "at": [
+      0,
+      -39,
+      0
+     ],
+     "scale": 3.0,
+     "z_keys": [
+      [
+       "w1-0.2",
+       -28
+      ],
+      [
+       "w1+0.45",
+       1.5
+      ],
+      [
+       "w1+0.7",
+       0
+      ]
+     ],
+     "talk": [
+      [
+       "w1",
+       "w1+0.9"
+      ],
+      [
+       "w6+0.3",
+       "w6+3.4"
+      ]
+     ],
+     "pitch_keys": [
+      [
+       "w6+0.3",
+       0
+      ],
+      [
+       "w6+0.65",
+       -34
+      ],
+      [
+       "w6+1.0",
+       4
+      ],
+      [
+       "w6+1.35",
+       -36
+      ],
+      [
+       "w6+1.7",
+       4
+      ],
+      [
+       "w6+2.05",
+       -38
+      ],
+      [
+       "w6+2.4",
+       0
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kyle",
+     "size": "medium",
+     "az": -6,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w1-0.15",
+     "on": "prop:big",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w1+0.4"
+    },
+    {
+     "at": "w2+0.1",
+     "on": "kyle",
+     "size": "close",
+     "az": -10,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w6+0.25",
+     "on": "prop:lunch",
+     "size": "medium",
+     "az": 6,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w6+0.65"
+    },
+    {
+     "at": "w6+1.95",
+     "on": "prop:lunch",
+     "size": "medium",
+     "az": -14,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w6+2.05"
+    }
+   ],
+   "frames": [
+    {
+     "name": "big",
+     "pos": [
+      0,
+      -30,
+      0
+     ],
+     "size": [
+      16,
+      4,
+      24
+     ]
+    },
+    {
+     "name": "lunch",
+     "pos": [
+      0,
+      -28,
+      0
+     ],
+     "size": [
+      15,
+      8,
+      20
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "toon_school",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ],
+     "name": "school",
+     "hide": "w6+0.65"
+    },
+    {
+     "prop": "toon_school_bit",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ],
+     "show": "w6+0.65",
+     "hide": "w6+1.35"
+    },
+    {
+     "prop": "toon_school_bit2",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ],
+     "show": "w6+1.35",
+     "hide": "w6+2.05"
+    },
+    {
+     "prop": "school_rubble",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ],
+     "show": "w6+2.05"
+    }
+   ],
+   "sfx": [
+    [
+     "dragon_roar",
+     "w1",
+     0.9
+    ],
+    [
+     "crunch",
+     "w6+0.65",
+     1.0
+    ],
+    [
+     "crunch",
+     "w6+1.35",
+     1.0
+    ],
+    [
+     "crunch",
+     "w6+2.05",
+     1.0
+    ],
+    [
+     "burp",
+     "w6+2.7",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "…I ruled the school.",
+   "set": "school_yard",
+   "place": {
+    "kyle": [
+     0,
+     1.0,
+     0
+    ],
+    "max": [
+     -4.6,
+     -1.0,
+     24
+    ]
+   },
+   "do": [
+    {
+     "who": "kyle",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "kyle",
+     "do": "face",
+     "at": "w3+0.7",
+     "face": "teary"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "i",
+     "style": "dragon",
+     "at": [
+      1.5,
+      -39,
+      0
+     ],
+     "scale": 3.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kyle",
+     "size": "close",
+     "az": -8,
+     "world_az": true,
+     "height": "chest",
+     "move": "push"
+    },
+    {
+     "at": "w3+0.3",
+     "on": [
+      "kyle",
+      "max"
+     ],
+     "size": "wide",
+     "az": 8,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "props": [
+    {
+     "prop": "school_rubble",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ],
+     "name": "school"
+    }
+   ],
+   "lead": 0.15,
+   "sfx": [
+    [
+     "wood_knock",
+     "w3+0.8",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "I have no elbows, sir.",
+   "set": "school_yard",
+   "place": {
+    "max": [
+     3.4,
+     1.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "draw",
+     "at": 0,
+     "item": "pencil",
+     "until": 1.0
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "furious"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": 1.2,
+     "face": "joy"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w3",
+     "face": "worried"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "s0",
+     "style": "stickman:0",
+     "at": [
+      -7.1016786440882385,
+      -3.3065704085914165,
+      11.024766972141396
+     ],
+     "show": 1.0
+    },
+    {
+     "id": "s1",
+     "style": "stickman:1",
+     "at": [
+      -3.3638451475474427,
+      -3.1460397729783596,
+      -5.633910860091703
+     ],
+     "show": 1.03
+    },
+    {
+     "id": "s2",
+     "style": "stickman:2",
+     "at": [
+      0.19191885979194456,
+      -3.1621400026676665,
+      -3.886681827773245
+     ],
+     "show": 1.06
+    },
+    {
+     "id": "s3",
+     "style": "stickman:3",
+     "at": [
+      3.223204182626892,
+      -3.527501876497516,
+      -9.353230400367124
+     ],
+     "show": 1.09
+    },
+    {
+     "id": "s4",
+     "style": "stickman:0",
+     "at": [
+      7.554685373598651,
+      -3.3808203574904607,
+      -9.92034653286089
+     ],
+     "show": 1.12
+    },
+    {
+     "id": "s5",
+     "style": "stickman:1",
+     "at": [
+      -6.879279606599502,
+      -6.809435228277485,
+      -12.176088025481064
+     ],
+     "show": 1.15
+    },
+    {
+     "id": "s6",
+     "style": "stickman:2",
+     "at": [
+      -3.624744761774269,
+      -6.702741733904135,
+      -5.561945178455051
+     ],
+     "show": 1.18
+    },
+    {
+     "id": "s7",
+     "style": "stickman:3",
+     "at": [
+      0.03500868738874435,
+      -6.44084704965752,
+      2.887079927414323
+     ],
+     "show": 1.21
+    },
+    {
+     "id": "s8",
+     "style": "stickman:0",
+     "at": [
+      3.2104913516711218,
+      -6.726616159628922,
+      -13.905272657518012
+     ],
+     "show": 1.24
+    },
+    {
+     "id": "s9",
+     "style": "stickman:1",
+     "at": [
+      7.023585892808889,
+      -6.1669237025531585,
+      4.982158987335353
+     ],
+     "show": 1.27
+    },
+    {
+     "id": "s10",
+     "style": "stickman:2",
+     "at": [
+      -6.987419638696687,
+      -9.77231663011357,
+      -4.5388878744197765
+     ],
+     "show": 1.3
+    },
+    {
+     "id": "s11",
+     "style": "stickman:3",
+     "at": [
+      -3.3622824068550363,
+      -9.788986065280877,
+      -5.3211779151123935
+     ],
+     "show": 1.33
+    },
+    {
+     "id": "s12",
+     "style": "stickman:0",
+     "at": [
+      0.09396201637289331,
+      -9.798640613959785,
+      8.918506090117983
+     ],
+     "show": 1.36
+    },
+    {
+     "id": "s13",
+     "style": "stickman:1",
+     "at": [
+      3.2014198897620276,
+      -9.202876204220575,
+      -0.5391347743589101
+     ],
+     "show": 1.39
+    },
+    {
+     "id": "s14",
+     "style": "stickman:2",
+     "at": [
+      6.967565105996094,
+      -9.727615064620213,
+      -5.157793036299566
+     ],
+     "show": 1.42
+    },
+    {
+     "id": "s15",
+     "style": "stickman:3",
+     "at": [
+      -6.81406311293926,
+      -12.202073787650559,
+      -0.5258851853678124
+     ],
+     "show": 1.45
+    },
+    {
+     "id": "s16",
+     "style": "stickman:0",
+     "at": [
+      -3.7685558658024587,
+      -12.130817608839934,
+      5.73073575594546
+     ],
+     "show": 1.48
+    },
+    {
+     "id": "s17",
+     "style": "stickman:1",
+     "at": [
+      0.03137877509664849,
+      -12.357735618199527,
+      -12.403973972997882
+     ],
+     "show": 1.51
+    },
+    {
+     "id": "s18",
+     "style": "stickman:2",
+     "at": [
+      3.3638236116270344,
+      -12.147219199129601,
+      13.302787768038588
+     ],
+     "show": 1.54
+    },
+    {
+     "id": "s19",
+     "style": "stickman:3",
+     "at": [
+      7.352513552885527,
+      -12.126748550146244,
+      -13.35976422892382
+     ],
+     "show": 1.57
+    },
+    {
+     "id": "hero",
+     "style": "stickman:1",
+     "at": [
+      -1.4,
+      1.8,
+      24
+     ],
+     "show": 1.0,
+     "talk": [
+      [
+       "w0",
+       "w4"
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "medium",
+     "az": -14,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": 0.95,
+     "on": [
+      "max",
+      "prop:army"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "high",
+     "punch": 1.2
+    },
+    {
+     "at": "w0",
+     "on": "prop:hero",
+     "size": "medium",
+     "az": 10,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3+0.35",
+     "on": "max",
+     "size": "close",
+     "az": -10,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "frames": [
+    {
+     "name": "army",
+     "pos": [
+      0,
+      -5,
+      0
+     ],
+     "size": [
+      14,
+      10,
+      5
+     ]
+    },
+    {
+     "name": "hero",
+     "pos": [
+      -1.4,
+      1.8,
+      0
+     ],
+     "size": [
+      3.6,
+      1,
+      5
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "school_rubble",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ]
+    }
+   ],
+   "lead": 1.75,
+   "sfx": [
+    [
+     "ui_scratch",
+     0.1,
+     0.7
+    ],
+    [
+     "ui_scratch",
+     0.5,
+     0.7
+    ],
+    [
+     "pop",
+     1.0,
+     0.8
+    ],
+    [
+     "pop",
+     1.2,
+     0.7
+    ],
+    [
+     "pop",
+     1.4,
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Attack!",
+   "set": "school_yard",
+   "place": {
+    "max": [
+     8.4,
+     3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      0,
+      14
+     ],
+     "face": "scream"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w0+1.1",
+     "face": "shock"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "s0",
+     "style": "stickman:0",
+     "at": [
+      -7.1016786440882385,
+      -3.3065704085914165,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       -7.243712216970003,
+       1.1934295914085835
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+0.75",
+       0
+      ],
+      [
+       "w0+1.03",
+       82
+      ],
+      [
+       "w0+1.13",
+       76
+      ],
+      [
+       "w0+1.23",
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s1",
+     "style": "stickman:1",
+     "at": [
+      -3.3638451475474427,
+      -3.1460397729783596,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       -3.4311220504983915,
+       1.3539602270216404
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+0.82",
+       0
+      ],
+      [
+       "w0+1.10",
+       -80
+      ],
+      [
+       "w0+1.20",
+       -72
+      ],
+      [
+       "w0+1.30",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "style": "stickman:2",
+     "at": [
+      0.19191885979194456,
+      -3.1621400026676665,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       0.19575723698778347,
+       1.3378599973323335
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+0.89",
+       0
+      ],
+      [
+       "w0+1.17",
+       -80
+      ],
+      [
+       "w0+1.27",
+       -72
+      ],
+      [
+       "w0+1.37",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "style": "stickman:3",
+     "at": [
+      3.223204182626892,
+      -3.527501876497516,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       3.2876682662794297,
+       0.9724981235024841
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+0.96",
+       0
+      ],
+      [
+       "w0+1.24",
+       82
+      ],
+      [
+       "w0+1.34",
+       76
+      ],
+      [
+       "w0+1.44",
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s4",
+     "style": "stickman:0",
+     "at": [
+      7.554685373598651,
+      -3.3808203574904607,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       7.705779081070624,
+       1.1191796425095393
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.03",
+       0
+      ],
+      [
+       "w0+1.31",
+       -80
+      ],
+      [
+       "w0+1.41",
+       -72
+      ],
+      [
+       "w0+1.51",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s5",
+     "style": "stickman:1",
+     "at": [
+      -6.879279606599502,
+      -6.809435228277485,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       -7.016865198731492,
+       -2.3094352282774846
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+0.87",
+       0
+      ],
+      [
+       "w0+1.15",
+       -80
+      ],
+      [
+       "w0+1.25",
+       -72
+      ],
+      [
+       "w0+1.35",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s6",
+     "style": "stickman:2",
+     "at": [
+      -3.624744761774269,
+      -6.702741733904135,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       -3.6972396570097548,
+       -2.2027417339041353
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+0.94",
+       0
+      ],
+      [
+       "w0+1.22",
+       82
+      ],
+      [
+       "w0+1.32",
+       76
+      ],
+      [
+       "w0+1.42",
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s7",
+     "style": "stickman:3",
+     "at": [
+      0.03500868738874435,
+      -6.44084704965752,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       0.03570886113651924,
+       -1.9408470496575196
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.01",
+       0
+      ],
+      [
+       "w0+1.29",
+       -80
+      ],
+      [
+       "w0+1.39",
+       -72
+      ],
+      [
+       "w0+1.49",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s8",
+     "style": "stickman:0",
+     "at": [
+      3.2104913516711218,
+      -6.726616159628922,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       3.2747011787045444,
+       -2.2266161596289216
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.08",
+       0
+      ],
+      [
+       "w0+1.36",
+       -80
+      ],
+      [
+       "w0+1.46",
+       -72
+      ],
+      [
+       "w0+1.56",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s9",
+     "style": "stickman:1",
+     "at": [
+      7.023585892808889,
+      -6.1669237025531585,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       7.164057610665067,
+       -1.6669237025531585
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.15",
+       0
+      ],
+      [
+       "w0+1.43",
+       82
+      ],
+      [
+       "w0+1.53",
+       76
+      ],
+      [
+       "w0+1.63",
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s10",
+     "style": "stickman:2",
+     "at": [
+      -6.987419638696687,
+      -9.77231663011357,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       -7.127168031470621,
+       -5.27231663011357
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+0.99",
+       0
+      ],
+      [
+       "w0+1.27",
+       -80
+      ],
+      [
+       "w0+1.37",
+       -72
+      ],
+      [
+       "w0+1.47",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s11",
+     "style": "stickman:3",
+     "at": [
+      -3.3622824068550363,
+      -9.788986065280877,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       -3.429528054992137,
+       -5.288986065280877
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.06",
+       0
+      ],
+      [
+       "w0+1.34",
+       -80
+      ],
+      [
+       "w0+1.44",
+       -72
+      ],
+      [
+       "w0+1.54",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s12",
+     "style": "stickman:0",
+     "at": [
+      0.09396201637289331,
+      -9.798640613959785,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       0.09584125670035118,
+       -5.298640613959785
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.13",
+       0
+      ],
+      [
+       "w0+1.41",
+       82
+      ],
+      [
+       "w0+1.51",
+       76
+      ],
+      [
+       "w0+1.61",
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s13",
+     "style": "stickman:1",
+     "at": [
+      3.2014198897620276,
+      -9.202876204220575,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       3.2654482875572683,
+       -4.7028762042205745
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.20",
+       0
+      ],
+      [
+       "w0+1.48",
+       -80
+      ],
+      [
+       "w0+1.58",
+       -72
+      ],
+      [
+       "w0+1.68",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s14",
+     "style": "stickman:2",
+     "at": [
+      6.967565105996094,
+      -9.727615064620213,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       7.1069164081160165,
+       -5.227615064620213
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.27",
+       0
+      ],
+      [
+       "w0+1.55",
+       -80
+      ],
+      [
+       "w0+1.65",
+       -72
+      ],
+      [
+       "w0+1.75",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s15",
+     "style": "stickman:3",
+     "at": [
+      -6.81406311293926,
+      -12.202073787650559,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       -6.950344375198045,
+       -7.7020737876505585
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.11",
+       0
+      ],
+      [
+       "w0+1.39",
+       82
+      ],
+      [
+       "w0+1.49",
+       76
+      ],
+      [
+       "w0+1.59",
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s16",
+     "style": "stickman:0",
+     "at": [
+      -3.7685558658024587,
+      -12.130817608839934,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       -3.843926983118508,
+       -7.6308176088399335
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.18",
+       0
+      ],
+      [
+       "w0+1.46",
+       -80
+      ],
+      [
+       "w0+1.56",
+       -72
+      ],
+      [
+       "w0+1.66",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s17",
+     "style": "stickman:1",
+     "at": [
+      0.03137877509664849,
+      -12.357735618199527,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       0.032006350598581465,
+       -7.857735618199527
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.25",
+       0
+      ],
+      [
+       "w0+1.53",
+       -80
+      ],
+      [
+       "w0+1.63",
+       -72
+      ],
+      [
+       "w0+1.73",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s18",
+     "style": "stickman:2",
+     "at": [
+      3.3638236116270344,
+      -12.147219199129601,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       3.431100083859575,
+       -7.6472191991296015
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.32",
+       0
+      ],
+      [
+       "w0+1.60",
+       82
+      ],
+      [
+       "w0+1.70",
+       76
+      ],
+      [
+       "w0+1.80",
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s19",
+     "style": "stickman:3",
+     "at": [
+      7.352513552885527,
+      -12.126748550146244,
+      0
+     ],
+     "walk": [
+      [
+       "w0+0.15",
+       7.499563823943237,
+       -7.626748550146244
+      ]
+     ],
+     "speed": 5.5,
+     "pitch_keys": [
+      [
+       "w0+1.39",
+       0
+      ],
+      [
+       "w0+1.67",
+       -80
+      ],
+      [
+       "w0+1.77",
+       -72
+      ],
+      [
+       "w0+1.87",
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "roll",
+     "style": "stickman:roll",
+     "at": [
+      13,
+      -0.6,
+      90
+     ],
+     "z": 1.2,
+     "walk": [
+      [
+       "w0+1.5",
+       -13,
+       -0.6
+      ]
+     ],
+     "speed": 17,
+     "pitch_keys": [
+      [
+       "w0+1.5",
+       0
+      ],
+      [
+       "w0+3.1",
+       -1500
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "close",
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w0"
+    },
+    {
+     "at": "w0+0.55",
+     "on": "prop:army",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "high"
+    },
+    {
+     "at": "w0+1.45",
+     "on": "prop:rollway",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "high"
+    },
+    {
+     "at": "w0+2.6",
+     "on": "max",
+     "size": "close",
+     "az": -10,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "frames": [
+    {
+     "name": "army",
+     "pos": [
+      0,
+      -3,
+      0
+     ],
+     "size": [
+      15,
+      10,
+      5
+     ]
+    },
+    {
+     "name": "rollway",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      9,
+      0.4,
+      5
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "school_rubble",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "bodyfall",
+     "w0+0.95",
+     0.5
+    ],
+    [
+     "bodyfall",
+     "w0+1.08",
+     0.5
+    ],
+    [
+     "bodyfall",
+     "w0+1.21",
+     0.5
+    ],
+    [
+     "bodyfall",
+     "w0+1.34",
+     0.5
+    ],
+    [
+     "bodyfall",
+     "w0+1.47",
+     0.5
+    ],
+    [
+     "bodyfall",
+     "w0+1.60",
+     0.5
+    ],
+    [
+     "wood_knock",
+     "w0+0.90",
+     0.4
+    ],
+    [
+     "wood_knock",
+     "w0+1.01",
+     0.4
+    ],
+    [
+     "wood_knock",
+     "w0+1.12",
+     0.4
+    ],
+    [
+     "wood_knock",
+     "w0+1.23",
+     0.4
+    ],
+    [
+     "wood_knock",
+     "w0+1.34",
+     0.4
+    ],
+    [
+     "wood_knock",
+     "w0+1.45",
+     0.4
+    ],
+    [
+     "wood_knock",
+     "w0+1.56",
+     0.4
+    ],
+    [
+     "boing",
+     "w0+1.8",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Tell my wife… I also have no wife.",
+   "set": "school_yard",
+   "place": {
+    "max": [
+     2.9,
+     0.6,
+     -22
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "max",
+     "do": "look",
+     "at": 0,
+     "nod": 8
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w3",
+     "face": "sus"
+    },
+    {
+     "who": "max",
+     "do": "nod",
+     "at": "w7+0.5"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "s0",
+     "style": "stickman:0",
+     "at": [
+      -7.1016786440882385,
+      -2.3065704085914165,
+      29.97540267495279
+     ],
+     "pitch_keys": [
+      [
+       0,
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s1",
+     "style": "stickman:1",
+     "at": [
+      -3.3638451475474427,
+      -2.1460397729783596,
+      41.38570672657556
+     ],
+     "pitch_keys": [
+      [
+       0,
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "style": "stickman:3",
+     "at": [
+      3.223204182626892,
+      -2.527501876497516,
+      -57.83189575457639
+     ],
+     "pitch_keys": [
+      [
+       0,
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s4",
+     "style": "stickman:0",
+     "at": [
+      7.554685373598651,
+      -2.3808203574904607,
+      34.5285964776521
+     ],
+     "pitch_keys": [
+      [
+       0,
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s5",
+     "style": "stickman:1",
+     "at": [
+      -6.879279606599502,
+      -5.809435228277485,
+      -16.057862898976737
+     ],
+     "pitch_keys": [
+      [
+       0,
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s6",
+     "style": "stickman:2",
+     "at": [
+      -3.624744761774269,
+      -5.702741733904135,
+      9.422259486824942
+     ],
+     "pitch_keys": [
+      [
+       0,
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s7",
+     "style": "stickman:3",
+     "at": [
+      0.03500868738874435,
+      -5.44084704965752,
+      -58.910593581656585
+     ],
+     "pitch_keys": [
+      [
+       0,
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s8",
+     "style": "stickman:0",
+     "at": [
+      3.2104913516711218,
+      -5.726616159628922,
+      -54.39274575612701
+     ],
+     "pitch_keys": [
+      [
+       0,
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s9",
+     "style": "stickman:1",
+     "at": [
+      7.023585892808889,
+      -5.1669237025531585,
+      -38.28966144587426
+     ],
+     "pitch_keys": [
+      [
+       0,
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s10",
+     "style": "stickman:2",
+     "at": [
+      -6.987419638696687,
+      -8.77231663011357,
+      54.621587950939954
+     ],
+     "pitch_keys": [
+      [
+       0,
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s11",
+     "style": "stickman:3",
+     "at": [
+      -3.3622824068550363,
+      -8.788986065280877,
+      -36.41739953843902
+     ],
+     "pitch_keys": [
+      [
+       0,
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s12",
+     "style": "stickman:0",
+     "at": [
+      0.09396201637289331,
+      -8.798640613959785,
+      30.688369494158124
+     ],
+     "pitch_keys": [
+      [
+       0,
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s13",
+     "style": "stickman:1",
+     "at": [
+      3.2014198897620276,
+      -8.202876204220575,
+      51.55863835170254
+     ],
+     "pitch_keys": [
+      [
+       0,
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s14",
+     "style": "stickman:2",
+     "at": [
+      6.967565105996094,
+      -8.727615064620213,
+      53.04525953132392
+     ],
+     "pitch_keys": [
+      [
+       0,
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s15",
+     "style": "stickman:3",
+     "at": [
+      -6.81406311293926,
+      -11.202073787650559,
+      -18.674182433638563
+     ],
+     "pitch_keys": [
+      [
+       0,
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s16",
+     "style": "stickman:0",
+     "at": [
+      -3.7685558658024587,
+      -11.130817608839934,
+      -17.42481539305053
+     ],
+     "pitch_keys": [
+      [
+       0,
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s17",
+     "style": "stickman:1",
+     "at": [
+      0.03137877509664849,
+      -11.357735618199527,
+      2.964218483174399
+     ],
+     "pitch_keys": [
+      [
+       0,
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "s18",
+     "style": "stickman:2",
+     "at": [
+      3.3638236116270344,
+      -11.147219199129601,
+      33.07236176387943
+     ],
+     "pitch_keys": [
+      [
+       0,
+       86
+      ]
+     ]
+    },
+    {
+     "id": "s19",
+     "style": "stickman:3",
+     "at": [
+      7.352513552885527,
+      -11.126748550146244,
+      -47.03365571222005
+     ],
+     "pitch_keys": [
+      [
+       0,
+       -86
+      ]
+     ]
+    },
+    {
+     "id": "hero",
+     "style": "stickman:1",
+     "at": [
+      -1.6,
+      1.2,
+      14
+     ],
+     "pitch_keys": [
+      [
+       0,
+       28
+      ],
+      [
+       "w3",
+       34
+      ],
+      [
+       "w7+0.35",
+       34
+      ],
+      [
+       "w7+0.7",
+       88
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "max",
+      "prop:hero"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w2+0.35",
+     "on": "prop:face",
+     "size": "medium",
+     "az": 8,
+     "world_az": true,
+     "height": "chest",
+     "move": "push"
+    },
+    {
+     "at": "w7+0.25",
+     "on": [
+      "max",
+      "prop:hero"
+     ],
+     "size": "wide",
+     "az": -6,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "frames": [
+    {
+     "name": "hero",
+     "pos": [
+      -1.6,
+      0.6,
+      0
+     ],
+     "size": [
+      3.6,
+      2,
+      4.4
+     ]
+    },
+    {
+     "name": "face",
+     "pos": [
+      -1.5,
+      -0.6,
+      1.4
+     ],
+     "size": [
+      2.8,
+      1,
+      3.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "school_rubble",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "sad",
+     "w3-0.4",
+     0.35
+    ],
+    [
+     "bodyfall",
+     "w7+0.6",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Draw something good. I can't!",
+   "set": "school_yard",
+   "place": {
+    "max": [
+     2.4,
+     1.0,
+     -8
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "at": 0,
+     "item": "pencil",
+     "until": 0.85,
+     "face": "terror"
+    },
+    {
+     "who": "max",
+     "do": "hold",
+     "at": 0.86,
+     "item": "pencil_stub",
+     "face": "shock",
+     "hold": 99
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w0",
+     "face": "worried"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w3",
+     "face": "sob"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "i",
+     "style": "dragon",
+     "at": [
+      1.5,
+      -13,
+      0
+     ],
+     "scale": 2.3,
+     "talk": [
+      [
+       0,
+       1.2
+      ]
+     ],
+     "pitch_keys": [
+      [
+       0,
+       6
+      ],
+      [
+       0.5,
+       -16
+      ],
+      [
+       1.4,
+       -12
+      ]
+     ]
+    },
+    {
+     "id": "d",
+     "style": "doodle_dog",
+     "at": [
+      -3.4,
+      1.0,
+      22
+     ],
+     "talk": [
+      [
+       "w0",
+       "w2+0.5"
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:inf",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": 0.8,
+     "on": "max",
+     "size": "close",
+     "az": -10,
+     "world_az": true,
+     "height": "chest",
+     "punch": 0.87
+    },
+    {
+     "at": "w0",
+     "on": "prop:dog",
+     "size": "medium",
+     "az": 12,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3",
+     "on": "max",
+     "size": "close",
+     "az": -14,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w4"
+    }
+   ],
+   "frames": [
+    {
+     "name": "dog",
+     "pos": [
+      -3.4,
+      1.2,
+      0
+     ],
+     "size": [
+      4,
+      3,
+      4.3
+     ]
+    },
+    {
+     "name": "inf",
+     "pos": [
+      1.5,
+      -11,
+      0
+     ],
+     "size": [
+      9,
+      4,
+      20
+     ]
+    },
+    {
+     "name": "head",
+     "pos": [
+      -3.8,
+      2.4,
+      1.6
+     ],
+     "size": [
+      2.6,
+      2.6,
+      2.8
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "school_rubble",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ]
+    }
+   ],
+   "lead": 1.6,
+   "sfx": [
+    [
+     "dragon_roar",
+     0,
+     0.8
+    ],
+    [
+     "snap",
+     0.86,
+     1.0
+    ]
+   ],
+   "not_shown": {
+    "draw": "he can't: that is the line"
+   }
+  },
+  {
+   "text": "Then draw something bad. Really bad.",
+   "set": "school_yard",
+   "place": {
+    "max": [
+     2.4,
+     1.0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "at": 0,
+     "item": "pencil_stub",
+     "until": "w5+0.4",
+     "face": "worried",
+     "hold": 99
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w4",
+     "face": "sus"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w5+0.4",
+     "face": "evil"
+    },
+    {
+     "who": "max",
+     "do": "draw",
+     "at": "w5+0.6",
+     "item": "pencil_stub"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "i",
+     "style": "dragon",
+     "at": [
+      1.5,
+      -13,
+      0
+     ],
+     "scale": 2.3
+    },
+    {
+     "id": "d",
+     "style": "doodle_dog",
+     "at": [
+      -3.4,
+      1.0,
+      22
+     ],
+     "talk": [
+      [
+       "w0",
+       "w3+0.5"
+      ],
+      [
+       "w4",
+       "w5+0.5"
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:dog",
+     "size": "medium",
+     "az": 10,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3",
+     "on": [
+      "max",
+      "prop:dog"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w4",
+     "on": "prop:head",
+     "size": "medium",
+     "az": 8,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w5+0.5",
+     "on": "max",
+     "size": "medium",
+     "az": -12,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "frames": [
+    {
+     "name": "dog",
+     "pos": [
+      -3.4,
+      1.2,
+      0
+     ],
+     "size": [
+      4,
+      3,
+      4.3
+     ]
+    },
+    {
+     "name": "inf",
+     "pos": [
+      1.5,
+      -11,
+      0
+     ],
+     "size": [
+      9,
+      4,
+      20
+     ]
+    },
+    {
+     "name": "head",
+     "pos": [
+      -3.8,
+      2.4,
+      1.6
+     ],
+     "size": [
+      2.6,
+      2.6,
+      2.8
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "school_rubble",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "ui_scratch",
+     "w5+0.6",
+     0.8
+    ],
+    [
+     "ui_scratch",
+     "w5+1.0",
+     0.8
+    ],
+    [
+     "ui_scratch",
+     "w5+1.4",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "AAAAAAAAAAAH! …Hello.",
+   "set": "school_yard",
+   "place": {
+    "max": [
+     2.8,
+     0.6,
+     -18
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "at": 0,
+     "item": "cat_drawing",
+     "until": 0.6,
+     "face": "evil",
+     "hold": 99
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w0",
+     "face": "shock"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w1",
+     "face": "sus"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w1+2.6",
+     "face": "joy"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c",
+     "style": "potato_cat:scream",
+     "at": [
+      -2.4,
+      1.6,
+      10
+     ],
+     "show": "w0",
+     "hide": "w1-0.25",
+     "hover": 0.12,
+     "scale_keys": [
+      [
+       "w0",
+       0.2
+      ],
+      [
+       "w0+0.15",
+       1.15
+      ],
+      [
+       "w0+0.3",
+       1
+      ]
+     ],
+     "scale": 1.1
+    },
+    {
+     "id": "c2",
+     "style": "potato_cat",
+     "at": [
+      -2.4,
+      1.6,
+      10
+     ],
+     "show": "w1-0.25",
+     "scale": 1.1
+    },
+    {
+     "id": "i",
+     "style": "dragon",
+     "at": [
+      1.5,
+      -13,
+      0
+     ],
+     "scale": 2.3,
+     "hide": "w1+1.15"
+    },
+    {
+     "id": "i",
+     "style": "dragon:cry",
+     "at": [
+      1.5,
+      -13,
+      0
+     ],
+     "scale": 2.3,
+     "show": "w1+1.15",
+     "talk": [
+      [
+       "w1+1.2",
+       "w1+3.4"
+      ]
+     ],
+     "z_keys": [
+      [
+       "w1+2.4",
+       0
+      ],
+      [
+       "w1+3.7",
+       42
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "medium",
+     "az": -8,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w0-0.05",
+     "on": "prop:cat",
+     "size": "medium",
+     "az": 6,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w0+0.1",
+     "punch_amount": 0.25
+    },
+    {
+     "at": "w0+1.1",
+     "on": "prop:cat",
+     "size": "close",
+     "az": 14,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w0+1.4"
+    },
+    {
+     "at": "w1-0.2",
+     "on": "prop:cat",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "move": "hold"
+    },
+    {
+     "at": "w1+1.0",
+     "on": "prop:crying",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w1+2.45",
+     "on": [
+      "max",
+      "prop:cat"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "frames": [
+    {
+     "name": "cat",
+     "pos": [
+      -2.4,
+      1.9000000000000001,
+      0
+     ],
+     "size": [
+      3.6,
+      2.4,
+      3.9
+     ]
+    },
+    {
+     "name": "crying",
+     "pos": [
+      1.5,
+      -10.5,
+      9.0
+     ],
+     "size": [
+      8,
+      4,
+      12
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "school_rubble",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ]
+    }
+   ],
+   "lead": 0.7,
+   "sfx": [
+    [
+     "pop",
+     "w0",
+     0.8
+    ],
+    [
+     "dragon_sob",
+     "w1+1.2",
+     0.9
+    ],
+    [
+     "whoosh",
+     "w1+2.5",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "What IS that? I don't know!",
+   "set": "school_yard",
+   "place": {
+    "max": [
+     2.8,
+     0.6,
+     -10
+    ],
+    "kyle": [
+     7.6,
+     0.0,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "kyle",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      -2.4,
+      1.6
+     ],
+     "face": "terror"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "rarm.raise": 60,
+      "larm.raise": 60,
+      "rarm.swing": 40,
+      "larm.swing": 40
+     },
+     "face": "scream"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c2",
+     "style": "potato_cat",
+     "at": [
+      -2.4,
+      1.6,
+      25
+     ],
+     "scale": 1.1
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kyle",
+     "size": "medium",
+     "az": -6,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w1"
+    },
+    {
+     "at": "w3",
+     "on": "max",
+     "size": "close",
+     "az": -6,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "frames": [
+    {
+     "name": "cat",
+     "pos": [
+      -2.4,
+      1.9000000000000001,
+      0
+     ],
+     "size": [
+      3.6,
+      2.4,
+      3.9
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "school_rubble",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "text": "NEITHER DO I! AAAAAAAH!",
+   "set": "school_yard",
+   "place": {
+    "max": [
+     2.8,
+     0.6,
+     -18
+    ],
+    "kyle": [
+     7.6,
+     0.0,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "kyle",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "max",
+     "do": "hold",
+     "at": "w3+0.9",
+     "item": "eraser",
+     "face": "evil",
+     "hold": 99
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c2",
+     "style": "potato_cat",
+     "at": [
+      -2.4,
+      1.6,
+      10
+     ],
+     "scale": 1.1,
+     "hide": "w0+0.1"
+    },
+    {
+     "id": "c",
+     "style": "potato_cat:scream",
+     "at": [
+      -2.4,
+      1.6,
+      10
+     ],
+     "show": "w0+0.1",
+     "hover": 0.12,
+     "scale": 1.1
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:cat",
+     "size": "medium",
+     "az": 8,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3",
+     "on": "prop:cat",
+     "size": "close",
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w3+0.1",
+     "punch_amount": 0.25
+    },
+    {
+     "at": "w3+0.8",
+     "on": "max",
+     "size": "medium",
+     "az": -10,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w3+1.0"
+    }
+   ],
+   "frames": [
+    {
+     "name": "cat",
+     "pos": [
+      -2.4,
+      1.9000000000000001,
+      0
+     ],
+     "size": [
+      3.6,
+      2.4,
+      3.9
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "school_rubble",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w3+0.95",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Wait…",
+   "set": "school_yard",
+   "place": {
+    "max": [
+     2.6,
+     1.0,
+     72
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "at": 0,
+     "item": "eraser",
+     "until": 1.6,
+     "face": "evil",
+     "hold": 99
+    },
+    {
+     "who": "max",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0.5,
+      1.3
+     ]
+    },
+    {
+     "who": "max",
+     "do": "loop",
+     "at": 0.75,
+     "kind": "scrub",
+     "until": 1.4
+    },
+    {
+     "who": "max",
+     "do": "erase",
+     "at": 1.45
+    },
+    {
+     "who": "max",
+     "do": "turn",
+     "at": 1.4,
+     "yaw": 0
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": 1.62,
+     "face": "shock"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": "w0+0.8",
+     "face": "terror"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c",
+     "style": "potato_cat:scream",
+     "at": [
+      -3.6,
+      -0.8,
+      0
+     ],
+     "hover": 0.1,
+     "scale": 1.1,
+     "walk": [
+      [
+       1.3,
+       -13,
+       0
+      ]
+     ],
+     "speed": 9
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "max",
+      "prop:cat"
+     ],
+     "size": "medium",
+     "az": 34,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": 1.35,
+     "on": "max",
+     "size": "medium",
+     "az": -4,
+     "world_az": true,
+     "height": "chest",
+     "punch": 1.5
+    },
+    {
+     "at": "w0+0.5",
+     "on": "max",
+     "size": "close",
+     "az": -4,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w0+0.8"
+    }
+   ],
+   "frames": [
+    {
+     "name": "cat",
+     "pos": [
+      -3.6,
+      -0.6,
+      0
+     ],
+     "size": [
+      3.6,
+      2.4,
+      3.9
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "school_rubble",
+     "pos": [
+      0,
+      -28,
+      0.0
+     ]
+    }
+   ],
+   "lead": 1.7,
+   "sfx": [
+    [
+     "ui_scratch",
+     0.8,
+     0.8
+    ],
+    [
+     "ui_scratch",
+     1.1,
+     0.8
+    ],
+    [
+     "sparkle",
+     1.45,
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Mum, this one came out wrong.",
+   "set": "paper_world",
+   "place": {
+    "max": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "erase",
+     "at": 0
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "max",
+     "do": "look",
+     "at": 0.5,
+     "nod": -30
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "at": 0.7,
+     "face": "terror"
+    },
+    {
+     "who": "max",
+     "do": "shock",
+     "at": "w5+0.9"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "doodle_dog",
+     "at": [
+      -4.4,
+      -0.8,
+      14
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "max",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "high"
+    },
+    {
+     "at": 0.75,
+     "on": "prop:world",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "move": "pull",
+     "amount": 0.4
+    },
+    {
+     "at": "w0+0.7",
+     "on": "prop:hand",
+     "size": "medium",
+     "az": -8,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w5+0.35",
+     "on": "max",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "high"
+    },
+    {
+     "at": "w5+1.25",
+     "on": "prop:drop",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "frames": [
+    {
+     "name": "world",
+     "pos": [
+      0,
+      -3,
+      0
+     ],
+     "size": [
+      20,
+      2,
+      26
+     ]
+    },
+    {
+     "name": "hand",
+     "pos": [
+      3.5,
+      -4,
+      1
+     ],
+     "size": [
+      12,
+      4,
+      22
+     ]
+    },
+    {
+     "name": "drop",
+     "pos": [
+      0,
+      -1,
+      0
+     ],
+     "size": [
+      8,
+      3,
+      14
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "giant_pencil",
+     "pos": [
+      4,
+      -6,
+      5
+     ],
+     "hide": "w5+0.3",
+     "path": [
+      [
+       0,
+       4,
+       -6,
+       0,
+       7
+      ],
+      [
+       "w0",
+       4,
+       -6,
+       0,
+       5
+      ],
+      [
+       "w2",
+       3.4,
+       -6,
+       4,
+       6
+      ],
+      [
+       "w5",
+       4,
+       -6,
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "prop": "giant_eraser",
+     "pos": [
+      0,
+      0,
+      30
+     ],
+     "show": "w5+0.3",
+     "path": [
+      [
+       "w5+0.3",
+       0,
+       0,
+       0,
+       30
+      ],
+      [
+       "w5+1.1",
+       0,
+       0,
+       0,
+       13
+      ],
+      [
+       "w5+1.7",
+       0,
+       0,
+       0,
+       11
+      ],
+      [
+       "w5+2.15",
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "lead": 1.7,
+   "sfx": [
+    [
+     "rise",
+     0.75,
+     0.5
+    ],
+    [
+     "whoosh",
+     "w5+1.75",
+     0.9
+    ],
+    [
+     "hit_soft",
+     "w5+2.1",
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Told you that kid couldn't draw. Aaaaaah.",
+   "set": "void_black",
+   "place": {},
+   "do": [],
+   "turkeys": [],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 0
+     },
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w2",
+     "on": {
+      "x": 0,
+      "y": 0
+     },
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w5",
+     "on": {
+      "x": 0,
+      "y": 0
+     },
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w6+0.2",
+     "on": {
+      "x": 0,
+      "y": 0
+     },
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "lead": 0.0,
+   "not_shown": {
+    "draw": "black screen: only voices",
+    "couldn't": "black"
+   }
+  }
+ ]
+}

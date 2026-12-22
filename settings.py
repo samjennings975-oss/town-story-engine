@@ -14,8 +14,8 @@ SETTINGS = os.path.join(ROOT, "settings.json")
 KEYS = os.path.join(ROOT, "keys.env")
 
 DEFAULTS = {
-    "voice": {"provider": "edge", "speed": 1.1,
-              "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
+    "voice": {"provider": "kokoro", "speed": 0.86, "pause": 0.42, "max_speedup": 1.0,
+              "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_fenrir", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
     "blender": "",
     "render_jobs": 3,
 }

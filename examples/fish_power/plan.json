@@ -1,0 +1,1935 @@
+{
+ "cast": {
+  "tyler": "jax",
+  "tyler2": "jax_mayor",
+  "james": "kai",
+  "baker": "lunchlady",
+  "mayor": "mayor",
+  "mayor2": "mayor_nohat",
+  "zoe": "zoe",
+  "mia": "mia",
+  "theo": "theo",
+  "milo": "milo",
+  "remy": "remy"
+ },
+ "beats": [
+  {
+   "text": "In this town, when you turn 14, you pick a fish.",
+   "set": "river",
+   "place": {
+    "zoe": [
+     -6,
+     1,
+     -55
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "run",
+     "to": [
+      3.4,
+      1
+     ],
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "turn",
+     "yaw": -35,
+     "at": "w5"
+    },
+    {
+     "who": "zoe",
+     "do": "hold",
+     "item": "fish_pink",
+     "at": "w10",
+     "face": "joy",
+     "hold": 99
+    }
+   ],
+   "signs": [
+    {
+     "text": "14",
+     "over": "zoe",
+     "show": "w6",
+     "z": 7.0,
+     "size": 1.4
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "f",
+     "style": "fish:pink",
+     "at": [
+      9.5,
+      1,
+      60
+     ],
+     "scale": 0.6,
+     "z_keys": [
+      [
+       "w6",
+       -2.6
+      ],
+      [
+       "w8",
+       4.2
+      ],
+      [
+       "w10",
+       -2.6
+      ]
+     ],
+     "hide": "w10+0.1"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "zoe",
+     "size": "medium",
+     "height": "chest",
+     "az": -40,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "on": [
+      "zoe",
+      "prop:catch"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -28,
+     "world_az": true,
+     "punch": "w10"
+    }
+   ],
+   "frames": [
+    {
+     "name": "catch",
+     "pos": [
+      8.5,
+      1,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everyone goes to the local river for the ritual.",
+   "set": "river",
+   "place": {
+    "mayor": [
+     -9,
+     2,
+     -90
+    ],
+    "mia": [
+     -6.5,
+     -2.5,
+     -90
+    ],
+    "theo": [
+     -12.5,
+     -2.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "walk",
+     "to": [
+      2,
+      2
+     ],
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "walk",
+     "to": [
+      4,
+      -2.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "walk",
+     "to": [
+      -2,
+      -2.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mayor",
+     "n": 6,
+     "cols": 2,
+     "gap": 4.6,
+     "row": 4.2,
+     "back": 8
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "f",
+     "style": "fish:blue",
+     "at": [
+      11,
+      -2,
+      70
+     ],
+     "scale": 0.6,
+     "z_keys": [
+      [
+       "w5",
+       -2.6
+      ],
+      [
+       "w6",
+       3.4
+      ],
+      [
+       "w8",
+       -2.6
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "wide",
+     "height": "chest",
+     "az": -40,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "mia",
+      "mayor",
+      "prop:water"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -45,
+     "world_az": true
+    }
+   ],
+   "frames": [
+    {
+     "name": "water",
+     "pos": [
+      10,
+      -1,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My name's Tyler, and I'm the dumbest kid in town.",
+   "set": "river",
+   "place": {
+    "tyler": [
+     -5,
+     2,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "tyler",
+     "do": "walk",
+     "to": [
+      -1.6,
+      3.2
+     ],
+     "at": 0
+    },
+    {
+     "who": "tyler",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "tyler",
+     "do": "wave",
+     "at": "w1"
+    },
+    {
+     "who": "tyler",
+     "do": "fall",
+     "at": "w7",
+     "face": "shock"
+    }
+   ],
+   "signs": [
+    {
+     "text": "TYLER",
+     "over": "tyler",
+     "show": "w2",
+     "hide": "w6",
+     "z": 6.7
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "tyler",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "tyler",
+     "size": "wide",
+     "height": "chest",
+     "az": -15,
+     "world_az": true,
+     "kick": "w7"
+    }
+   ]
+  },
+  {
+   "text": "When you pick a fish, it gives you a new power.",
+   "set": "river",
+   "place": {
+    "mia": [
+     2,
+     1,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "hold",
+     "item": "fish_blue",
+     "at": 0,
+     "face": "happy",
+     "hold": 99
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "joy",
+     "at": "w9"
+    }
+   ],
+   "signs": [
+    {
+     "text": "NEW POWER!",
+     "over": "mia",
+     "show": "w9",
+     "z": 6.9,
+     "size": 0.8
+    }
+   ],
+   "sfx": [
+    [
+     "ui_maximize",
+     "w9",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -35,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "mia",
+     "size": "wide",
+     "height": "chest",
+     "az": 10,
+     "world_az": true,
+     "punch": "w9"
+    }
+   ]
+  },
+  {
+   "text": "The baker was able to fly after his,",
+   "set": "river",
+   "place": {
+    "baker": [
+     -1,
+     1,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "baker",
+     "do": "hold",
+     "item": "fish",
+     "at": 0,
+     "face": "shock",
+     "hold": 99
+    },
+    {
+     "who": "baker",
+     "do": "fly",
+     "h": 5.5,
+     "at": "w3",
+     "dur": 0.9
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "face": "joy",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "baker",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "baker",
+     "size": "wide",
+     "height": "ground",
+     "az": -30,
+     "world_az": true,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "and my friend James could breathe under water.",
+   "set": "underwater",
+   "place": {
+    "james": [
+     -1.5,
+     0,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "james",
+     "do": "fly",
+     "h": 2.6,
+     "at": 0,
+     "dur": 0.01
+    },
+    {
+     "who": "james",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "james",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 115,
+      "larm.swing": 35
+     },
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "james",
+     "do": "wave",
+     "at": "w5"
+    }
+   ],
+   "flying": {
+    "james": 2.6
+   },
+   "turkeys": [
+    {
+     "id": "a",
+     "style": "fish:orange",
+     "at": [
+      -7,
+      -4,
+      -90
+     ],
+     "scale": 0.6,
+     "z": 4.5,
+     "walk": [
+      [
+       0,
+       6,
+       -4
+      ]
+     ],
+     "speed": 4
+    },
+    {
+     "id": "c",
+     "style": "fish:pink",
+     "at": [
+      8,
+      -6,
+      90
+     ],
+     "scale": 0.6,
+     "z": 2.4,
+     "walk": [
+      [
+       0,
+       -6,
+       -6
+      ]
+     ],
+     "speed": 4
+    },
+    {
+     "id": "d",
+     "style": "fish:blue",
+     "at": [
+      3.6,
+      -1.5,
+      70
+     ],
+     "scale": 0.6,
+     "z": 1.6,
+     "hover": 0.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "james",
+     "size": "wide",
+     "height": "chest",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "james",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "world_az": true,
+     "punch": "w5"
+    }
+   ]
+  },
+  {
+   "text": "But if you don't catch one before sunset, you turn into a fish forever.",
+   "set": "river",
+   "place": {
+    "remy": [
+     2.6,
+     1,
+     -55
+    ]
+   },
+   "do": [
+    {
+     "who": "remy",
+     "do": "hold",
+     "item": "fishing_rod",
+     "at": 0,
+     "face": "worried",
+     "hold": 99
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "face": "terror",
+     "at": "w7"
+    },
+    {
+     "who": "remy",
+     "do": "turkey",
+     "id": "t",
+     "at": "w11"
+    }
+   ],
+   "look": "dusk",
+   "turkeys": [
+    {
+     "id": "t",
+     "style": "fish:pink",
+     "at": [
+      2.6,
+      1,
+      -20
+     ],
+     "scale": 1.0,
+     "pecks": [
+      "w12",
+      "w13",
+      "w13+0.4"
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "remy",
+     "size": "wide",
+     "height": "chest",
+     "az": -20,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "remy",
+     "size": "medium",
+     "height": "chest",
+     "az": -35,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "remy",
+     "size": "wide",
+     "height": "chest",
+     "az": -5,
+     "world_az": true,
+     "punch": "w11"
+    },
+    {
+     "at": "w12",
+     "on": {
+      "x": 2.6,
+      "y": 1,
+      "yaw": -20
+     },
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Because I'm so dumb, when I tried to catch the fish,",
+   "set": "river",
+   "place": {
+    "tyler": [
+     -6,
+     1,
+     -55
+    ]
+   },
+   "do": [
+    {
+     "who": "tyler",
+     "do": "run",
+     "to": [
+      2.6,
+      1
+     ],
+     "at": 0,
+     "stop": true
+    },
+    {
+     "who": "tyler",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "tyler",
+     "do": "turn",
+     "yaw": -45,
+     "at": "w4+0.2"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "f",
+     "style": "fish:orange",
+     "at": [
+      10,
+      1,
+      60
+     ],
+     "scale": 0.6,
+     "z_keys": [
+      [
+       "w5",
+       -2.6
+      ],
+      [
+       "w7",
+       3.6
+      ],
+      [
+       "w10",
+       -2.6
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "tyler",
+     "size": "medium",
+     "height": "chest",
+     "az": -35,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "tyler",
+      "prop:catch"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -25,
+     "world_az": true
+    }
+   ],
+   "frames": [
+    {
+     "name": "catch",
+     "pos": [
+      9,
+      1,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I held my rod backwards.",
+   "set": "river",
+   "place": {
+    "tyler": [
+     2.6,
+     1,
+     -55
+    ]
+   },
+   "do": [
+    {
+     "who": "tyler",
+     "do": "hold",
+     "item": "fishing_rod_backwards",
+     "at": 0,
+     "face": "grin",
+     "hold": 99
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "tyler",
+     "size": "wide",
+     "height": "chest",
+     "az": -14,
+     "world_az": true,
+     "punch": "w4"
+    }
+   ]
+  },
+  {
+   "text": "The whole town laughed at me.",
+   "set": "river",
+   "place": {
+    "zoe": [
+     -6.2,
+     -0.5,
+     -15
+    ],
+    "mia": [
+     -1.8,
+     -1.4,
+     0
+    ],
+    "milo": [
+     2.6,
+     -0.5,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "point",
+     "xy": [
+      2,
+      8
+     ],
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w2"
+    },
+    {
+     "who": "milo",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "zoe",
+     "do": "hop",
+     "at": "w4"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 6,
+     "cols": 3,
+     "gap": 4.4,
+     "row": 4,
+     "back": 6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "zoe",
+      "mia",
+      "milo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 5,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Then something pulled.",
+   "set": "river",
+   "place": {
+    "tyler": [
+     -4.5,
+     3.5,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "tyler",
+     "do": "hold",
+     "item": "fishing_rod_backwards",
+     "at": 0,
+     "face": "worried",
+     "hold": 99
+    },
+    {
+     "who": "tyler",
+     "do": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "tyler",
+     "do": "hold",
+     "item": "fishing_rod_backwards",
+     "at": "w2+0.2",
+     "face": "shock",
+     "hold": 99
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "tyler",
+     "size": "medium",
+     "height": "chest",
+     "az": 42,
+     "world_az": true,
+     "punch": "w2"
+    }
+   ]
+  },
+  {
+   "text": "It dragged me across the grass, and James had to grab me.",
+   "set": "river",
+   "place": {
+    "tyler": [
+     -4.5,
+     3.5,
+     60
+    ],
+    "james": [
+     -7.5,
+     -2.8,
+     -55
+    ]
+   },
+   "do": [
+    {
+     "who": "tyler",
+     "do": "hold",
+     "item": "fishing_rod_backwards",
+     "at": 0,
+     "face": "scream",
+     "hold": 99
+    },
+    {
+     "who": "tyler",
+     "do": "backwards",
+     "dist": 8,
+     "dur": 2.1,
+     "at": "w1"
+    },
+    {
+     "who": "james",
+     "do": "run",
+     "to": [
+      -0.4,
+      0.3
+     ],
+     "at": "w6",
+     "stop": true
+    },
+    {
+     "who": "james",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "james",
+     "do": "turn",
+     "yaw": -50,
+     "at": "w8"
+    },
+    {
+     "who": "james",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       88,
+       88
+      ]
+     },
+     "at": "w9",
+     "face": "scream",
+     "keep": true
+    }
+   ],
+   "contacts": [
+    [
+     "james",
+     "tyler",
+     "w6",
+     "end"
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "tyler",
+     "size": "wide",
+     "height": "chest",
+     "az": 38,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w6+0.25",
+     "on": [
+      "tyler",
+      "james"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -4,
+     "world_az": true,
+     "punch": "w10",
+     "pose_at": "w10"
+    }
+   ]
+  },
+  {
+   "text": "To everyone's surprise, I caught the biggest fish in 1000 years.",
+   "set": "river",
+   "place": {
+    "tyler": [
+     2.4,
+     1,
+     -55
+    ],
+    "zoe": [
+     -4.6,
+     -1.4,
+     -45
+    ],
+    "mia": [
+     -9.4,
+     -0.4,
+     -45
+    ]
+   },
+   "do": [
+    {
+     "who": "tyler",
+     "do": "hold",
+     "item": "fishing_rod",
+     "at": 0,
+     "face": "shock",
+     "hold": 99
+    },
+    {
+     "who": "zoe",
+     "do": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "mia",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "g",
+     "style": "fish:gold:crown",
+     "at": [
+      13.5,
+      -1,
+      50
+     ],
+     "scale": 2.7,
+     "z_keys": [
+      [
+       "w3",
+       -10
+      ],
+      [
+       "w5",
+       2.2
+      ],
+      [
+       "w6",
+       -1.4
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      13,
+      -1,
+      0
+     ],
+     "size": [
+      6,
+      4,
+      9
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w3",
+     0.8
+    ],
+    [
+     "thud",
+     "w6",
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "zoe",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": [
+      "tyler",
+      "prop:giant"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -5,
+     "world_az": true,
+     "punch": "w5"
+    },
+    {
+     "at": "w7",
+     "on": "prop:giant",
+     "size": "medium",
+     "height": "ground",
+     "az": 25,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "The whole town goes silent, and then the fish says:",
+   "set": "river",
+   "place": {
+    "zoe": [
+     -6.4,
+     -0.5,
+     -40
+    ],
+    "mia": [
+     -1.8,
+     -1.4,
+     -35
+    ],
+    "milo": [
+     2.6,
+     -0.5,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "milo",
+     "do": "shock",
+     "at": "w1"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "mia",
+     "n": 6,
+     "cols": 3,
+     "gap": 4.4,
+     "row": 4,
+     "back": 6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "turkeys": [
+    {
+     "id": "g",
+     "style": "fish:gold:crown",
+     "at": [
+      13.5,
+      -1,
+      50
+     ],
+     "scale": 2.7,
+     "z_keys": [
+      [
+       0,
+       -1.4
+      ]
+     ],
+     "hover": 0.12
+    }
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      13,
+      -1,
+      0
+     ],
+     "size": [
+      6,
+      4,
+      9
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "zoe",
+      "mia",
+      "milo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -20,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "prop:giant",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "YOU will become the mayor of this town.",
+   "set": "river",
+   "place": {
+    "tyler": [
+     2.4,
+     1,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "tyler",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "g",
+     "style": "fish:gold:crown",
+     "at": [
+      13.5,
+      -1,
+      50
+     ],
+     "scale": 2.7,
+     "z_keys": [
+      [
+       0,
+       -1.4
+      ]
+     ],
+     "hover": 0.12,
+     "talk": [
+      [
+       0,
+       "w7+0.4"
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      13,
+      -1,
+      0
+     ],
+     "size": [
+      6,
+      4,
+      9
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "MAYOR?!",
+     "over": "tyler",
+     "show": "w4",
+     "z": 6.9,
+     "size": 0.9
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:giant",
+     "size": "medium",
+     "height": "chest",
+     "az": 35,
+     "world_az": true,
+     "punch": "w0+0.1"
+    },
+    {
+     "at": "w4",
+     "on": [
+      "tyler",
+      "prop:giant"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -5,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "I scream: WHAT!",
+   "set": "river",
+   "place": {
+    "tyler": [
+     2.4,
+     1,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "tyler",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "tyler",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 160,
+      "larm.swing": 160
+     },
+     "face": "scream",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "tyler",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "world_az": true,
+     "punch": "w2"
+    }
+   ]
+  },
+  {
+   "text": "I'm the dumbest kid in town, I can't do that!",
+   "set": "river",
+   "place": {
+    "tyler": [
+     1.5,
+     1,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "tyler",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "tyler",
+     "do": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "tyler",
+     "do": "walk",
+     "to": [
+      -3.5,
+      3
+     ],
+     "at": "w6"
+    },
+    {
+     "who": "tyler",
+     "do": "face",
+     "face": "scream",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "tyler",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "tyler",
+     "size": "wide",
+     "height": "chest",
+     "az": 20,
+     "world_az": true,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "The old mayor smiles.",
+   "set": "river",
+   "place": {
+    "mayor": [
+     -5,
+     1,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "nod",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "world_az": true,
+     "punch": "w3"
+    }
+   ]
+  },
+  {
+   "text": "He walks over and puts his hat on my head.",
+   "set": "river",
+   "place": {
+    "mayor": [
+     -8.5,
+     1,
+     -55
+    ],
+    "mayor2": [
+     -1.3,
+     1,
+     -55
+    ],
+    "tyler": [
+     2,
+     1.4,
+     25
+    ],
+    "tyler2": [
+     2,
+     1.4,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "walk",
+     "to": [
+      -1.3,
+      1
+     ],
+     "at": 0,
+     "stop": true
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "hide",
+     "at": "w5"
+    },
+    {
+     "who": "mayor2",
+     "do": "show",
+     "at": "w5"
+    },
+    {
+     "who": "mayor2",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 125,
+      "rarm.raise": -6
+     },
+     "face": "smug",
+     "at": "w5",
+     "keep": true
+    },
+    {
+     "who": "mayor2",
+     "do": "hold",
+     "item": "top_hat",
+     "at": "w5",
+     "until": "w8",
+     "arm": "down",
+     "hold": 99
+    },
+    {
+     "who": "tyler",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "tyler",
+     "do": "hide",
+     "at": "w8"
+    },
+    {
+     "who": "tyler2",
+     "do": "show",
+     "at": "w8"
+    },
+    {
+     "who": "tyler2",
+     "do": "face",
+     "face": "shock",
+     "at": "w8"
+    },
+    {
+     "who": "tyler2",
+     "do": "hop",
+     "at": "w8"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w8",
+     0.7
+    ]
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "contacts": [
+    [
+     "mayor",
+     "mayor2",
+     0,
+     "end"
+    ],
+    [
+     "tyler",
+     "tyler2",
+     0,
+     "end"
+    ],
+    [
+     "mayor2",
+     "tyler",
+     0,
+     "end"
+    ],
+    [
+     "mayor2",
+     "tyler2",
+     0,
+     "end"
+    ],
+    [
+     "mayor",
+     "tyler",
+     0,
+     "end"
+    ],
+    [
+     "mayor",
+     "tyler2",
+     0,
+     "end"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "wide",
+     "height": "chest",
+     "az": -25,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "mayor2",
+      "tyler2"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "punch": "w8"
+    }
+   ]
+  },
+  {
+   "text": "Then he whispers one word: run.",
+   "set": "river",
+   "place": {
+    "mayor2": [
+     1.9,
+     1.6,
+     40
+    ],
+    "tyler2": [
+     -2.4,
+     1.4,
+     -15
+    ],
+    "james": [
+     5.4,
+     -1.6,
+     55
+    ],
+    "zoe": [
+     3,
+     -9.5,
+     55
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor2",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": 14,
+      "larm.swing": 60
+     },
+     "face": "smug",
+     "at": "w1"
+    },
+    {
+     "who": "mayor2",
+     "do": "face",
+     "face": "terror",
+     "at": "w5+0.5"
+    },
+    {
+     "who": "tyler2",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "tyler2",
+     "do": "face",
+     "face": "terror",
+     "at": "w5"
+    },
+    {
+     "who": "tyler2",
+     "do": "run",
+     "to": [
+      -30,
+      6
+     ],
+     "at": "w5+0.25"
+    },
+    {
+     "who": "james",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "james",
+     "do": "run",
+     "to": [
+      -26,
+      -1.2
+     ],
+     "at": "w5+0.6"
+    },
+    {
+     "who": "zoe",
+     "do": "run",
+     "to": [
+      -26,
+      -9.5
+     ],
+     "at": "w5+0.6"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "g",
+     "style": "fish:gold:crown",
+     "at": [
+      16,
+      -5.2,
+      70
+     ],
+     "scale": 2.7,
+     "z_keys": [
+      [
+       "w5",
+       -10
+      ],
+      [
+       "w5+0.7",
+       3
+      ],
+      [
+       "w5+1.4",
+       0
+      ]
+     ],
+     "walk": [
+      [
+       "w5+0.9",
+       -20,
+       -5.2
+      ]
+     ],
+     "speed": 9,
+     "talk": [
+      [
+       "w5+0.7",
+       "w5+4.5"
+      ]
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "PART 2?",
+     "over": "tyler2",
+     "follow": true,
+     "yaw": 55,
+     "z": 7.7,
+     "show": "w5+2.4",
+     "size": 0.7
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w5",
+     0.8
+    ],
+    [
+     "thud",
+     "w5+1.4",
+     0.9
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mayor2",
+      "tyler2"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "world_az": true,
+     "punch": "w5"
+    },
+    {
+     "at": "w5+0.3",
+     "on": "tyler2",
+     "size": "wide",
+     "height": "chest",
+     "az": 40,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w5+2.2",
+     "on": "tyler2",
+     "size": "medium",
+     "height": "chest",
+     "az": 55,
+     "world_az": true,
+     "follow": true
+    }
+   ]
+  }
+ ]
+}

@@ -28,6 +28,12 @@ Most people using this folder are beginners: often young, often new to coding an
 
 If `settings.json` does not exist yet, the user has not been set up: start with the `setup` skill before anything else.
 
+## Not a 3D "In this town" story?
+
+2D maths and history, serious maths, 2D horror, the PS2 game look and satisfying ball videos are made another way: read
+**SHORTS.md**. On a fresh cloud machine run `bash shorts_setup.sh` first (add `--3d` for the 3D stories), then use
+`.venv/bin/python` for every command.
+
 ## The commands (you run these)
 
 ```
@@ -66,5 +72,7 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 | `bounce/STORY_PIPELINE.md` | all staging rules, sets, verbs, props, checks |
 | `bounce/tools/plan_story.py` | plan.json format (docstring) -> animated segments |
 | `bounce/render/`, `bounce/render/setlib/` | sets (built-in and saved) |
+| `SHORTS.md`, `shorts_setup.sh` | the 2D and ball styles, and getting a cloud machine ready |
+| `tools/short_kit.py`, `tools/starters/` | the shared kit for new 2D Shorts, and one small complete starter per style |
 | `examples/demo/` | the smallest complete example (script.txt + plan.json) |
 | `assets/` | characters, set models, sounds, textures, fonts |

@@ -11,3 +11,9 @@ cast_lineup.png
 
 # your own recording notes
 FILMING_NOTES.md
+
+# made by shorts_setup.sh
+.venv/
+.venv-blender/
+# recordings and pictures of videos being made with tools/short_kit.py
+shorts_work/

@@ -4,6 +4,7 @@ core/propinfo.py. Every builder makes its parts around a root empty: base at z =
     root = build("cookie_jar")            # -> empty with the parts parented to it
 """
 import math
+import os
 import random
 
 import bmesh
@@ -80,9 +81,9 @@ class Kit:
                 bm.faces.new((a, b, c, d))
         return self._ob(bm, color, loc, rot, rough, emit, 0.0, True)
 
-    def sphere(self, r, loc, color, scale=(1, 1, 1), rough=0.5, emit=0.0):
+    def sphere(self, r, loc, color, scale=(1, 1, 1), rough=0.5, emit=0.0, segs=20):
         bm = bmesh.new()
-        bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=r)
+        bmesh.ops.create_uvsphere(bm, u_segments=segs, v_segments=segs * 3 // 5, radius=r)
         bmesh.ops.scale(bm, vec=scale, verts=bm.verts)
         return self._ob(bm, color, loc, (0, 0, 0), rough, emit, 0.0, True)
 
@@ -348,6 +349,60 @@ def pool_noodle(k):
     k.cyl(0.12, 5.02, (0, 1.9, 0.32), "#be185d", rot=(90, 0, 0), sides=10, bevel=0.0)   # hollow core
 
 
+def _rod(k, d):
+    """Fishing rod held at the origin; d = 1: tip away from the holder, d = -1: held backwards (tip over the shoulder)."""
+    c, s = math.cos(math.radians(32)), math.sin(math.radians(32))
+    at = lambda u: (0, d * u * c, u * s)                                         # noqa: E731  point along the rod
+    tilt = (-(90 - 32) * d, 0, 0)
+    k.cyl(0.15, 1.7, at(0.1), "#7c4a24", rot=tilt, sides=12)                     # cork handle
+    k.cyl(0.085, 5.6, at(3.2), "#ef4444", rot=tilt, r2=0.035, sides=10, bevel=0.0)
+    k.cyl(0.3, 0.28, (0, at(0.7)[1], at(0.7)[2] - 0.3), "#cbd5e1", rot=(0, 90, 0), sides=16)   # reel
+    _x, ty, tz = at(6.0)
+    drop = 6.2 if d > 0 else 2.6
+    k.cyl(0.025, drop, (0, ty, tz - drop / 2), "#f8fafc", sides=6, bevel=0.0)    # line
+    if d > 0:
+        k.sphere(0.26, (0, ty, tz - drop), "#ef4444")                             # float
+        k.sphere(0.2, (0, ty, tz - drop + 0.2), "#ffffff")
+    else:
+        k.torus(0.2, 0.05, (0, ty, tz - drop - 0.2), "#cbd5e1", rot=(90, 0, 0), seg=16, ring=6)   # hook, in the air
+
+
+def fishing_rod(k):
+    _rod(k, 1)
+
+
+def fishing_rod_backwards(k):
+    _rod(k, -1)
+
+
+def _hand_fish(k, body, fin):
+    """A palm-sized cartoon fish seen from the side (nose toward +x)."""
+    for sy in (-1, 1):
+        k.sphere(0.17, (0.52, sy * 0.24, 0.72), "#ffffff", scale=(1, 0.6, 1), rough=0.2)
+        k.sphere(0.09, (0.56, sy * 0.33, 0.72), "#111111", scale=(1, 0.5, 1), rough=0.2)
+    k.sphere(0.6, (0.1, 0, 0.6), body, scale=(1.35, 0.5, 0.85), rough=0.3)
+    k.box((0.55, 0.12, 0.55), (-0.85, 0, 0.6), fin, rot=(0, 45, 0), bevel=0.05)
+    k.box((0.6, 0.1, 0.3), (0.05, 0, 1.12), fin, bevel=0.04)
+
+
+def fish(k):
+    _hand_fish(k, "#ff8a1f", "#ffd23f")
+
+
+def fish_blue(k):
+    _hand_fish(k, "#2f7df0", "#7dd3fc")
+
+
+def fish_pink(k):
+    _hand_fish(k, "#f25aa3", "#c084fc")
+
+
+def top_hat(k):
+    k.cyl(1.05, 0.14, (0, 0, 0.07), "#17181d", sides=28)
+    k.cyl(0.68, 1.3, (0, 0, 0.75), "#17181d", sides=28)
+    k.cyl(0.7, 0.26, (0, 0, 0.3), "#22d3ee", sides=28, bevel=0.0)
+
+
 def oven_mitt(k):
     k.box((0.75, 0.6, 1.0), (0, 0, 0.5), "#ef4444", rough=0.9, bevel=0.22)
     k.box((0.3, 0.45, 0.55), (0.42, 0.05, 0.62), "#ef4444", rot=(0, 25, 0), rough=0.9, bevel=0.12)  # thumb
@@ -606,12 +661,220 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+# ------------------------------------------------------------------ drawings come alive (2026-12-22)
+
+def _doodle_lines(k, y, z, s=1.0, face=False):
+    """A kid's crayon dog on a page. face=True: on an upright page (x, z), else flat on the floor (x, y)."""
+    def ln(x0, v0, x1, v1, c="#7a4a24", w=0.07):
+        L, a = math.hypot(x1 - x0, v1 - v0) * s, math.degrees(math.atan2(v1 - v0, x1 - x0))
+        mx, mv = (x0 + x1) / 2 * s, (v0 + v1) / 2 * s
+        if face:
+            k.box((L, 0.03, w), (mx, y, z + mv), c, rot=(0, -a, 0), bevel=0.0)
+        else:
+            k.box((L, w, 0.03), (mx, y + mv, z), c, rot=(0, 0, a), bevel=0.0)
+    for seg in ((-0.5, 0.1, 0.4, 0.2), (0.4, 0.2, 0.4, -0.15), (0.4, -0.15, -0.5, -0.2), (-0.5, -0.2, -0.5, 0.1)):
+        ln(*seg)
+    for x in (-0.45, -0.25, -0.05, 0.15, 0.35):
+        ln(x, -0.18, x + 0.04, -0.6)
+    for seg in ((0.4, 0.2, 0.75, 0.45), (0.75, 0.45, 0.8, 0.1), (0.8, 0.1, 0.4, 0.0), (-0.5, 0.1, -0.75, 0.4)):
+        ln(*seg)
+
+
+def sketchbook(k):
+    k.box((3.4, 2.3, 0.16), (0, 0, 0.08), "#2563eb", bevel=0.04)
+    for sx in (-1, 1):
+        k.box((1.55, 2.1, 0.1), (sx * 0.82, 0, 0.2), "#fbfaf4", bevel=0.02)
+    for j in range(7):
+        k.torus(0.13, 0.03, (0, -0.85 + j * 0.28, 0.24), "#9ca3af", rot=(90, 0, 0), seg=12, ring=6)
+    before = set(k.root.children)
+    _doodle_lines(k, 0.0, 0.27, 0.8)
+    for o in k.root.children:
+        if o not in before:
+            o.location.x += 0.82
+
+
+def sketchpad(k):                                    # the same book, held up
+    k.box((1.7, 0.14, 2.0), (0, 0, 1.0), "#2563eb", bevel=0.04)
+    k.box((1.55, 0.06, 1.8), (0, -0.09, 1.0), "#fbfaf4", bevel=0.01)
+    k.box((1.55, 0.06, 1.8), (0, 0.09, 1.0), "#fbfaf4", bevel=0.01)
+    _doodle_lines(k, 0.14, 1.05, 0.85, face=True)
+
+
+def dragon_drawing(k):                               # Kyle's perfect drawing of Inferno, held up
+    k.box((2.6, 0.14, 3.0), (0, 0, 1.5), "#7c3aed", bevel=0.04)
+    k.box((2.4, 0.06, 2.8), (0, 0.08, 1.5), "#fbfaf4", bevel=0.01)
+    me = bpy.data.meshes.new("dragon_page")
+    me.from_pydata([(1.15, 0.125, 0.2), (-1.15, 0.125, 0.2), (-1.15, 0.125, 2.8), (1.15, 0.125, 2.8)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        uv.data[i].uv = c
+    m = bpy.data.materials.new("dragon_page")
+    m.use_nodes = True
+    tex = m.node_tree.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(os.path.join(S.ROOT, "assets", "textures", "inferno_drawing.png"), check_existing=True)
+    bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Roughness"].default_value = 0.9
+    m.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    me.materials.append(m)
+    ob = bpy.data.objects.new("dragon_page", me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.parent = k.root
+
+
+def cat_drawing(k):                                  # Max's "cat", an upright sheet: facing +y
+    k.box((2.6, 0.06, 3.0), (0, 0, 1.5), "#fbfaf4", bevel=0.01)
+    pts = [(0.95 * math.cos(a) * (1 + 0.1 * math.sin(3 * a)), 0.75 * math.sin(a)) for a in
+           [i * math.pi / 9 for i in range(19)]]
+    for (x0, v0), (x1, v1) in zip(pts, pts[1:]):
+        L, a = math.hypot(x1 - x0, v1 - v0), math.degrees(math.atan2(v1 - v0, x1 - x0))
+        k.box((L + 0.05, 0.04, 0.1), ((x0 + x1) / 2, 0.05, 1.4 + (v0 + v1) / 2), "#94602a", rot=(0, -a, 0), bevel=0.0)
+    for x, z, r in ((0.3, 1.75, 0.2), (0.62, 1.5, 0.13)):
+        k.sphere(r, (x, 0.05, z), "#1b1b22", scale=(1, 0.2, 1))
+        k.sphere(r * 0.6, (x, 0.09, z), "#ffffff", scale=(1, 0.2, 1))
+    for x in (-0.5, -0.15, 0.2, 0.5):
+        k.box((0.09, 0.04, 0.5), (x, 0.05, 0.5), "#1b1b22", bevel=0.0)
+    for z in (1.15, 1.35):
+        k.box((0.7, 0.04, 0.06), (-0.75, 0.06, z), "#1b1b22", rot=(0, (z - 1.25) * 90, 0), bevel=0.0)
+    k.box((0.5, 0.04, 0.08), (-0.1, 0.06, 1.15), "#e11d48", rot=(0, 12, 0), bevel=0.0)
+
+
+def _pencil(k, L, r=0.17, tip=True):
+    k.cyl(r, L, (0, 0, L / 2 + 0.55), "#ffc21a", sides=6, bevel=0.01)
+    k.cyl(r * 1.04, 0.18, (0, 0, L + 0.62), "#c0c4cc", sides=12)
+    k.cyl(r, 0.25, (0, 0, L + 0.82), "#ff7f9f", sides=12)
+    if tip:
+        k.cyl(0.03, 0.42, (0, 0, 0.34), "#f0cfa0", r2=r, sides=6, bevel=0.0)
+        k.cyl(0.005, 0.16, (0, 0, 0.08), "#22222a", r2=0.045, sides=6, bevel=0.0)
+    else:                                            # snapped: a splintered end
+        for a in range(5):
+            k.cyl(0.01, 0.35, (0.09 * math.cos(a * 1.26), 0.09 * math.sin(a * 1.26), 0.4), "#f0cfa0", r2=0.07, sides=4, bevel=0.0)
+
+
+def pencil(k):
+    _pencil(k, 1.7)
+
+
+def pencil_stub(k):
+    _pencil(k, 0.35, tip=False)
+
+
+def eraser(k):
+    k.box((0.75, 0.45, 0.8), (0, 0, 0.4), "#ff8fab", bevel=0.12)
+    k.box((0.8, 0.5, 0.6), (0, 0, 0.95), "#3b82f6", bevel=0.04)
+
+
+def pee_puddle(k):
+    k.cyl(1.0, 0.05, (0, 0, 0.03), "#ffe033", rough=0.1, sides=30, bevel=0.0)
+    k.cyl(0.55, 0.05, (0.9, 0.35, 0.028), "#ffe033", rough=0.1, sides=24, bevel=0.0)
+
+
+def pee_arc(k):                                      # from the dog's side (0, 0, 1.7) to the floor 2.2 to the +x
+    for i in range(12):
+        u = i / 11
+        k.sphere(0.1, (2.2 * u, 0, 1.7 + 0.9 * u - 2.6 * u * u), "#ffe033", rough=0.1)
+
+
+def _toon_school(k, bites=0):
+    """Maple Hill School as a cartoon block, 26 x 10 x 15. bites: how many pieces the dragon has eaten (0-2)."""
+    brick, trim, glass = "#c4523f", "#ffffff", "#bfe3ff"
+    cols = [i for i in range(-3, 4) if not (bites >= 1 and i >= 2) and not (bites >= 2 and i <= -1)]
+    for i in cols:
+        x = i * 3.7
+        h = 11.0 if not (bites and i in (1, 0)) else (7.5 if i == 1 else 9.0)
+        k.box((3.72, 9.0, h), (x, 0, h / 2), brick, rough=0.8, bevel=0.03)
+        if h == 11.0:
+            k.box((3.75, 9.6, 0.6), (x, 0, 11.2), trim, bevel=0.05)
+        for z in (3.2, 8.0):
+            if i == 0 and z < 5 or z + 1.5 > h:
+                continue
+            k.box((2.5, 0.2, 2.7), (x, 4.52, z), trim, bevel=0.03)
+            k.box((2.1, 0.2, 2.3), (x, 4.6, z), glass, emit=0.5, bevel=0.0)
+        if bites and i in (0, 1, cols[0], cols[-1]):                       # torn edge
+            for j in range(4):
+                k.box((1.0, 1.0, 1.0), (x - 1.4 + j * 0.95, -2 + 1.4 * j, h + 0.2), brick, rot=(20 * j, 35 * j, 10), rough=0.8)
+    if 0 in cols:
+        k.box((3.0, 0.3, 4.6), (0, 4.6, 2.3), trim, bevel=0.03)
+        k.box((2.5, 0.3, 4.1), (0, 4.7, 2.1), "#1d4ed8", bevel=0.02)
+        k.box((4.2, 2.6, 0.4), (0, 5.6, 5.0), trim, bevel=0.06)
+    if not bites:
+        k.box((9.5, 0.4, 2.2), (0, 4.8, 9.6), "#1d4ed8", bevel=0.05)
+        t = S_text("SCHOOL", (0, 5.05, 9.6), 1.7, "#ffffff")
+        t.parent = k.root
+        k.cyl(0.12, 5.0, (0, 0, 13.6), "#d9dde5", sides=10)
+        k.box((2.4, 0.08, 1.4), (1.25, 0, 15.2), "#facc15", bevel=0.01)
+
+
+def S_text(body, loc, size, color):
+    import sets_school
+    return sets_school.text(body, loc, size, color)
+
+
+def toon_school(k):
+    _toon_school(k, 0)
+
+
+def toon_school_bit(k):
+    _toon_school(k, 1)
+
+
+def toon_school_bit2(k):
+    _toon_school(k, 2)
+
+
+def school_rubble(k):
+    rng = random.Random(4)
+    for i in range(46):
+        x, y, s = rng.gauss(0, 6.0), rng.gauss(0, 2.6), rng.uniform(0.6, 1.9)
+        c = rng.choice(("#c4523f", "#b14634", "#a83f2f", "#ffffff", "#9aa3ad"))
+        k.box((s * 1.3, s, s * 0.8), (x, y, s * 0.35), c, rot=(rng.uniform(-30, 30), rng.uniform(-30, 30), rng.uniform(0, 180)),
+              rough=0.85)
+    k.box((3.0, 0.3, 4.6), (-1.0, 1.0, 2.3), "#ffffff", bevel=0.03)            # only the front door is left standing
+    k.box((2.5, 0.4, 4.1), (-1.0, 1.0, 2.1), "#1d4ed8", bevel=0.02)
+    k.box((6.0, 0.4, 2.0), (4.8, 3.6, 1.0), "#1d4ed8", rot=(-18, 9, 4), bevel=0.05)
+    t = S_text("SCHO", (4.8, 3.95, 1.05), 1.5, "#ffffff")
+    t.rotation_euler.rotate_axis("Z", math.radians(-9))
+    t.parent = k.root
+
+
+SKIN = "#f3c6a5"
+
+
+def _fist(k, x, z, s=1.0):
+    """A child's giant blocky fist, fingers curled toward +y, centred at (x, 0, z); the sleeve goes up."""
+    k.box((7.0 * s, 5.0 * s, 6.4 * s), (x, -1.2 * s, z), SKIN, bevel=1.1 * s)
+    for i in range(4):
+        k.box((1.65 * s, 4.2 * s, 2.0 * s), (x - 2.55 * s + i * 1.7 * s, 1.6 * s, z - (1.6 - 0.25 * i) * s), SKIN,
+              rot=(-12, 0, 0), bevel=0.6 * s)
+        k.box((1.0 * s, 0.3 * s, 0.9 * s), (x - 2.55 * s + i * 1.7 * s, 3.75 * s, z - (1.9 - 0.25 * i) * s), "#ffdcc6", bevel=0.2 * s)
+    k.box((2.0 * s, 4.6 * s, 2.1 * s), (x + 3.6 * s, 1.0 * s, z + 0.8 * s), SKIN, rot=(-10, 0, 24), bevel=0.7 * s)
+    k.box((6.0 * s, 4.6 * s, 6.0 * s), (x, -2.4 * s, z + 5.5 * s), SKIN, rot=(14, 0, 0), bevel=1.0 * s)
+    k.box((8.4 * s, 7.0 * s, 110.0 * s), (x, -16.2 * s, z + 61.0 * s), "#ff8ac2", rot=(14, 0, 0), bevel=0.8 * s)
+    k.box((9.0 * s, 7.6 * s, 1.8 * s), (x, -3.0 * s, z + 8.4 * s), "#ffffff", rot=(14, 0, 0), bevel=0.6 * s)
+
+
+def giant_pencil(k):                                 # tip at the origin
+    n = 12.0
+    for (r0, r1, h, z, c) in ((0.05, 0.42, 1.3, 0.65, "#22222a"), (0.42, 1.35, 2.6, 2.6, "#f0cfa0")):
+        k.cyl(r0, h, (0, 1.6, z), c, r2=r1, sides=6, bevel=0.0)
+    k.cyl(1.35, n, (0, 1.6, 3.9 + n / 2), "#ffc21a", sides=6, bevel=0.03)
+    _fist(k, 0, 11.0)
+
+
+def giant_eraser(k):                                 # rubbing face at z = 0
+    k.box((6.0, 4.6, 5.0), (0, 1.0, 2.5), "#ff8fab", bevel=0.8)
+    k.box((6.4, 5.0, 6.0), (0, 1.0, 7.0), "#3b82f6", bevel=0.2)
+    _fist(k, 0, 10.0)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
+    "sketchbook sketchpad dragon_drawing cat_drawing pencil pencil_stub eraser pee_puddle pee_arc toon_school toon_school_bit "
+    "toon_school_bit2 school_rubble giant_pencil giant_eraser "
+    "fishing_rod fishing_rod_backwards fish fish_blue fish_pink top_hat").split()}
 
 
 def build(name, parent=None):
