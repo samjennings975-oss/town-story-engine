@@ -1,6 +1,6 @@
 """Everything a new 2D Short needs apart from its words and pictures. A new video is one small file in tools/:
 
-    cp tools/starters/maths.py tools/my_video.py          (or horror.py, or ps2.py) then change the words and pictures
+    cp tools/starters/maths.py tools/my_video.py          (or serious.py, horror.py, ps2.py) then change the words and pictures
 
     python tools/my_video.py --voice                      record the narrator, listen back, print when each line is said
     python tools/my_video.py --sheet sheet.jpg            one small picture per scene and per line, to check them all at once
@@ -11,12 +11,12 @@
 Run it with .venv/bin/python (bash shorts_setup.sh makes that). Recordings are kept in shorts_work/<name>/voice, and a
 line is only recorded again when its words change.
 
-A video is a class: Maths (navy squared paper, 60 fps), Horror (dark, grain, slower voice, 60 fps) or PS2 (old game look
+A video is a class: Maths (navy squared paper, 60 fps), Serious (academic, glowing lines, no people, 60 fps), Horror (dark, grain, slower voice, 60 fps) or PS2 (old game look
 with a text box, 30 fps). It sets
     SCRIPT   [(line id, words, pause after it, who speaks)]     who is only for PS2 name tags, and may be left out
     SCENES   [(line id, seconds after that line starts, scene)] a method name, or a function(c, u, t)
              u goes from 0 to 1 over the scene, t is seconds since it began, self.now is seconds since the video began
-    MUSIC    "plucky", "wigs", "dark", "game" or None           QUIET [(from, to)] where the music stops ("line+secs")
+    MUSIC    "plucky", "wigs", "calm", "dark", "game" or None           QUIET [(from, to)] where the music stops ("line+secs")
     THUMB    (when, "TOP WORDS", "BOTTOM WORDS")                a frame of the video with big words on it
 and may add sounds(self, m) for its own noises (see Mix). Useful inside a scene: self.since("line", "word") is how many
 seconds ago a word was said (negative: not yet), self.S / self.E are the start and end of every line.
@@ -153,6 +153,16 @@ class Mix:
                 if k % 4 == 0:
                     play(t, self.tone(130.8 * 2 ** ((ch[0] - (12 if ch[0] > 6 else 0)) / 12), 1.0, 3, (1, 0.4, 0.15)), 0.06)
                 k, t = k + 1, t + 0.25
+        elif kind == "calm":                                      # slow bells over long chords: the serious look
+            chords = [(-12, 0, 7, 14), (-16, 3, 8, 12), (-9, 3, 7, 10), (-14, 2, 5, 10)]
+            while t < dur - 2:
+                ch, u = chords[k % 4], np.arange(int(7.6 * SR)) / SR
+                pad = sum(np.sin(2 * PI * 220 * 2 ** (x / 12) * e * u + q) for q, x in enumerate(ch) for e in (0.9985, 1.0015))
+                play(max(0, t - 0.8), pad * np.sin(PI * u / 7.6) ** 0.8, 0.0105)
+                for b in range(6):
+                    semi = ch[[1, 3, 2, 3, 1, 2][b]] + (12 if b in (1, 4) else 0)
+                    play(t + b, self.tone(220 * 2 ** (semi / 12), 2.6, 1.9, (1, 0.32, 0.1, 0.05)), 0.036)
+                k, t = k + 1, t + 6
         elif kind == "dark":                                      # a low hum and a music box a little out of tune: horror
             u = np.arange(self.n) / SR
             hum = sum(np.sin(2 * PI * f * u + 1.5 * np.sin(2 * PI * r * u)) * g for f, r, g in ((55, 0.07, 1), (55.7, 0.05, 1), (82.6, 0.09, 0.5), (116.5, 0.11, 0.35)))
@@ -458,6 +468,63 @@ class Maths(Short):
             f = V.font("cap", 100)
             headline(c, words, y, min(960, 2.1 * f.measureText(words)), V.CREAM if words is top else self.NOW)
         s.makeImageSnapshot().save(out, skia.kJPEG)
+
+
+class Serious(Maths):
+    """Near-black, thin glowing lines, real TeX-style equations, quiet captions, and no people. Drawing tools:
+    piston_function.py. Scenes get (ink, u, t): ink.line, ink.dot, ink.arrow, ink.text, ink.tex(r"\\frac{a}{b}", x, y, size,
+    show=0..1, tint={"x": colour}), and A.surface with A.Cam for 3D surfaces. Scenes fade into each other."""
+    MUSIC, SPEED = "calm", 0.80
+
+    def __init__(self):
+        super().__init__()
+        import piston_function as A
+        self.chunks = []
+        for ws in self.words:                                     # whole phrases, not a few words at a time
+            cur = []
+            for w in ws:
+                cur.append(w)
+                if w[0][-1] in ",.?!":
+                    self.chunks += A.Film.split(cur)
+                    cur = []
+            if cur:
+                self.chunks += A.Film.split(cur)
+
+    def __getstate__(self):
+        return {k: v for k, v in super().__getstate__().items() if k != "ink"}
+
+    def frame(self, t, words=True):
+        import piston_function as A
+        if not hasattr(self, "ink"):
+            self.ink = A.Ink()
+        ink, self.now = self.ink, t
+        ink.begin()
+        for k, (a, b, f) in enumerate(self.cuts):
+            seen = (A.ease(t, a - 0.25, 0.5) if k else 1) * (1 - A.ease(t, b - 0.25, 0.5) if k + 1 < len(self.cuts) else 1)
+            if seen > 0.004:
+                if seen < 0.995:
+                    ink.push(seen)
+                (getattr(self, f) if isinstance(f, str) else f)(ink, min(1, max(0, (t - a) / (b - a))), t - a)
+                if seen < 0.995:
+                    ink.pop()
+        ink.end()
+        if words:
+            A.Film.caption(self, ink, t)
+        return ink
+
+    def picture(self, t):
+        return self.frame(t).s.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3]
+
+    def thumbnail(self, out):
+        import piston_function as A
+        when, top, bottom = self.THUMB
+        ink = self.frame(self.when(when), False)
+        for words, y, col in ((top, 235, A.WHITE), (bottom, 1640, A.AMB)):
+            f = A.serif(min(170, 100 * 940 / A.serif(100).measureText(words)))
+            x = A.MID - f.measureText(words) / 2
+            ink.c.drawString(words, x, y, f, A.pen(A.BG, 24, 0.8))
+            ink.c.drawString(words, x, y, f, A.fill(col))
+        ink.s.makeImageSnapshot().save(out, skia.kJPEG)
 
 
 class Horror(Maths):

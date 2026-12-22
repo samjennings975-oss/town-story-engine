@@ -18,7 +18,7 @@ fi
 
 [ -x .venv/bin/python ] || uv venv -q --python 3.12 .venv
 # misaki goes in without its extras: they pull in torch (gigabytes), which is not needed and breaks it
-uv pip install -q --python .venv/bin/python -r requirements.txt skia-python kokoro-onnx sherpa-onnx pyworld "setuptools<81" \
+uv pip install -q --python .venv/bin/python -r requirements.txt skia-python kokoro-onnx sherpa-onnx pyworld "setuptools<81" matplotlib numba \
     spacy num2words espeakng-loader phonemizer-fork addict regex \
     "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
 uv pip install -q --python .venv/bin/python --no-deps "misaki>=0.9.4"
