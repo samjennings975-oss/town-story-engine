@@ -16,7 +16,7 @@ Then run everything with `.venv/bin/python`. It is for Linux and cloud machines.
 
 | style | start from | look at | drawing time in the cloud |
 |---|---|---|---|
-| maths and history, bright, with funny people | `tools/starters/maths.py` | `pendulum_video.py`, `archimedes_pi.py`, `newton_leibniz.py` | 1 to 4 min |
+| maths and history, bright, with funny people | `tools/starters/maths.py` | `pendulum_video.py`, `archimedes_pi.py`, `newton_leibniz.py`, `measure_earth.py` | 1 to 4 min |
 | serious academic maths, no people | `tools/starters/serious.py` | `piston_function.py` | about 7 min for 2 min of video |
 | 2D horror, "In this town" | `tools/starters/horror.py` | `dont_wave_back.py` | about 3 min |
 | PS2 game look, funny or creepy story | `tools/starters/ps2.py` | `invisible_button.py`, `memory_card.py`, `ps2_look.py` | about 2.5 min |
@@ -41,6 +41,7 @@ on every core, check sheets and thumbnails. Before drawing a person, place or ob
 | `newton_leibniz.py` | `figure` (Newton, Leibniz, helpers; moods, arms, disguises) | apple, tree, quill, `bubble`, `stamp`, `eq`, `frac`, `ess` (S into an integral sign) |
 | `archimedes_pi.py` | `person` (Archimedes, soldier) | ship, polygons, map, `box`, `label` |
 | `pendulum_video.py` | | pendulums, live matrices, `maths`, `grid`, `arrow` |
+| `measure_earth.py`, `earth.py` | `greek` (Eratosthenes, walker; two arms, walking, sweat), camel | turning `globe` with real coasts, Nile map, desert, pyramid, lighthouse, palm, door, scrolls, sun, clock, `wedge` |
 | `piston_function.py` | | `Ink` glowing lines, `tex` equations, 3D `surface`, graphs, sound field, star |
 | `dont_wave_back.py` | `kid` (Noah, Mia), `tall_man`, `long_hand` | night street, bedroom, front door, hall, clock, `whisper` |
 | `invisible_button.py` | `body` + `show`: leo, mum, guard, shoppers | shed, garden, bank, town, game shop, kitchen, bedroom, cars, gamepad |
