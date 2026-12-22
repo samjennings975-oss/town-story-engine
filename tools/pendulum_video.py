@@ -3,7 +3,7 @@
     python tools/pendulum_video.py out.mp4                 the whole video
     python tools/pendulum_video.py --stills 3,12.5 dir     a few frames as pictures, to check them
 
-Needs: pip install skia-python kokoro-onnx soundfile, and the free Kokoro voice (setup_check.py --kokoro).
+Needs: pip install skia-python, and what audio_tools/lively_man.py needs.
 
 The motion is a real simulation, not hand animation. Every ball is 1 kg and every arm is 1 m, so for n arms
     M(i,j) = (n - max(i,j)) cos(th_i - th_j)                                      (i, j from 0)
@@ -15,6 +15,7 @@ import hashlib
 import math
 import os
 import subprocess
+import sys
 import tempfile
 import wave
 from multiprocessing import Pool
@@ -67,26 +68,26 @@ SCRIPT = [
 ]
 
 
+TAIL = {}                                                         # seconds of quiet tail on each sentence
+
+
 def speak(cache):
-    """Each sentence on its own in sam's 'lively man' voice, silence trimmed. Returns {id: samples}, {id: [(word, t0, t1)]}."""
-    import soundfile as sf
-    tts, clips, words = None, {}, {}
+    """Each sentence on its own in sam's 'lively man' voice (audio_tools/lively_man.py). Returns {id: samples}, {id: [(word, t0, t1)]}."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "audio_tools"))
+    import lively_man
+    clips, words = {}, {}
     os.makedirs(cache, exist_ok=True)
     for sid, text, _ in SCRIPT:
-        path = os.path.join(cache, "%s-%08x.npz" % (sid, sum(ord(c) * 31 ** (i % 6) for i, c in enumerate(text)) & 0xffffffff))
+        path = os.path.join(cache, "%s-%08x-v3.npz" % (sid, sum(ord(c) * 31 ** (i % 6) for i, c in enumerate(text)) & 0xffffffff))
         if not os.path.exists(path):
-            if tts is None:
-                from kokoro_onnx import Kokoro
-                d = os.path.join(os.path.expanduser("~"), ".cache", "kokoro")
-                tts = Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
-            s, _sr = tts.create(text, voice="am_fenrir", speed=0.86, lang="en-us")
-            s = np.asarray(s, np.float32)
-            on = np.where(np.abs(s) > 0.01 * np.abs(s).max())[0]
-            s = s[on[0]:on[-1] + 1]
+            s, tail = lively_man.sentence(text)
+            tts = lively_man._load()[0]
             ph = [len(tts.tokenizer.phonemize(w.strip(",.?"), "en-us").replace("ˈ", "").replace("ˌ", "")) for w in text.split()]
-            np.savez(path, s=s, ph=ph)
+            np.savez(path, s=s, ph=ph, tail=tail)
         z = np.load(path)
-        clips[sid], words[sid] = z["s"], word_times(text.split(), z["ph"], z["s"])
+        spoken = z["s"][:len(z["s"]) - int(z["tail"])]            # the quiet tail runs on into the pause
+        clips[sid], words[sid] = z["s"], word_times(text.split(), z["ph"], spoken)
+        TAIL[sid] = int(z["tail"]) / SR
     return clips, words
 
 
@@ -408,7 +409,7 @@ class Film:
         self.clips, wd = speak(cache)
         self.S, self.E, self.words, t = {}, {}, [], 0.12
         for sid, _txt, gap in SCRIPT:
-            d = len(self.clips[sid]) / SR
+            d = len(self.clips[sid]) / SR - TAIL[sid]
             self.S[sid], self.E[sid] = t, t + d
             self.words.append([(w, t + a, t + b) for w, a, b in wd[sid]])
             t += d + gap

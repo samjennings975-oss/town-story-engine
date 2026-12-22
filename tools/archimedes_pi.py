@@ -238,7 +238,7 @@ class Film(V.Film):
         self.clips, wd = V.speak(cache)
         self.S, self.E, self.words, t = {}, {}, [], 0.12
         for sid, _txt, gap in SCRIPT:
-            d = len(self.clips[sid]) / SR
+            d = len(self.clips[sid]) / SR - V.TAIL[sid]
             self.S[sid], self.E[sid] = t, t + d
             self.words.append([(w, t + a, t + b) for w, a, b in wd[sid]])
             t += d + gap

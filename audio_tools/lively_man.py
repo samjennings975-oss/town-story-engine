@@ -21,6 +21,8 @@ SR = 24000
 VOICE = "am_fenrir"
 SPEED = 0.83            # the same pace as 0.86 had with the old spelling (within 1%, measured on 38 sentences)
 PAUSE = 0.42
+# spellings that came out as the wrong word when a speech recogniser listened back ("now pi" -> "nelpie", "writers" -> "rioters")
+FIX = {"nˈW": "nˈaʊ", "ɾəɹ": "ɾɚ"}
 _tools = None
 
 
@@ -55,7 +57,10 @@ def soft_trim(s):
 def sentence(text, speed=SPEED):
     """One sentence -> (samples at 24 kHz, quiet tail in samples: take it off the pause that follows)."""
     tts, spell = _load()
-    s, _ = tts.create(spell(text.strip())[0], voice=VOICE, speed=speed, is_phonemes=True, trim=False)
+    sounds = spell(text.strip())[0]
+    for a, b in FIX.items():
+        sounds = sounds.replace(a, b)
+    s, _ = tts.create(sounds, voice=VOICE, speed=speed, is_phonemes=True, trim=False)
     return soft_trim(np.asarray(s, np.float32))
 
 
