@@ -182,9 +182,16 @@ def show(ink, img, box, a=1.0, upto=1.0, glow=0.5):
     O.Film.show(None, ink, img, box, a, upto, glow)
 
 
+def light(v):
+    """A picture on black -> one where black is see-through, so it can fade without a dark box around it."""
+    b = np.empty(v.shape[:2] + (4,), np.uint8)
+    b[..., :3], b[..., 3] = v, v.max(-1)
+    return skia.Image.fromarray(b, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
+
+
 @functools.lru_cache(4)
 def rabbits(view, w, h, steps, deep=0.0):
-    return O.diagram(view, w, h, steps, deep)
+    return light(O.diagram(view, w, h, steps, deep).toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3])
 
 
 @njit(cache=True)
@@ -206,7 +213,7 @@ def _sines(ra, rb, xa, xb, w, h, steps):
 def sines(view, w, h, steps):
     v = 1 - np.exp(-0.75 * _sines(*view, w, h, steps))
     v = np.maximum(v, 0.6 * np.maximum(np.roll(v, 1, 0), np.roll(v, -1, 0)))
-    return image(np.clip(v[..., None] * arr(AMB), 0, 255).astype(np.uint8))
+    return light(np.clip(v[..., None] * arr(AMB), 0, 255).astype(np.uint8))
 
 
 NEXT = r"\mathrm{next}=r\times x\times(1-x)"
@@ -454,7 +461,7 @@ class Film(WK.Wide):
         ink.tex(r"\times", MID, 440, 330, AMB, ease(now, at("d1", "multiplication.") - 0.2, 0.5) * gone * k, glow=0.5)
         a = ease(now, S["d2"] - 0.2, 0.8) * (1 - ease(now, S["d3"] - 0.3, 0.7))
         if a > 0.01:
-            x = lerp(0.35, 0, ease(now, at("d2", "zero.") - 0.1, 0.7))
+            x = lerp(0.35, 0, ease(now, at("d2", "zero", 1) - 0.1, 0.7))
             x = lerp(x, 1, ease(now, at("d2", "one", 1) - 0.2, 1.5))
             th = np.linspace(0, 2 * PI, 181)
             c = self.coast(th)
