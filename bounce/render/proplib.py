@@ -866,6 +866,98 @@ def giant_eraser(k):                                 # rubbing face at z = 0
     _fist(k, 0, 10.0)
 
 
+# ------------------------------------------------------------------ winter (the donkey and the ice)
+
+def _boot(k, blade=False, z=0.0):
+    """A big brown boot round an R6 leg end; sole at z. With a blade it stands 0.35 higher."""
+    k.box((1.14, 1.16, 0.95), (0, 0, z + 0.62), "#7a4526", bevel=0.12, rough=0.6)
+    k.box((1.16, 0.75, 0.5), (0, 0.72, z + 0.38), "#7a4526", bevel=0.16, rough=0.6)
+    k.box((1.24, 1.98, 0.18), (0, 0.27, z + 0.09), "#3b2417", bevel=0.05)
+    k.box((1.24, 1.26, 0.24), (0, 0, z + 1.12), "#ead9bd", bevel=0.1, rough=0.95)
+    for i in range(3):
+        k.box((0.7, 0.1, 0.09), (0, 0.6 + 0.02 * i, z + 0.98 - i * 0.17), "#f3d36b", bevel=0.02)
+    if blade:
+        k.box((0.12, 2.3, 0.22), (0, 0.3, z - 0.2), "#dfe8f2", rough=0.15, bevel=0.02)
+        k.box((0.14, 0.4, 0.34), (0, 1.5, z - 0.08), "#dfe8f2", rot=(38, 0, 0), rough=0.15, bevel=0.02)
+        for y in (-0.35, 0.85):
+            k.box((0.3, 0.26, 0.3), (0, y, z - 0.08), "#8b95a3", rough=0.3, bevel=0.03)
+
+
+def wear(kind, arg, parts):
+    """-> [(body part, root)]: "scarf[:#colour]", "boots", "skates", "hat[:#colour]" on an R6 body (part-centred space)."""
+    out = []
+    if kind in ("boots", "skates"):
+        for part in ("Left Leg", "Right Leg"):
+            k = Kit("wear_" + kind)
+            _boot(k, kind == "skates", -1.03)
+            out.append((part, k.root))
+    elif kind == "scarf":
+        c, k = arg or "#d7263d", Kit("wear_scarf")
+        k.box((1.66, 1.42, 0.42), (0, 0.02, 1.02), c, bevel=0.16, rough=0.95)
+        k.box((0.46, 0.2, 1.35), (0.42, 0.62, 0.35), c, rot=(-3, 5, 0), bevel=0.07, rough=0.95)
+        k.box((0.47, 0.22, 0.16), (0.36, 0.64, -0.05), "#ffffff", rot=(-3, 5, 0), bevel=0.03, rough=0.95)
+        out.append(("Torso", k.root))
+    elif kind == "hat":
+        c, k = arg or "#2f6fb0", Kit("wear_hat")
+        k.cyl(0.86, 0.6, (0, -0.05, 0.78), c, r2=0.6, sides=18, bevel=0.12, rough=0.95)
+        k.cyl(0.92, 0.32, (0, -0.05, 0.5), "#ffffff", sides=18, bevel=0.1, rough=0.95)
+        k.sphere(0.27, (0, -0.05, 1.22), "#ffffff", rough=0.95)
+        out.append(("Head", k.root))
+    else:
+        raise ValueError("unknown thing to wear %r" % kind)
+    return out
+
+
+def boot(k):
+    _boot(k)
+
+
+def boot_skate(k):
+    _boot(k, True, 0.33)
+
+
+def skate_blade(k):
+    k.box((0.14, 2.3, 0.3), (0, 0, 0.17), "#dfe8f2", rough=0.15, bevel=0.02)
+    k.box((0.14, 0.45, 0.4), (0, 1.2, 0.33), "#dfe8f2", rot=(38, 0, 0), rough=0.15, bevel=0.02)
+    for y in (-0.6, 0.6):
+        k.box((0.34, 0.3, 0.3), (0, y, 0.45), "#a2572c", bevel=0.03)
+
+
+def hammer(k):
+    k.cyl(0.1, 1.9, (0, 0, 0.95), "#a8703f", sides=10)
+    k.box((0.42, 1.05, 0.42), (0, 0.1, 1.95), "#8b95a3", rough=0.3, bevel=0.06)
+
+
+def workbench(k):
+    k.box((4.6, 2.0, 0.3), (0, 0, 2.25), "#a8703f", bevel=0.05)
+    for x in (-2.0, 2.0):
+        for y in (-0.75, 0.75):
+            k.box((0.3, 0.3, 2.1), (x, y, 1.05), "#5b3a26", bevel=0.04)
+    k.box((4.0, 0.2, 0.5), (0, 0.75, 1.8), "#5b3a26", bevel=0.03)
+
+
+def danger_sign(k):
+    k.box((0.36, 0.3, 4.6), (0, -0.1, 2.3), "#7a4f2e", bevel=0.05)
+    k.box((4.4, 0.28, 2.5), (0, 0.12, 3.9), "#f2c230", bevel=0.08)
+    k.box((4.7, 0.2, 2.8), (0, 0.06, 3.9), "#3b2417", bevel=0.08)
+    for body, z, sz in (("DANGER!", 4.35, 0.95), ("ICE", 3.3, 0.95)):
+        t = S_text(body, (0, 0.3, z), sz, "#b3201f")
+        t.parent = k.root
+    k.box((4.6, 0.6, 0.24), (0, 0.06, 5.36), "#ffffff", bevel=0.1)
+
+
+def ice_crack(k):                                    # a star of cracks where someone landed; lies flat on the ice
+    rng = random.Random(5)
+    for i in range(9):
+        a = i * 40 + rng.uniform(-14, 14)
+        x = y = 0.0
+        for j in range(rng.choice((2, 3, 4))):
+            L = rng.uniform(0.6, 1.2)
+            dx, dy = math.cos(math.radians(a)) * L, math.sin(math.radians(a)) * L
+            k.box((L + 0.06, 0.13 - 0.025 * j, 0.02), (x + dx / 2, y + dy / 2, 0.02), "#f4fbff", rot=(0, 0, a), bevel=0.0)
+            x, y, a = x + dx, y + dy, a + rng.uniform(-38, 38)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -874,6 +966,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "sketchbook sketchpad dragon_drawing cat_drawing pencil pencil_stub eraser pee_puddle pee_arc toon_school toon_school_bit "
     "toon_school_bit2 school_rubble giant_pencil giant_eraser "
+    "boot boot_skate skate_blade hammer workbench danger_sign ice_crack "
     "fishing_rod fishing_rod_backwards fish fish_blue fish_pink top_hat").split()}
 
 

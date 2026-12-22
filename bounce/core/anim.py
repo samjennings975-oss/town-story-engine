@@ -682,6 +682,8 @@ class Scene:
         return dict(name=self.name, fps=fps, set=self.set, frames=frames, **extra, joint_order=JOINT_ORDER,
                     actors={a.name: a.avatar for a in self.actors},
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
+                    sunk=[a.name for a in self.actors if getattr(a, "sink_keys", None) is not None],
+                    worn=getattr(self, "worn", None) or {},
                     held={a.name: a.held for a in self.actors if getattr(a, "held", None)},
                     erased={a.name: a.erased for a in self.actors if getattr(a, "erased", None)})
 

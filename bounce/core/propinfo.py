@@ -77,6 +77,14 @@ PROPS = {
     "fish_blue":    dict(size=(1.9, 0.7, 1.3), hand=True),
     "fish_pink":    dict(size=(1.9, 0.7, 1.3), hand=True),
     "top_hat":      dict(size=(2.1, 2.1, 1.4), hand=True),
+    # the donkey and the ice (2026-12-22)
+    "boot":         dict(size=(1.24, 2.0, 1.3), hand=True),
+    "boot_skate":   dict(size=(1.24, 2.3, 1.6), hand=True),
+    "skate_blade":  dict(size=(0.34, 2.6, 0.6), hand=True),
+    "hammer":       dict(size=(0.42, 1.05, 2.2), hand=True),
+    "workbench":    dict(size=(4.6, 2.0, 2.4)),
+    "danger_sign":  dict(size=(4.7, 0.6, 5.5)),
+    "ice_crack":    dict(size=(5.0, 5.0, 0.04)),
     # drawings come alive (2026-12-22)
     "sketchbook":   dict(size=(3.4, 2.3, 0.28)),
     "sketchpad":    dict(size=(1.7, 0.2, 2.0), hand=True),
@@ -112,6 +120,7 @@ SEATS = {
     "park": {"bench%d" % (i + 1): (x, -4.6, 0.0, 1.45) for i, x in enumerate((-22.0, -6.0, 10.0, 34.0))},
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
     "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
+    "cabin": {"stool": (0.0, -2.6, 0.0, 1.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
 }
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66

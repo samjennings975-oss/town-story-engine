@@ -98,6 +98,27 @@ LOOKS["underwater"] = dict(    # the river bed: everything sinks into blue, soft
     ambient=dict(color="#7fc4f0", strength=0.75),
     sky=[(0.0, "#1f86c4"), (0.3, "#3fb0e6"), (1.0, "#b5ecff")],
     clouds=[(0.5, "#3fb0e6"), (0.75, "#8fdcff")])
+LOOKS["winter"] = dict(        # a crisp snowy morning: low sun, cold shadows, pale sky (the frozen lake)
+    exposure=-0.12, sat=1.12, contrast=0.07, lift=(0.0, 0.0, 0.0),
+    bloom=0.3, bloom_threshold=0.95, bloom_size=0.6,
+    haze=dict(color="#d3e4f6", start=85.0, scale=230.0, max=0.6),
+    dof=((18.0, 0.0), (10.0, 2.0), (5.5, 4.5)),
+    sun=dict(energy=2.5, elev=36.0, az=-24.0, color="#ffe6c4", angle=2.0),
+    ambient=dict(color="#93aef0", strength=0.6),
+    sky=[(0.0, "#fbe3d3"), (0.05, "#cfe3f7"), (0.22, "#86bdf0"), (0.7, "#3f83d8")],
+    clouds=[(0.5, "#dbe4f3"), (0.75, "#ffffff")])
+LOOKS["winter_dusk"] = dict(LOOKS["winter"], exposure=0.0, sat=1.18, bloom=0.5, bloom_threshold=0.85,
+    haze=dict(color="#e59a9c", start=110.0, scale=260.0, max=0.42),
+    sun=dict(energy=2.7, elev=19.0, az=-38.0, color="#ffab72", angle=2.5),
+    ambient=dict(color="#a08ade", strength=0.62),
+    sky=[(0.0, "#ffd79a"), (0.05, "#ffa573"), (0.18, "#ea7490"), (0.5, "#7a5cba"), (1.0, "#33307c")],
+    clouds=[(0.5, "#d98aa6"), (0.75, "#ffd6b8")])
+LOOKS["cabin"] = dict(         # indoors by the fire at night
+    exposure=0.1, sat=1.08, contrast=0.06, lift=(0.01, 0.0, 0.0),
+    bloom=0.5, bloom_threshold=0.9, bloom_size=0.6, haze=None,
+    dof=((16.0, 0.0), (10.0, 2.5), (5.5, 5.0)),
+    sun=dict(energy=0.0, elev=40.0, az=-30.0, color="#fff1dc", angle=4.0, shadow=False),
+    ambient=dict(color="#e0b496", strength=0.55), lights=1.0)
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -1262,6 +1283,25 @@ def prop(p, fps=24):
                 o.hide_render = not v
                 o.keyframe_insert("hide_render", frame=int(round(t * fps)) + 1)
         return r
+    if p.get("kind") == "trail":                     # skate marks: each bit of the line shows once it has been skated
+        m = mat("trail", "#f6fcff", 0.6)
+        pts, prior = p["pts"], p.get("from", 0.0)
+        for (t0, x0, y0), (t1, x1, y1) in zip(pts, pts[1:]):
+            L = math.hypot(x1 - x0, y1 - y0)
+            if L < 1e-3:
+                continue
+            yaw = math.degrees(math.atan2(y1 - y0, x1 - x0))
+            nx, ny = -(y1 - y0) / L * p.get("gap", 0.55), (x1 - x0) / L * p.get("gap", 0.55)
+            for sd in (-1, 1):
+                o = box("trail", ((x0 + x1) / 2 + nx * sd, (y0 + y1) / 2 + ny * sd, 0.012), (L + 0.06, p.get("width", 0.2), 0.012), m,
+                        yaw, bevel=0)
+                o.visible_shadow = False
+                if t1 > 0:
+                    o.hide_render = True
+                    o.keyframe_insert("hide_render", frame=0)
+                    o.hide_render = False
+                    o.keyframe_insert("hide_render", frame=int(round(t1 * fps)) + 1)
+        return None
     if p.get("kind") in ("model", "bus", "turkey", "lib"):
         x, y, z = p.get("pos", (0, 0, 0))
         if p.get("kind") == "lib":                    # prop library (render/proplib.py, core/propinfo.py)
@@ -1319,6 +1359,9 @@ def prop(p, fps=24):
                     o.keyframe_insert("rotation_euler", frame=i + 1)
         if p.get("kind") == "turkey" and p.get("path"):       # living drawings: legs, jaws, tails, wings
             import doodles
+            if p.get("joints"):
+                import donkey
+                donkey.animate(_all_children(r), p["joints"])
             doodles.animate(_all_children(r), fps, p["path"], p.get("talk", []), p["path"][-1][0])
             sc = p.get("scale", 1.0) * (p.get("size_mult", 1.0))
             MOVERS.append(dict(objs=_all_children(r), keys=[(k[0], k[1], k[2], k[4] if len(k) > 4 else z)

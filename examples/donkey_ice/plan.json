@@ -1,0 +1,3275 @@
+{
+ "cast": {
+  "man": "oldman",
+  "mom": "mom",
+  "ben": "ben",
+  "nora": "nora",
+  "theo": "theo",
+  "gran": "grandma",
+  "kai": "kai",
+  "m0": "oldman",
+  "m1": "oldman",
+  "m2": "oldman",
+  "m3": "oldman"
+ },
+ "wear": {
+  "man": [
+   "scarf",
+   "boots"
+  ]
+ },
+ "beats": [
+  {
+   "text": "One winter morning, a donkey and an old man came to a frozen lake.",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "man": [
+     -27.5,
+     2.8,
+     -90
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey",
+     "at": [
+      -19,
+      0,
+      -90
+     ],
+     "acts": [
+      [
+       0,
+       "run",
+       -7.2,
+       0,
+       13
+      ],
+      [
+       0,
+       "face",
+       "proud"
+      ],
+      [
+       0.92,
+       "slide",
+       -4.9,
+       0,
+       0.7
+      ],
+      [
+       0.9,
+       "face",
+       "scared"
+      ],
+      [
+       0.95,
+       "look",
+       0,
+       -8
+      ],
+      [
+       "w7",
+       "face",
+       "normal"
+      ],
+      [
+       "w7",
+       "turn",
+       -62
+      ],
+      [
+       "w9",
+       "look",
+       22,
+       0
+      ],
+      [
+       "w12",
+       "look",
+       -20,
+       0
+      ]
+     ],
+     "talk": []
+    }
+   ],
+   "do": [
+    {
+     "who": "man",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -9.6,
+      2.2
+     ]
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "man",
+     "do": "turn",
+     "at": "w8",
+     "yaw": -50
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w12",
+     "pose": {
+      "rarm.swing": 95,
+      "rarm.twist": -25
+     },
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "d",
+     "size": "medium",
+     "az": -62,
+     "world_az": true,
+     "height": "ground",
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "d",
+     "size": "medium",
+     "az": -38,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w4+0.25"
+    },
+    {
+     "at": "w7",
+     "on": [
+      "man",
+      "d"
+     ],
+     "size": "wide",
+     "az": -48,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w9+0.1",
+     "on": [
+      "man",
+      "d"
+     ],
+     "size": "wide",
+     "az": -14,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w12",
+     "on": "prop:lake",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "high"
+    }
+   ],
+   "frames": [
+    {
+     "name": "lake",
+     "pos": [
+      8,
+      -22,
+      0
+     ],
+     "size": [
+      34,
+      30,
+      9
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "The village lay on the far side, its chimneys smoking.",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "village",
+     "pos": [
+      14,
+      -96,
+      0
+     ],
+     "size": [
+      50,
+      8,
+      24
+     ]
+    },
+    {
+     "name": "chimneys",
+     "pos": [
+      16,
+      -99,
+      8
+     ],
+     "size": [
+      23,
+      6,
+      16
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:village",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.2
+    },
+    {
+     "at": "w7",
+     "on": "prop:chimneys",
+     "size": "wide",
+     "az": 6,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.2
+    }
+   ]
+  },
+  {
+   "text": "The donkey stepped out first. His legs went four ways at once and he landed hard on his belly.",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "man": [
+     -9.5,
+     2.0,
+     -72
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey",
+     "at": [
+      -6.4,
+      0,
+      -80
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "proud"
+      ],
+      [
+       0,
+       "walk",
+       -0.6,
+       0,
+       3.6
+      ],
+      [
+       "w5-0.05",
+       "face",
+       "scared"
+      ],
+      [
+       "w5-0.05",
+       "slip",
+       2.3
+      ],
+      [
+       "w5-0.05",
+       "slide",
+       5.0,
+       -0.6,
+       2.4
+      ],
+      [
+       "w14+0.05",
+       "splat"
+      ],
+      [
+       "w14+0.1",
+       "slide",
+       8.2,
+       -0.8,
+       1.5
+      ],
+      [
+       "w18",
+       "face",
+       "flat"
+      ]
+     ],
+     "talk": []
+    }
+   ],
+   "do": [
+    {
+     "who": "man",
+     "do": "wave",
+     "at": 0.2
+    },
+    {
+     "who": "man",
+     "do": "shock",
+     "at": "w14+0.1"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w18",
+     "pose": "facepalm",
+     "face": "pain"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "d",
+     "size": "medium",
+     "az": -40,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": "d",
+     "size": "wide",
+     "az": -52,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w5",
+     "on": "d",
+     "size": "medium",
+     "az": -66,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "d",
+     "size": "wide",
+     "az": -28,
+     "world_az": true,
+     "height": "high",
+     "follow": true
+    },
+    {
+     "at": "w14-0.15",
+     "on": "d",
+     "size": "wide",
+     "az": -70,
+     "world_az": true,
+     "height": "ground",
+     "kick": "w14+0.17"
+    },
+    {
+     "at": "w18-0.1",
+     "on": "d",
+     "size": "medium",
+     "az": -84,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w5",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "He crawled back to the bank, shook off the snow and said, \"Never again. Ice is the enemy.\"",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "man": [
+     -9.6,
+     -2.6,
+     -40
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey:snow",
+     "at": [
+      1.6,
+      0.4,
+      80
+     ],
+     "acts": [
+      [
+       0,
+       "splat"
+      ],
+      [
+       0,
+       "crawl",
+       -5.6,
+       0.6,
+       3.6
+      ],
+      [
+       0,
+       "face",
+       "sad"
+      ],
+      [
+       "w6-0.35",
+       "stand"
+      ],
+      [
+       "w6-0.35",
+       "turn",
+       8
+      ],
+      [
+       "w6",
+       "shake",
+       0.7
+      ]
+     ],
+     "talk": [],
+     "hide": "w6+0.45"
+    },
+    {
+     "id": "d2",
+     "style": "donkey",
+     "at": [
+      -5.6,
+      0.6,
+      8
+     ],
+     "acts": [
+      [
+       "w6",
+       "shake",
+       0.95
+      ],
+      [
+       "w9",
+       "face",
+       "angry"
+      ],
+      [
+       "w13",
+       "nods",
+       0.6
+      ],
+      [
+       "w14",
+       "turn",
+       -28
+      ],
+      [
+       "w17-0.25",
+       "stomp"
+      ],
+      [
+       "w17",
+       "look",
+       0,
+       10
+      ]
+     ],
+     "talk": [
+      [
+       "w12",
+       "w13+0.45"
+      ],
+      [
+       "w14",
+       "w17+0.5"
+      ]
+     ],
+     "show": "w6+0.45"
+    }
+   ],
+   "do": [
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0.2,
+     "pose": "hands_on_head",
+     "face": "worried"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": "w9",
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "d",
+     "size": "medium",
+     "az": 62,
+     "world_az": true,
+     "height": "ground",
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "d",
+     "size": "wide",
+     "az": 30,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w6-0.1",
+     "on": "d2",
+     "size": "medium",
+     "az": 6,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w11",
+     "on": [
+      "d2",
+      "man"
+     ],
+     "size": "wide",
+     "az": -10,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w12",
+     "on": "d2",
+     "size": "close",
+     "az": 10,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w14",
+     "on": "d2",
+     "size": "close",
+     "az": -22,
+     "world_az": true,
+     "height": "chest",
+     "follow": true,
+     "punch": "w17"
+    }
+   ]
+  },
+  {
+   "text": "The old man stepped out next. He fell just as hard.",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "man": [
+     -5.6,
+     0,
+     -84
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey",
+     "at": [
+      -9.0,
+      -2.6,
+      -60
+     ],
+     "acts": [
+      [
+       0,
+       "sit"
+      ],
+      [
+       0,
+       "face",
+       "flat"
+      ],
+      [
+       "w10",
+       "nods",
+       0.8
+      ]
+     ],
+     "talk": []
+    }
+   ],
+   "do": [
+    {
+     "who": "man",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      2.6,
+      0
+     ]
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "man",
+     "do": "fall_back",
+     "at": "w7-0.05"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "man",
+     "size": "medium",
+     "az": -52,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w3+0.25",
+     "on": [
+      "man",
+      "d"
+     ],
+     "size": "wide",
+     "az": -34,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w6-0.05",
+     "on": "man",
+     "size": "medium",
+     "az": -68,
+     "world_az": true,
+     "height": "ground",
+     "kick": "w7+0.13"
+    },
+    {
+     "at": "w9",
+     "on": "man",
+     "size": "wide",
+     "az": -20,
+     "world_az": true,
+     "height": "high"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w7-0.05",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "He lay there a moment, looking at the sky, then began to laugh.",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "man": [
+     1.2,
+     0,
+     -90
+    ]
+   },
+   "lying": {
+    "man": [
+     1.2,
+     0,
+     -90
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey",
+     "at": [
+      -7.6,
+      1.4,
+      -78
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "flat"
+      ],
+      [
+       "w10",
+       "look",
+       0,
+       6
+      ],
+      [
+       "w12",
+       "face",
+       "scared"
+      ]
+     ],
+     "talk": []
+    }
+   ],
+   "do": [
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "dizzy"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": "w5",
+     "face": "neutral"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": "w10",
+     "face": "grin"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": "w12",
+     "face": "joy"
+    },
+    {
+     "who": "man",
+     "do": "laugh",
+     "at": "w10"
+    }
+   ],
+   "props": [
+    {
+     "prop": "ice_crack",
+     "pos": [
+      0.6,
+      0,
+      0
+     ],
+     "scale": 1.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "man",
+     "size": "medium",
+     "az": -90,
+     "world_az": true,
+     "height": "top"
+    },
+    {
+     "at": "w5",
+     "on": "man",
+     "size": "close",
+     "az": -60,
+     "world_az": true,
+     "height": "top"
+    },
+    {
+     "at": "w9",
+     "on": "man",
+     "size": "wide",
+     "az": -20,
+     "world_az": true,
+     "height": "high"
+    },
+    {
+     "at": "w12-0.15",
+     "on": [
+      "d",
+      "man"
+     ],
+     "size": "wide",
+     "az": -28,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "\"What's funny?\" said the donkey. \"You fell, same as me.\"",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "fell": "he is sitting where he just fell"
+   },
+   "place": {
+    "man": [
+     1.6,
+     0.4,
+     42
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey",
+     "at": [
+      -5.4,
+      0.2,
+      -52
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "angry"
+      ],
+      [
+       "w0",
+       "look",
+       0,
+       6
+      ],
+      [
+       "w2",
+       "face",
+       "flat"
+      ],
+      [
+       "w5",
+       "face",
+       "angry"
+      ],
+      [
+       "w7",
+       "point"
+      ],
+      [
+       "w9",
+       "look",
+       0,
+       0
+      ]
+     ],
+     "talk": [
+      [
+       "w0",
+       "w1+0.4"
+      ],
+      [
+       "w5",
+       "w9+0.35"
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "man",
+     "do": "sit",
+     "at": 0,
+     "on": "floor",
+     "face": "joy"
+    },
+    {
+     "who": "man",
+     "do": "laugh",
+     "at": 0.5,
+     "big": 0.6
+    }
+   ],
+   "props": [
+    {
+     "prop": "ice_crack",
+     "pos": [
+      0.6,
+      0,
+      0
+     ],
+     "scale": 1.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "d",
+     "size": "close",
+     "az": -38,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w2",
+     "on": [
+      "d",
+      "man"
+     ],
+     "size": "wide",
+     "az": -4,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w5",
+     "on": "d",
+     "size": "medium",
+     "az": -34,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w7"
+    },
+    {
+     "at": "w8",
+     "on": [
+      "d",
+      "man"
+     ],
+     "size": "wide",
+     "az": 12,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "\"I did,\" said the old man.",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "man": [
+     1.6,
+     0.4,
+     24
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey",
+     "at": [
+      -5.4,
+      -1.4,
+      -60
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "flat"
+      ]
+     ],
+     "talk": []
+    }
+   ],
+   "do": [
+    {
+     "who": "man",
+     "do": "sit",
+     "at": 0,
+     "on": "floor",
+     "face": "joy"
+    },
+    {
+     "who": "man",
+     "do": "nod",
+     "at": 0.5
+    },
+    {
+     "who": "man",
+     "do": "laugh",
+     "at": "w2",
+     "big": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "man",
+     "size": "medium",
+     "az": 14,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "\"But I learned three things on the way down. I leaned too far back, my boots are wrong, and the ice held.\"",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "man": [
+     2.0,
+     0.6,
+     14
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey",
+     "at": [
+      -5.2,
+      -1.6,
+      -58
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "flat"
+      ],
+      [
+       "w10",
+       "look",
+       0,
+       -6
+      ],
+      [
+       "w20",
+       "face",
+       "scared"
+      ]
+     ],
+     "talk": []
+    }
+   ],
+   "do": [
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w3-0.1",
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.raise": -14,
+      "head.tilt": 6
+     },
+     "hold": 1.2
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w10",
+     "pose": {
+      "torso.pitch": -30,
+      "arms.raise": [
+       78,
+       78
+      ],
+      "arms.swing": [
+       30,
+       10
+      ],
+      "head.nod": -12,
+      "legs.swing": [
+       -6,
+       14
+      ]
+     },
+     "face": "shock",
+     "hold": 1.0
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w15-0.2",
+     "pose": {
+      "rleg.swing": 62,
+      "torso.pitch": -8,
+      "head.nod": 22,
+      "arms.raise": [
+       34,
+       34
+      ]
+     },
+     "face": "sus",
+     "hold": 0.95
+    },
+    {
+     "who": "man",
+     "do": "jump",
+     "at": "w20-0.1",
+     "height": 1.5
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w21+0.1",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "man",
+     "show": "w10",
+     "hide": "w14-0.05",
+     "z": 7.4,
+     "size": 1.2
+    },
+    {
+     "text": "2",
+     "over": "man",
+     "show": "w14",
+     "hide": "w18",
+     "z": 7.4,
+     "size": 1.2
+    },
+    {
+     "text": "3",
+     "over": "man",
+     "show": "w18",
+     "z": 8.6,
+     "size": 1.2
+    }
+   ],
+   "frames": [
+    {
+     "name": "boots",
+     "pos": [
+      2.0,
+      1.4,
+      0
+     ],
+     "size": [
+      7.4,
+      3,
+      4.6
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "ice_crack",
+     "pos": [
+      2.0,
+      0.6,
+      0
+     ],
+     "scale": 1.5,
+     "show": "w21+0.05"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "d",
+      "man"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3-0.1",
+     "on": "man",
+     "size": "medium",
+     "az": 8,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w10",
+     "on": "man",
+     "size": "medium",
+     "az": 48,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w15-0.1",
+     "on": "prop:boots",
+     "size": "medium",
+     "az": 52,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w17+0.1",
+     "on": "man",
+     "size": "medium",
+     "az": 18,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w20-0.1",
+     "on": "man",
+     "size": "wide",
+     "az": 6,
+     "world_az": true,
+     "height": "ground",
+     "kick": "w21+0.05"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w21+0.1",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "The donkey took the long road round the lake.",
+   "set": "lake_shore",
+   "life": [
+    0,
+    0
+   ],
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey",
+     "at": [
+      -9,
+      0.4,
+      -90
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "proud"
+      ],
+      [
+       0,
+       "walk",
+       4.5,
+       0.4,
+       4.6
+      ],
+      [
+       "w4",
+       "look",
+       28,
+       0
+      ],
+      [
+       "w6",
+       "look",
+       0,
+       0
+      ]
+     ],
+     "talk": []
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "d",
+     "size": "medium",
+     "az": -46,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "d",
+     "size": "wide",
+     "az": -24,
+     "world_az": true,
+     "height": "high",
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "The old man went home, rubbed his hip,",
+   "set": "snow_village",
+   "life": [
+    0,
+    0
+   ],
+   "look": "winter_dusk",
+   "place": {
+    "man": [
+     9.5,
+     1.5,
+     78
+    ]
+   },
+   "do": [
+    {
+     "who": "man",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      2.0,
+      2.4
+     ]
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "man",
+     "do": "turn",
+     "at": "w5-0.3",
+     "yaw": 14
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "rarm.raise": 24,
+      "rarm.swing": -22,
+      "rarm.twist": 20,
+      "torso.roll": 9,
+      "torso.pitch": 8,
+      "head.tilt": -10
+     },
+     "face": "pain",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "man",
+     "size": "medium",
+     "az": 44,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w5-0.1",
+     "on": "man",
+     "size": "medium",
+     "az": 4,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "and spent the evening by the fire fixing two old blades to his boots.",
+   "set": "cabin",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "man": [
+     0,
+     -2.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "man",
+     "do": "sit",
+     "at": 0,
+     "on": "stool",
+     "face": "neutral"
+    },
+    {
+     "who": "man",
+     "do": "hold",
+     "at": 0.45,
+     "item": "hammer",
+     "face": "smug"
+    },
+    {
+     "who": "man",
+     "do": "loop",
+     "at": "w6",
+     "kind": "scrub",
+     "until": "w13"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": "w13",
+     "face": "joy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "workbench",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ]
+    },
+    {
+     "prop": "boot",
+     "name": "left boot",
+     "pos": [
+      1.3,
+      -0.2,
+      2.4
+     ],
+     "yaw": 70,
+     "hide": "w10"
+    },
+    {
+     "prop": "skate_blade",
+     "name": "old blades",
+     "pos": [
+      -0.1,
+      0.3,
+      2.4
+     ],
+     "yaw": 62,
+     "hide": "w10"
+    },
+    {
+     "prop": "boot_skate",
+     "name": "boots",
+     "pos": [
+      1.3,
+      -0.1,
+      2.4
+     ],
+     "yaw": 66,
+     "show": "w10"
+    },
+    {
+     "prop": "boot_skate",
+     "name": "boot",
+     "pos": [
+      -1.3,
+      -0.1,
+      2.4
+     ],
+     "yaw": 74
+    }
+   ],
+   "frames": [
+    {
+     "name": "room",
+     "pos": [
+      -1.8,
+      -4,
+      0
+     ],
+     "size": [
+      7.5,
+      4,
+      7
+     ]
+    },
+    {
+     "name": "bench",
+     "pos": [
+      0.2,
+      -0.1,
+      2.3
+     ],
+     "size": [
+      4.6,
+      2.0,
+      1.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:room",
+     "size": "medium",
+     "az": -14,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w6",
+     "on": "man",
+     "size": "medium",
+     "az": -36,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w7",
+     "on": "prop:bench",
+     "size": "wide",
+     "az": -14,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.2
+    },
+    {
+     "at": "w13",
+     "on": "man",
+     "size": "medium",
+     "az": -26,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w7",
+     0.5
+    ],
+    [
+     "wood_knock",
+     "w8",
+     0.5
+    ],
+    [
+     "metal",
+     "w10",
+     0.5
+    ],
+    [
+     "wood_knock",
+     "w11",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "The next day he fell four times.",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "m0": [
+     4,
+     0,
+     -62
+    ],
+    "m1": [
+     20,
+     -8,
+     -50
+    ],
+    "m2": [
+     36,
+     2,
+     60
+    ],
+    "m3": [
+     22,
+     -26,
+     54
+    ]
+   },
+   "do": [
+    {
+     "who": "m0",
+     "do": "fall_back",
+     "at": "w1",
+     "face": "shock"
+    },
+    {
+     "who": "m0",
+     "do": "hide",
+     "at": "w3-0.05"
+    },
+    {
+     "who": "m1",
+     "do": "fall",
+     "at": "w3+0.2",
+     "face": "shock"
+    },
+    {
+     "who": "m1",
+     "do": "show",
+     "at": "w3-0.05"
+    },
+    {
+     "who": "m1",
+     "do": "hide",
+     "at": "w5-0.1"
+    },
+    {
+     "who": "m2",
+     "do": "fall_back",
+     "at": "w5+0.05",
+     "face": "shock"
+    },
+    {
+     "who": "m2",
+     "do": "show",
+     "at": "w5-0.1"
+    },
+    {
+     "who": "m2",
+     "do": "hide",
+     "at": "w6-0.05"
+    },
+    {
+     "who": "m3",
+     "do": "fall",
+     "at": "w6+0.2",
+     "face": "shock"
+    },
+    {
+     "who": "m3",
+     "do": "show",
+     "at": "w6-0.05"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fall 1",
+     "size": "medium",
+     "az": -4,
+     "world_az": true,
+     "height": "chest",
+     "kick": "w1"
+    },
+    {
+     "at": "w3-0.05",
+     "on": "prop:fall 2",
+     "size": "medium",
+     "az": 8,
+     "world_az": true,
+     "height": "chest",
+     "kick": "w3+0.2"
+    },
+    {
+     "at": "w5-0.1",
+     "on": "prop:fall 3",
+     "size": "medium",
+     "az": 2,
+     "world_az": true,
+     "height": "chest",
+     "kick": "w5+0.05"
+    },
+    {
+     "at": "w6-0.05",
+     "on": "prop:fall 4",
+     "size": "medium",
+     "az": -4,
+     "world_az": true,
+     "height": "chest",
+     "kick": "w6+0.2"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "m0",
+     "show": "w1",
+     "z": 6.4,
+     "size": 1.0,
+     "sfx": "ui_drop",
+     "hide": "w3-0.05"
+    },
+    {
+     "text": "2",
+     "over": "m1",
+     "show": "w3+0.2",
+     "z": 6.4,
+     "size": 1.0,
+     "sfx": "ui_drop",
+     "hide": "w5-0.1"
+    },
+    {
+     "text": "3",
+     "over": "m2",
+     "show": "w5+0.05",
+     "z": 6.4,
+     "size": 1.0,
+     "sfx": "ui_drop",
+     "hide": "w6-0.05"
+    },
+    {
+     "text": "4",
+     "over": "m3",
+     "show": "w6+0.2",
+     "z": 6.4,
+     "size": 1.0,
+     "sfx": "ui_drop"
+    }
+   ],
+   "frames": [
+    {
+     "name": "fall 1",
+     "pos": [
+      2.587283851425717,
+      -0.7511545004574254,
+      0
+     ],
+     "size": [
+      8.4,
+      8.4,
+      6
+     ]
+    },
+    {
+     "name": "fall 2",
+     "pos": [
+      21.225671108990365,
+      -6.971539824501537,
+      0
+     ],
+     "size": [
+      8.4,
+      8.4,
+      6
+     ]
+    },
+    {
+     "name": "fall 3",
+     "pos": [
+      37.3856406460551,
+      1.1999999999999997,
+      0
+     ],
+     "size": [
+      8.4,
+      8.4,
+      6
+     ]
+    },
+    {
+     "name": "fall 4",
+     "pos": [
+      20.705572809000085,
+      -25.05954359633204,
+      0
+     ],
+     "size": [
+      8.4,
+      8.4,
+      6
+     ]
+    }
+   ],
+   "wear": {
+    "m0": [
+     "scarf",
+     "skates"
+    ],
+    "m1": [
+     "scarf",
+     "skates"
+    ],
+    "m2": [
+     "scarf",
+     "skates"
+    ],
+    "m3": [
+     "scarf",
+     "skates"
+    ]
+   }
+  },
+  {
+   "text": "The day after, twice.",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "m0": [
+     10,
+     -14,
+     -60
+    ],
+    "m1": [
+     28,
+     -10,
+     -56
+    ]
+   },
+   "do": [
+    {
+     "who": "m0",
+     "do": "fall_back",
+     "at": "w2-0.05",
+     "face": "shock"
+    },
+    {
+     "who": "m0",
+     "do": "hide",
+     "at": "w3-0.12"
+    },
+    {
+     "who": "m1",
+     "do": "fall",
+     "at": "w3+0.2",
+     "face": "shock"
+    },
+    {
+     "who": "m1",
+     "do": "show",
+     "at": "w3-0.12"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fall 1",
+     "size": "medium",
+     "az": -2,
+     "world_az": true,
+     "height": "chest",
+     "kick": "w2-0.05"
+    },
+    {
+     "at": "w3-0.12",
+     "on": "prop:fall 2",
+     "size": "medium",
+     "az": 2,
+     "world_az": true,
+     "height": "chest",
+     "kick": "w3+0.2"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "over": "m0",
+     "show": "w2-0.05",
+     "z": 6.4,
+     "size": 1.0,
+     "sfx": "ui_drop",
+     "hide": "w3-0.12"
+    },
+    {
+     "text": "2",
+     "over": "m1",
+     "show": "w3+0.2",
+     "z": 6.4,
+     "size": 1.0,
+     "sfx": "ui_drop"
+    }
+   ],
+   "frames": [
+    {
+     "name": "fall 1",
+     "pos": [
+      8.614359353944899,
+      -14.8,
+      0
+     ],
+     "size": [
+      8.4,
+      8.4,
+      6
+     ]
+    },
+    {
+     "name": "fall 2",
+     "pos": [
+      29.326460116088068,
+      -9.105291354446805,
+      0
+     ],
+     "size": [
+      8.4,
+      8.4,
+      6
+     ]
+    }
+   ],
+   "wear": {
+    "m0": [
+     "scarf",
+     "skates"
+    ],
+    "m1": [
+     "scarf",
+     "skates"
+    ]
+   }
+  },
+  {
+   "text": "By the end of the week he was crossing the lake in long, easy curves,",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "man": [
+     "scarf",
+     "skates"
+    ]
+   },
+   "place": {
+    "man": [
+     20,
+     -58,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "man",
+     "do": "skate",
+     "at": 0,
+     "path": [
+      [
+       6,
+       -50
+      ],
+      [
+       2,
+       -40
+      ],
+      [
+       12,
+       -32
+      ],
+      [
+       20,
+       -25
+      ],
+      [
+       18,
+       -18
+      ],
+      [
+       9,
+       -12
+      ],
+      [
+       7,
+       -5
+      ],
+      [
+       11,
+       2
+      ]
+     ]
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "frames": [
+    {
+     "name": "curves",
+     "pos": [
+      13,
+      -30,
+      0
+     ],
+     "size": [
+      22,
+      30,
+      6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "man",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "prop:curves",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "high"
+    },
+    {
+     "at": "w12",
+     "on": "man",
+     "size": "medium",
+     "az": -12,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w14-0.1",
+     "on": "man",
+     "size": "wide",
+     "az": 8,
+     "world_az": true,
+     "height": "ground",
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "while the donkey was still plodding along the shore.",
+   "set": "lake_shore",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "man": [
+     "scarf",
+     "skates"
+    ],
+    "m0": [
+     "scarf",
+     "skates"
+    ]
+   },
+   "place": {
+    "man": [
+     -10.5,
+     -9,
+     -90
+    ],
+    "m0": [
+     -15,
+     -9.5,
+     -90
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey",
+     "at": [
+      -5,
+      0.6,
+      -90
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "flat"
+      ],
+      [
+       0,
+       "plod",
+       5,
+       0.6,
+       2.6
+      ],
+      [
+       "w4",
+       "look",
+       34,
+       4
+      ],
+      [
+       "w6",
+       "look",
+       0,
+       8
+      ]
+     ],
+     "talk": []
+    }
+   ],
+   "do": [
+    {
+     "who": "man",
+     "do": "skate",
+     "at": 0,
+     "path": [
+      [
+       -6,
+       -8.5
+      ],
+      [
+       -1.5,
+       -9
+      ],
+      [
+       2,
+       -9
+      ]
+     ],
+     "until": "w4"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "man",
+     "do": "hide",
+     "at": "w4"
+    },
+    {
+     "who": "m0",
+     "do": "show",
+     "at": "w4"
+    },
+    {
+     "who": "m0",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "m0",
+     "do": "skate",
+     "at": "w4",
+     "path": [
+      [
+       -8,
+       -9
+      ],
+      [
+       -1,
+       -10.5
+      ],
+      [
+       5,
+       -9
+      ],
+      [
+       12,
+       -10
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "d",
+     "size": "wide",
+     "az": -26,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "d",
+     "size": "wide",
+     "az": -34,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "\"Weren't you afraid of falling again?\" the donkey called.",
+   "set": "lake_shore",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "man": [
+     "scarf",
+     "skates"
+    ]
+   },
+   "frames": [
+    {
+     "name": "rump",
+     "pos": [
+      -5.8,
+      1.2,
+      0
+     ],
+     "size": [
+      3,
+      3,
+      4
+     ]
+    }
+   ],
+   "not_shown": {
+    "falling": "they talk about it; the falls are shown earlier"
+   },
+   "place": {
+    "man": [
+     15,
+     -17,
+     48
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey",
+     "at": [
+      -3.4,
+      0.4,
+      -58
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "scared"
+      ],
+      [
+       "w4",
+       "point"
+      ],
+      [
+       "w7",
+       "face",
+       "flat"
+      ],
+      [
+       "w7",
+       "look",
+       10,
+       0
+      ]
+     ],
+     "talk": [
+      [
+       "w0",
+       "w5+0.45"
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "man",
+     "do": "skate",
+     "at": 0,
+     "path": [
+      [
+       11,
+       -13
+      ],
+      [
+       7,
+       -10
+      ],
+      [
+       4.2,
+       -7.4
+      ]
+     ],
+     "ease_out": true,
+     "until": "w8"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "man",
+     "do": "turn",
+     "at": "w8",
+     "yaw": 30
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "d",
+     "size": "close",
+     "az": -40,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w4",
+     "on": [
+      "d",
+      "man",
+      "prop:rump"
+     ],
+     "size": "wide",
+     "az": -10,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w7",
+     "on": "d",
+     "size": "medium",
+     "az": -34,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "\"Of course,\" the old man called back. \"But you remembered the fall, and I remembered the ice.\"",
+   "set": "lake_shore",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "man": [
+     "scarf",
+     "skates"
+    ]
+   },
+   "frames": [
+    {
+     "name": "rump",
+     "pos": [
+      -5.8,
+      1.2,
+      0
+     ],
+     "size": [
+      3,
+      3,
+      4
+     ]
+    }
+   ],
+   "not_shown": {
+    "fall": "he remembers it; shown earlier"
+   },
+   "place": {
+    "man": [
+     4.2,
+     -7.4,
+     26
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey",
+     "at": [
+      -4.6,
+      0.6,
+      -50
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "normal"
+      ],
+      [
+       "w8",
+       "face",
+       "sad"
+      ],
+      [
+       "w11",
+       "look",
+       0,
+       18
+      ]
+     ],
+     "talk": []
+    }
+   ],
+   "do": [
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "man",
+     "do": "nod",
+     "at": 0.3
+    },
+    {
+     "who": "man",
+     "do": "wave",
+     "at": "w5",
+     "side": "r"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w8",
+     "pose": {
+      "rarm.swing": 86,
+      "rarm.twist": 18
+     },
+     "face": "smug",
+     "hold": 0.9
+    },
+    {
+     "who": "man",
+     "do": "skate",
+     "at": "w12-0.1",
+     "path": [
+      [
+       8,
+       -8.8
+      ],
+      [
+       15,
+       -10.8
+      ],
+      [
+       23,
+       -9.2
+      ],
+      [
+       31,
+       -11
+      ]
+     ],
+     "ease_in": true
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": "w12",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "man",
+     "size": "close",
+     "az": 14,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w5-0.1",
+     "on": [
+      "d",
+      "man",
+      "prop:rump"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w8-0.1",
+     "on": "man",
+     "size": "medium",
+     "az": 20,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w11-0.35",
+     "on": "d",
+     "size": "medium",
+     "az": -34,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w12-0.05",
+     "on": "man",
+     "size": "medium",
+     "az": -60,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w14",
+     "on": "man",
+     "size": "wide",
+     "az": -52,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "Every winter after that, the donkey told everyone how dangerous the lake was.",
+   "set": "snow_village",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": [
+     "scarf:#f2c230"
+    ],
+    "ben": [
+     "scarf:#2f6fb0",
+     "hat:#2f6fb0"
+    ],
+    "nora": [
+     "scarf:#ffffff",
+     "hat:#a8577e"
+    ],
+    "theo": [
+     "scarf:#e0592a"
+    ],
+    "gran": [
+     "scarf:#7a3fa0"
+    ],
+    "kai": [
+     "scarf:#d7263d",
+     "hat:#d7263d"
+    ]
+   },
+   "place": {
+    "mom": [
+     -6.4,
+     -1.4,
+     -62
+    ],
+    "ben": [
+     -10.2,
+     -4.4,
+     -66
+    ],
+    "nora": [
+     -3.7,
+     -6.4,
+     -30
+    ],
+    "theo": [
+     6.6,
+     -1.6,
+     62
+    ],
+    "gran": [
+     10.2,
+     -4.2,
+     66
+    ],
+    "kai": [
+     3.9,
+     -6.6,
+     28
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey:scarf",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "angry"
+      ],
+      [
+       0.1,
+       "stomp"
+      ],
+      [
+       "w5",
+       "turn",
+       24
+      ],
+      [
+       "w6",
+       "turn",
+       -24
+      ],
+      [
+       "w6",
+       "stomp"
+      ],
+      [
+       "w9-0.1",
+       "face",
+       "scared"
+      ],
+      [
+       "w9-0.1",
+       "rear",
+       1.1
+      ],
+      [
+       "w12",
+       "face",
+       "angry"
+      ]
+     ],
+     "talk": [
+      [
+       0,
+       "w12+0.6"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "danger_sign",
+     "name": "danger sign",
+     "pos": [
+      0.4,
+      -6.6,
+      0
+     ],
+     "yaw": -4
+    }
+   ],
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "gran",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "mom",
+     "do": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "theo",
+     "do": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "nora",
+     "do": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "kai",
+     "do": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": "w9",
+     "face": "scream"
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "at": "w9",
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "signs": [
+    {
+     "text": "WINTER 2",
+     "pos": [
+      0,
+      -3.4,
+      8.9
+     ],
+     "show": 0,
+     "hide": "w2-0.05",
+     "size": 0.9
+    },
+    {
+     "text": "WINTER 3",
+     "pos": [
+      0,
+      -3.4,
+      8.9
+     ],
+     "show": "w2",
+     "hide": "w5-0.05",
+     "size": 0.9
+    },
+    {
+     "text": "WINTER 4",
+     "pos": [
+      0,
+      -3.4,
+      8.9
+     ],
+     "show": "w5",
+     "hide": "w7",
+     "size": 0.9
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "d",
+     "size": "wide",
+     "az": 8,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w5-0.05",
+     "on": [
+      "mom",
+      "d",
+      "theo"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w6",
+     "on": "d",
+     "size": "medium",
+     "az": -22,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w9-0.15",
+     "on": "d",
+     "size": "wide",
+     "az": 6,
+     "world_az": true,
+     "height": "ground",
+     "punch": "w9+0.15"
+    },
+    {
+     "at": "w11-0.15",
+     "on": [
+      "nora",
+      "kai",
+      "d"
+     ],
+     "size": "wide",
+     "az": -8,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "He was right, too.",
+   "set": "snow_village",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": [
+     "scarf:#f2c230"
+    ],
+    "ben": [
+     "scarf:#2f6fb0",
+     "hat:#2f6fb0"
+    ],
+    "nora": [
+     "scarf:#ffffff",
+     "hat:#a8577e"
+    ],
+    "theo": [
+     "scarf:#e0592a"
+    ],
+    "gran": [
+     "scarf:#7a3fa0"
+    ],
+    "kai": [
+     "scarf:#d7263d",
+     "hat:#d7263d"
+    ]
+   },
+   "place": {
+    "ben": [
+     -7.4,
+     -3.4,
+     -50
+    ],
+    "gran": [
+     7.4,
+     -3.6,
+     48
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey:scarf",
+     "at": [
+      0,
+      0,
+      4
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "proud"
+      ],
+      [
+       "w2",
+       "nods",
+       1.0
+      ]
+     ],
+     "talk": []
+    }
+   ],
+   "props": [
+    {
+     "prop": "danger_sign",
+     "name": "danger sign",
+     "pos": [
+      2.4,
+      -6.6,
+      0
+     ],
+     "yaw": -4
+    }
+   ],
+   "do": [
+    {
+     "who": "ben",
+     "do": "nod",
+     "at": 0.3
+    },
+    {
+     "who": "gran",
+     "do": "nod",
+     "at": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "d",
+     "size": "close",
+     "az": 6,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "He just never found out it was also the shortest way home, and the most beautiful.",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "look": "winter_dusk",
+   "wear": {
+    "man": [
+     "scarf",
+     "skates"
+    ]
+   },
+   "place": {
+    "man": [
+     0,
+     -6,
+     -160
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey:scarf",
+     "at": [
+      -6.6,
+      -3,
+      12
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "flat"
+      ],
+      [
+       0,
+       "plod",
+       -8.4,
+       5,
+       2.8
+      ]
+     ],
+     "talk": [],
+     "hide": "w7-0.05"
+    }
+   ],
+   "do": [
+    {
+     "who": "man",
+     "do": "skate",
+     "at": 0,
+     "path": [
+      [
+       4,
+       -12
+      ],
+      [
+       9,
+       -21
+      ],
+      [
+       6,
+       -31
+      ],
+      [
+       12,
+       -42
+      ],
+      [
+       10,
+       -54
+      ],
+      [
+       14,
+       -66
+      ]
+     ]
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "frames": [
+    {
+     "name": "way home",
+     "pos": [
+      9,
+      -44,
+      0
+     ],
+     "size": [
+      22,
+      40,
+      10
+     ]
+    },
+    {
+     "name": "sunset",
+     "pos": [
+      12,
+      -84,
+      0
+     ],
+     "size": [
+      38,
+      10,
+      26
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "d",
+     "size": "medium",
+     "az": -14,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w7-0.05",
+     "on": "prop:way home",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "high"
+    },
+    {
+     "at": "w12",
+     "on": "prop:sunset",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.2
+    }
+   ]
+  },
+  {
+   "text": "The donkey learns to avoid the ice.",
+   "set": "lake_shore",
+   "life": [
+    0,
+    0
+   ],
+   "look": "winter_dusk",
+   "turkeys": [
+    {
+     "id": "d",
+     "style": "donkey:scarf",
+     "at": [
+      -6.5,
+      0.8,
+      -90
+     ],
+     "acts": [
+      [
+       0,
+       "face",
+       "flat"
+      ],
+      [
+       0,
+       "plod",
+       3,
+       0.8,
+       2.8
+      ],
+      [
+       "w4",
+       "look",
+       30,
+       0
+      ],
+      [
+       "w6",
+       "face",
+       "angry"
+      ],
+      [
+       "w6+0.1",
+       "look",
+       -12,
+       0
+      ]
+     ],
+     "talk": []
+    }
+   ],
+   "props": [
+    {
+     "prop": "danger_sign",
+     "name": "danger sign",
+     "pos": [
+      2.6,
+      -3.4,
+      0
+     ],
+     "yaw": 8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "d",
+     "size": "wide",
+     "az": -30,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w4-0.1",
+     "on": "d",
+     "size": "medium",
+     "az": -44,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "The wise man learns to skate.",
+   "set": "frozen_lake",
+   "life": [
+    0,
+    0
+   ],
+   "look": "winter_dusk",
+   "wear": {
+    "man": [
+     "scarf",
+     "skates"
+    ]
+   },
+   "place": {
+    "man": [
+     22,
+     -34,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "man",
+     "do": "skate",
+     "at": 0,
+     "path": [
+      [
+       14,
+       -31
+      ],
+      [
+       6,
+       -26
+      ],
+      [
+       5,
+       -19
+      ],
+      [
+       13,
+       -14
+      ],
+      [
+       15,
+       -8
+      ],
+      [
+       8,
+       -3
+      ],
+      [
+       7,
+       3
+      ]
+     ]
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "man",
+     "size": "medium",
+     "az": 26,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": "man",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "high",
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "man",
+     "size": "wide",
+     "az": 4,
+     "world_az": true,
+     "height": "ground",
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w5",
+     0.5
+    ]
+   ]
+  }
+ ]
+}

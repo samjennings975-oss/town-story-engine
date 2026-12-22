@@ -5,7 +5,7 @@
 Reads <clip_dir>/voices.json:
     {"voices": {"dog": {"voice": "bm_lewis", "speed": 0.7, "pitch": 0.7, "size": 0.86, "wobble": 0, "flat": 0.6}},
      "lines":  [{"who": "dog", "text": "Why have I got five legs?", "gap": 0.5}, ...]}
-  voice   a Kokoro voice name, or "supertonic:0" to "supertonic:9" (more natural)
+  voice   "lively" (the lively man with clean word edges), a Kokoro voice name, or "supertonic:0" to "supertonic:9" (more natural)
   pitch   how high the voice is (1 = as it comes, 2 = an octave up)
   size    how small the speaker sounds (above 1 = smaller mouth, chipmunk; below 1 = big and heavy)
   flat    squashes the ups and downs of the speech (0 = robot, 1 = as it comes, 1.5 = extra excited)
@@ -87,6 +87,12 @@ class Voices:
         note = path[:-4] + ".json"
         if os.path.exists(path) and os.path.exists(note) and open(note, encoding="utf8").read() == want:
             return sf.read(path, dtype="float32")[0]
+        if c["voice"] == "lively":                    # the lively man with clean word edges (lively_man.py)
+            import lively_man
+            s = resample(lively_man.sentences(text, c.get("speed", lively_man.SPEED), c.get("pause", 0.42))[0], lively_man.SR, SR)
+            sf.write(path, s, SR, subtype="FLOAT")
+            open(note, "w", encoding="utf8").write(want)
+            return s
         parts = []
         for p in re.findall(r"[^.!?]+[.!?]+|[^.!?]+$", text):
             if re.search(r"\w", p):

@@ -411,7 +411,8 @@
    ],
    "need": [
     "set:school_front",
-    "set:driveway"
+    "set:driveway",
+    "set:lake_shore"
    ]
   },
   {
@@ -423,7 +424,10 @@
    "need": [
     "set:driveway",
     "set:bedroom",
-    "set:dining_room"
+    "set:dining_room",
+    "set:snow_village",
+    "set:cabin",
+    "set:frozen_lake"
    ]
   },
   {
@@ -787,7 +791,8 @@
    "need": [
     "verb:fly",
     "verb:land",
-    "creature:firefly"
+    "creature:firefly",
+    "creature:donkey"
    ]
   },
   {
@@ -996,10 +1001,103 @@
     "prop:finish_ribbon"
    ]
   },
-    {"words": ["fish", "fishes"], "need": ["creature:fish", "held:fish", "held:fish_blue", "held:fish_pink"]},
-    {"words": ["river", "riverbank"], "need": ["set:river", "set:underwater"]},
-    {"words": ["rod", "rods"], "need": ["held:fishing_rod", "held:fishing_rod_backwards"]},
-    {"words": ["water", "underwater"], "need": ["set:river", "set:underwater"]},
-    {"words": ["hat"], "need": ["held:top_hat", "prop:top_hat"]}
-  ]
+  {
+   "words": [
+    "fish",
+    "fishes"
+   ],
+   "need": [
+    "creature:fish",
+    "held:fish",
+    "held:fish_blue",
+    "held:fish_pink"
+   ]
+  },
+  {
+   "words": [
+    "river",
+    "riverbank"
+   ],
+   "need": [
+    "set:river",
+    "set:underwater"
+   ]
+  },
+  {
+   "words": [
+    "rod",
+    "rods"
+   ],
+   "need": [
+    "held:fishing_rod",
+    "held:fishing_rod_backwards"
+   ]
+  },
+  {
+   "words": [
+    "water",
+    "underwater"
+   ],
+   "need": [
+    "set:river",
+    "set:underwater"
+   ]
+  },
+  {
+   "words": [
+    "hat"
+   ],
+   "need": [
+    "held:top_hat",
+    "prop:top_hat"
+   ]
+  },
+  {
+   "words": [
+    "donkey"
+   ],
+   "need": [
+    "creature:donkey"
+   ]
+  },
+  {
+   "words": [
+    "lake",
+    "ice",
+    "frozen"
+   ],
+   "need": [
+    "set:frozen_lake",
+    "set:lake_shore",
+    "prop:danger sign"
+   ]
+  },
+  {
+   "words": [
+    "village"
+   ],
+   "need": [
+    "set:frozen_lake",
+    "set:lake_shore",
+    "set:snow_village"
+   ]
+  },
+  {
+   "words": [
+    "blades"
+   ],
+   "need": [
+    "prop:old blades"
+   ]
+  },
+  {
+   "words": [
+    "boots"
+   ],
+   "need": [
+    "prop:boots",
+    "set:frozen_lake"
+   ]
+  }
+ ]
 }
