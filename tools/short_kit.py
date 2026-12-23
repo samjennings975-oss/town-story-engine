@@ -225,8 +225,8 @@ class Short:
     SCRIPT, SCENES, MUSIC, QUIET, THUMB = [], [], None, [], None
     NUMBERS = {}                                                  # said as words, shown as numbers: {("three", "a", "m"): "3 AM"}
     SAY = {}                                                      # {line id: words spelled the way they sound}, when a line comes out wrong
-    SPEED, START, FPS = 0.83, 0.12, 60                            # the approved pace: write fewer words, never speed it up
-    NARRATOR = "lively_man"                                       # or "adam", the fast one of the meme channel (audio_tools/)
+    SPEED, START, FPS = 0.83, 0.12, 60                            # each narrator has his approved pace: write fewer words, never speed it up
+    NARRATOR = "lively_man"                                       # "george" for the maths channel, "adam" for the meme channel (audio_tools/)
     MASTER = "loudnorm=I=-16:TP=-1.5"
     CRF, RATE = 20, 12                                            # picture quality (lower is better) and the most megabits a second
     WORK = None                                                   # where recordings go
@@ -408,6 +408,7 @@ class Maths(Short):
     """Navy squared paper, bright colours, big bold captions. Drawing tools: pendulum_video.py (text, maths, grid, arrow...),
     archimedes_pi.py (box, label, path, person, ship) and newton_leibniz.py (figure, bubble, eq, frac, ess, stamp...)."""
     MUSIC, NOW, INK, CAPTION_SIZE = "plucky", 0xFFC53D, 0x0A1530, 76
+    NARRATOR, SPEED = "george", 0.89
 
     def paper(self, c):
         if not hasattr(self, "_paper"):
@@ -477,7 +478,7 @@ class Serious(Maths):
     """Near-black, thin glowing lines, real TeX-style equations, quiet captions, and no people. Drawing tools:
     piston_function.py. Scenes get (ink, u, t): ink.line, ink.dot, ink.arrow, ink.text, ink.tex(r"\\frac{a}{b}", x, y, size,
     show=0..1, tint={"x": colour}), and A.surface with A.Cam for 3D surfaces. Scenes fade into each other."""
-    MUSIC, SPEED = "calm", 0.80
+    MUSIC = "calm"
 
     def __init__(self):
         super().__init__()

@@ -61,22 +61,22 @@ def soft_trim(s):
     return out, max(0, b - old_end)
 
 
-def sentence(text, speed=SPEED, voice=None):
+def sentence(text, speed=SPEED, voice=None, spelling=None):
     """One sentence -> (samples at 24 kHz, quiet tail in samples: take it off the pause that follows)."""
     tts, spell = _load()
-    sounds = spell(text.strip())[0]
+    sounds = (spelling or spell)(text.strip())[0]
     for a, b in FIX.items():
         sounds = sounds.replace(a, b)
     s, _ = tts.create(sounds, voice=voice or VOICE, speed=speed, is_phonemes=True, trim=False)
     return soft_trim(np.asarray(s, np.float32))
 
 
-def sentences(text, speed=SPEED, pause=PAUSE):
+def sentences(text, speed=SPEED, pause=PAUSE, say=None):
     """One or more sentences, like sentence()."""
     out, tail = [], 0
     for part in re.findall(r"[^.!?]+[.!?]+[\"']*|[^.!?]+$", text):
         if part.strip():
-            s, tail = sentence(part, speed)
+            s, tail = (say or sentence)(part, speed)
             out += [s, np.zeros(max(0, int(SR * pause) - tail), np.float32)]
     return np.concatenate(out[:-1]), tail
 
