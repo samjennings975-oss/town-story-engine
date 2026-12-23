@@ -5,7 +5,7 @@
 Reads <clip_dir>/voices.json:
     {"voices": {"dog": {"voice": "bm_lewis", "speed": 0.7, "pitch": 0.7, "size": 0.86, "wobble": 0, "flat": 0.6}},
      "lines":  [{"who": "dog", "text": "Why have I got five legs?", "gap": 0.5}, ...]}
-  voice   "lively" (the lively man with clean word edges), a Kokoro voice name, or "supertonic:0" to "supertonic:9" (more natural)
+  voice   "adam" (the meme channel's narrator, see adam.py), "lively" (the lively man with clean word edges), a Kokoro voice name, or "supertonic:0" to "supertonic:9" (more natural)
   pitch   how high the voice is (1 = as it comes, 2 = an octave up)
   size    how small the speaker sounds (above 1 = smaller mouth, chipmunk; below 1 = big and heavy)
   flat    squashes the ups and downs of the speech (0 = robot, 1 = as it comes, 1.5 = extra excited)
@@ -52,6 +52,9 @@ class Voices:
     kokoro = supertonic = None
 
     def say(self, text, c):
+        if c["voice"] == "adam":
+            import adam
+            return resample(adam.sentence(text, adam.SPEED * c.get("speed", 1.0))[0], adam.SR, SR)
         if c["voice"].startswith("supertonic:"):
             import sherpa_onnx as so
             if self.supertonic is None:
@@ -83,7 +86,8 @@ class Voices:
 
     def take(self, path, c, text):
         """One recorded line. Kept on disk with what was asked for, and reused until that changes."""
-        want = json.dumps([text, c["voice"], c.get("speed", 1.0), c.get("pause", 0.42)])
+        pause = c.get("pause", 0.14 if c["voice"] == "adam" else 0.42)
+        want = json.dumps([text, c["voice"], c.get("speed", 1.0), pause])
         note = path[:-4] + ".json"
         if os.path.exists(path) and os.path.exists(note) and open(note, encoding="utf8").read() == want:
             return sf.read(path, dtype="float32")[0]
@@ -96,7 +100,7 @@ class Voices:
         parts = []
         for p in re.findall(r"[^.!?]+[.!?]+|[^.!?]+$", text):
             if re.search(r"\w", p):
-                parts += [trim(self.say(p.strip(), c)), np.zeros(int(c.get("pause", 0.42) * SR), np.float32)]
+                parts += [trim(self.say(p.strip(), c)), np.zeros(int(pause * SR), np.float32)]
         s = np.concatenate(parts[:-1])
         sf.write(path, s, SR, subtype="FLOAT")
         open(note, "w", encoding="utf8").write(want)

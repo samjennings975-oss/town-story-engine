@@ -3,7 +3,7 @@
     "provider": "kokoro",
     "speed": 0.86,
     "edge_voice": "en-US-AndrewNeural",
-    "kokoro_voice": "am_fenrir",
+    "kokoro_voice": "adam",
     "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ",
     "pause": 0.42,
     "max_speedup": 1.0

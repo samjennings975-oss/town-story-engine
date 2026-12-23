@@ -50,10 +50,14 @@ New people and places that could be used again belong in the new video's file as
 
 ## The voice
 
-- "Lively man": `audio_tools/lively_man.py`, Kokoro `am_fenrir`, speed 0.83 (0.80 serious, 0.75 horror), about 2.9 words a
+- "Lively man": `audio_tools/lively_man.py`, Kokoro `am_fenrir`, speed 0.83 (0.80 serious), about 2.9 words a
   second. For a shorter video write fewer words. Never speed it up.
-- One voice for everyone in a story. The 3D stories use it too (`make_voice.py`).
+- "Adam" (sam's pick, 2026-12-23): the fast "In this town" voice for every new story on the meme channel, 3D, PS2, horror
+  or cartoon. `audio_tools/adam.py`, about 4 words a second: 60 s is about 240 words, less the silences. It is the default
+  in `make_voice.py` and in the kit's PS2 and Horror styles; in `voices.json` write `"voice": "adam"`.
+- One voice for everyone in a story.
 - A second voice, a deep man, was chosen for one 3D story: `audio_tools/cast_voices.py`, `"voice": "supertonic:6"`.
+  Its licence (OpenRAIL-M) asks you to say the voice is computer made, so put "AI voice" in the description.
 - Kokoro is Apache 2.0, so it is fine for a channel that earns money. Check the licence before using any other voice, music
   or sound. The music here is made in code; `assets/sfx` is covered by `assets/sfx/LICENSES.md`.
 
