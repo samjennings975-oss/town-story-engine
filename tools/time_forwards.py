@@ -1376,9 +1376,9 @@ class Film(WK.Wide):
         self.frame(1.0, False)
         ink = self.ink
         ink.begin()
-        p = self.inkpos(5.2)
-        p = (p - (960, 420)) * 1.35 + (1330, 520)
-        D.cloud(ink, p, DATA["inkcol"], 0.10, 1, 0.8, None, 1.6)
+        p = self.inkpos(4.4)
+        p = (p - p.mean(0)) * 1.55 + (1400, 560)
+        D.cloud(ink, p, DATA["inkcol"], 0.036, 1, 1.0, None, 2.6)
         ink.end()
         shade = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(1150, 0)], [skia.Color(5, 8, 16, 225), skia.Color(5, 8, 16, 0)], [0.4, 1])
         ink.c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Shader=shade))
