@@ -172,7 +172,7 @@ class Turner:
         """rotation matrix, shuffle before, shuffle after, how far between them, how many turns done"""
         n = sum(q <= t for q in self.times)
         a, b = self.walk[max(0, n - 1)], self.walk[min(n, len(self.walk) - 1)] if n else self.walk[0]
-        k = ease(t, self.times[n - 1], self.secs(n - 1) if callable(self.secs) else self.secs) if n else 0
+        k = ease(t, self.times[n - 1], self.secs[n - 1] if isinstance(self.secs, list) else self.secs) if n else 0
         ax, ang = axis_angle(self.G[b] @ self.G[a].T)
         return about(ax, ang * k) @ self.G[a], self.perms[a], self.perms[b], k, n
 

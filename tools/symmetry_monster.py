@@ -140,7 +140,8 @@ def bits(out, cells):
                 f = 120 + (b - 0.5) * 190 / cells ** 0.6
             else:
                 e = min(1.0, max(0.0, min(u - i, 1 - u + i, v - j, 1 - v + j) / cells - 0.5))
-                f = (232 if b else 26) * (0.55 + 0.45 * e)
+                g = 0.5 * min(1.0, max(0.0, (1 / cells - 5) / 14))
+                f = (120 + (95 if b else -95)) * (1 - g * (1 - e))
             out[y, x, 0], out[y, x, 1], out[y, x, 2], out[y, x, 3] = f, f * 0.98, f * 0.93, 255
 
 
@@ -162,7 +163,7 @@ class Film(WK.Wide):
         t0, t1 = S["c6"] + 1.0, S["c8"] - 0.1                     # slow turns while it is explained, then all 24
         slow = list(np.linspace(t0, t1 - 1.6, 9))
         fast = list(np.linspace(t1, E["c8"] + 5.8, 23))
-        self.cube = D.Turner(G, P, walk[:10] + walk, slow + [t1 - 0.62] + fast, lambda i: 0.75 if i < 9 else 0.5 if i == 9 else 0.36)
+        self.cube = D.Turner(G, P, walk[:10] + walk, slow + [t1 - 0.62] + fast, [0.75] * 9 + [0.5] + [0.36] * 23)
         V, Ed, G, L, P = M.dodecahedron()
         self.F12 = self.pentagons(V, Ed)
         walk = D.tour(G, 2 * PI / 5, 26, 4)
@@ -275,7 +276,9 @@ class Film(WK.Wide):
             P = P * (0.04 + 0.96 * grow)
             pick = DATA["order"][:n]
             Sx, z = D.seen(P[pick], MID, 480, 430, 4, (D.about((1, 0, 0), 0.62) @ D.about((0, 1, 0), now * 0.16)).astype(np.float32))
-            D.cloud(ink, Sx, DATA["moncol"][pick], 1.1, 1, 0.5, None, 1.5 * (1 - grow) if grow < 0.75 else 0)
+            q, depth = ease(grow, 0.45, 0.45), np.clip(0.65 + 0.5 * z, 0.15, 1.3)
+            D.cloud(ink, Sx, DATA["moncol"][pick], 1.5, 1 - q, 0.6, depth, max(0.9, 3.4 * (1 - grow)))
+            D.cloud(ink, Sx, DATA["moncol"][pick], 1.0, q, 0.5, depth)
         else:
             self.monster(ink, MID, 480, lerp(430, 415, knot), dim * (1 - 0.5 * title), 1.0, tilt=lerp(0.62, 0.42, knot), P=P)
         k = side * (1 - back)
@@ -966,7 +969,7 @@ class Film(WK.Wide):
         S, E, now, at = self.S, self.E, self.now, self.at
         e = E["g4"]
         ink.text("24 dimensions", 250, 830, 60, GREY, ease(t, 0.3, 0.5))
-        b = at("g4", "incredible") - 0.4
+        b = S["g4"] + 0.1
         g = min(1, max(0, (now - b) / (at("g4", "others") - b)))
         n = round(math.exp(lerp(math.log(24), math.log(196560), ease(g, 0, 1)))) if g > 0 else 0
         stage = ease(now, e + 1.0, 4.4) + ease(now, e + 6.6, 4.4)
@@ -1037,7 +1040,8 @@ class Film(WK.Wide):
             img = D.globe_image(250, round(2.2 + 0.1 * (now - b), 2) if z < 0.35 else 2.6)
             r = pitch * 0.42 if pitch < 640 else 270
             path = skia.PathBuilder()
-            small = r < 7
+            flat = 1 - ease(r, 6, 9)                                  # tiny ones are plain dots
+            small = r < 15
             for j in range(ny):
                 y = 630 + (j - 22) * pitch
                 if not -r < y < H + r:
@@ -1047,12 +1051,15 @@ class Film(WK.Wide):
                     if -r < x < W + r:
                         if small:
                             path.addCircle(x, y, r)
-                        else:
+                        if flat < 1:
                             ink.c.drawImageRect(img, skia.Rect.MakeXYWH(x - r, y - r, 2 * r, 2 * r), skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), skia.Paint(Alphaf=a))
             if small:
                 p = path.detach()
-                ink.c.drawPath(p, fill(0x5C9BE8, a))
-                ink.q.drawPath(p, fill(0x3C78C8, 0.5 * a))
+                ink.c.drawPath(p, fill(0x3F74B8, a * flat))
+                ink.q.drawPath(p, fill(0x3C78C8, 0.4 * a))
+            shade = skia.GradientShader.MakeLinear([skia.Point(0, 935), skia.Point(0, 975)], [skia.Color(7, 11, 20, 0), skia.Color(7, 11, 20, 255)])
+            ink.c.drawRect(skia.Rect.MakeXYWH(0, 935, W, 145), skia.Paint(Shader=shade, Alphaf=a))
+            ink.q.drawRect(skia.Rect.MakeXYWH(0, 950, W, 130), fill(0, a))
             c = ease(now, E["h3"] - 0.4, 0.6) * a
             if c > 0:
                 ink.c.drawRoundRect(skia.Rect.MakeXYWH(560, 545, 800, 170), 24, 24, fill(BG, 0.88 * c))
@@ -1089,11 +1096,12 @@ class Film(WK.Wide):
         r = math.sqrt(f)
         sp = 400 / (r + 0.35)
         x0 = lerp(MID, 1330, sq) if now < at("h5", "smallest") else MID
-        if n < 1500:
-            P = DATA["sun"][:n + 1] * min(sp, 190) + (x0, 460)
+        many = ease(n, 700, 800)
+        if many < 1:
+            P = DATA["sun"][:n + 1] * min(sp, 190) + (x0, lerp(460, 470, ease(n, 24, 600)))
             for i, q in enumerate(P[:n]):
-                ink.dot(*q, max(2.4, min(20, sp * 0.33)), mix(AMB, ICE, i / max(1, n)) if n > 3 else (AMB, ICE, ROSE)[i], dots, 0.6)
-        else:
+                ink.dot(*q, max(2.4, min(20, sp * 0.33)), mix(AMB, ICE, i / max(1, n)) if n > 3 else (AMB, ICE, ROSE)[i], dots * (1 - many), 0.6)
+        if many > 0:
             P, w = DATA["sun"][:n] * sp, 0.02 * (now - E["h5"])
             c, s = math.cos(w), math.sin(w)
             P = P @ np.array([[c, s], [-s, c]], np.float32)
@@ -1102,7 +1110,9 @@ class Film(WK.Wide):
                 Q, z = D.seen(DATA["mon"], 0, 0, 415, 4, (D.about((1, 0, 0), 0.42) @ D.about((0, 1, 0), now * 0.16)).astype(np.float32))
                 P = P + (Q - P) * lock
             size = max(0.0, min(3.2, sp * 0.30))
-            D.cloud(ink, P + (MID, 470), col, lerp(max(1.1, 1.3 * sp * sp), 1.0, lock) if size < 0.8 else 1.6, 1, 0.5, None, size if size >= 0.8 else 0)
+            soft = ease(size, 0.55, 0.6)
+            D.cloud(ink, P + (MID, 470), col, lerp(max(1.1, 1.3 * sp * sp), 1.0, lock), 1 - soft, 0.5)
+            D.cloud(ink, P + (MID, 470), col, 1.6, soft * many, 0.5, None, max(size, 0.5))
         self.big(ink, "{:,}".format(n), 260, 850, 90, WHITE, dots * (1 - sq))
         ink.text("dimensions", 260, 925, 54, GREY, dots * (1 - sq))
         self.big(ink, "2", 1330, 700, 130, WHITE, sq * dots)
@@ -1196,8 +1206,10 @@ class Film(WK.Wide):
         a = ease(t, 0, 0.8)
         n = N if one <= 0 else max(1, int(math.exp(lerp(math.log(N), 0, one))))
         spin = 0.16 * now
-        if n > 400:
-            self.monster(ink, x, 460, lerp(330, 415, alone), a * (1 - 0.55 * one), 1.0, n if n == N else N, spin, P=DATA["mon"] * (1 - 0.6 * one) if one else None) if one < 0.02 else self.few(ink, n, x, spin, one)
+        if one <= 0:
+            self.monster(ink, x, 460, lerp(330, 415, alone), a, 1.0, spin=spin)
+        elif n > 3:
+            self.few(ink, n, x, spin, one)
         ink.dot(x, 460, 11, AMB, ease(one, 0.55, 0.4))
         d = ease(now, at("i5", "Norton") - 0.4, 1.2) * (1 - alone)
         if d > 0:
@@ -1216,7 +1228,9 @@ class Film(WK.Wide):
     def few(self, ink, n, x, spin, one):
         i = DATA["order"][:n]
         S, z = D.seen(DATA["mon"][i], x, 460, 415, 4, (D.about((1, 0, 0), 0.42) @ D.about((0, 1, 0), spin)).astype(np.float32))
-        D.cloud(ink, S, DATA["moncol"][i], 1.0 + 1.2 * one, 1, 0.5, None, 0 if n > 60000 else 1.4)
+        q, w = ease(one, 0.05, 0.4), np.clip(0.65 + 0.5 * z, 0.15, 1.3)
+        D.cloud(ink, S, DATA["moncol"][i], 1.0, 1 - q, 0.5, w)
+        D.cloud(ink, S, DATA["moncol"][i], 1.2, q, 0.5, w, 1.5)
 
     def s_end(self, ink, u, t):
         S, E, now, at = self.S, self.E, self.now, self.at
