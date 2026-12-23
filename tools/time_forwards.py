@@ -1289,10 +1289,11 @@ class Film(WK.Wide):
             s = now - end
             if s < 0:
                 if now > b0:                                      # the faint glow that carries it away
-                    self.glow(ink, x, y, r * 7, ICE, 0.30 + 0.45 * (1 - left))
+                    self.glow(ink, x, y, r * 7, ICE, (0.30 + 0.45 * (1 - left)) * ease(now, b0, 0.8))
                 self.hole(ink, x, y, r * left + 0.5, a, 0.35 + 0.65 * (1 - ease(now, S["i3"] + 0.5, 6)) + 0.4 * (1 - left))
             elif s < 1.5:
                 f = math.exp(-s * 3.2)
+                self.glow(ink, x, y, r * 7, ICE, 0.75 * (1 - ease(s, 0, 0.6)))
                 self.glow(ink, x, y, 60 + 420 * (1 - math.exp(-s * 5)), WHITE, 0.95 * f)
                 ink.path(skia.Path.Circle(x, y, 20 + 300 * (1 - math.exp(-s * 2.4))), WHITE, 3, 0.7 * f)
         self.years(ink, lerp(14, 100, k), a, 1560, 130, 90)
@@ -1369,7 +1370,8 @@ class Film(WK.Wide):
             p = self.inkpos(tau) + DATA["walk"] * 150 * k ** 0.9   # each speck wanders off on its own, and the walls keep it in
             p = np.stack([fold(p[:, 0], 0, W), fold(p[:, 1], T.TOP + 5, 962)], -1)
             self.water(ink, 9, e * out)
-            D.cloud(ink, p.astype(np.float32), DATA["inkcol"], lerp(self.dye(tau), 0.8, ease(k, 0, 2.5)), e * out, 0.5, None, 0.9)
+            few = np.where(np.arange(len(p)) % 6 == 0, 1, 1 - 0.97 * ease(k, 0, 1.9)).astype(np.float32)      # fewer, softer specks: a fine grain turns to mush in a video file
+            D.cloud(ink, p.astype(np.float32), DATA["inkcol"], lerp(self.dye(tau), 0.30, ease(k, 0, 2.5)), e * out, 0.5, few, lerp(0.9, 3.2, ease(k, 0, 2.5)))
             self.floor(ink)
 
     # ------------------------------------------------------------------ thumbnail
