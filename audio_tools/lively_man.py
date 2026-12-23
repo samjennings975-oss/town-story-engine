@@ -25,7 +25,9 @@ PAUSE = 0.42
 FIX = {"nˈW": "nˈaʊ", "lˈAbnɪz": "lˈIbnɪts", "ɾəɹ": "ɾɚ",
        "dˈip bˈæs": "dˈip bˈAs",     # deep bass, the sound and not the fish
        "ɪvɑɹɹˈist ɡˈælwɑ": "ˌAvəɹˈist ɡælwˈɑ",     # Évariste Galois
-       "fˈAʤənbˌWm": "fˈIɡənbˌWm"}     # Feigenbaum
+       "fˈAʤənbˌWm": "fˈIɡənbˌWm",     # Feigenbaum
+       "nˈOðəɹ": "nˈɜɹtəɹ",     # Noether, said "Nurter"
+       "wˈʊlfɡæŋ pˈɔli": "wˈʊlfɡæŋ pˈWli"}     # Wolfgang Pauli
 _tools = None
 
 
