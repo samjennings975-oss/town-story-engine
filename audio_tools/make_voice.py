@@ -23,13 +23,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import settings  # noqa: E402
 
-DEFAULT_VOICE = {"edge": "en-US-AndrewNeural", "kokoro": "am_fenrir", "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ"}
+DEFAULT_VOICE = {"edge": "en-US-AndrewNeural", "kokoro": "adam", "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ"}
 SOME_VOICES = {
     "edge": ["en-US-AndrewNeural (young man, default)", "en-US-BrianNeural (relaxed man)",
              "en-US-ChristopherNeural (deep man)", "en-US-EricNeural (bright man)", "en-US-AvaNeural (young woman)",
              "en-US-JennyNeural (friendly woman)", "en-US-AnaNeural (kid girl)", "en-GB-RyanNeural (British man)",
              "...all of them: python -m edge_tts --list-voices"],
-    "kokoro": ["am_fenrir (lively man, default)", "am_puck (young man)", "am_michael (man)", "am_adam (deep man)", "am_echo (man)",
+    "kokoro": ["adam (fast meme narrator, default)", "am_fenrir (lively man)", "am_puck (young man)", "am_michael (man)", "am_adam (deep man)", "am_echo (man)",
                "af_heart (woman)", "af_bella (woman)", "af_nicole (soft woman)", "bm_george (British man)"],
     "elevenlabs": ["TX3LPaxmHKxFdv7VOQHJ (Liam, default)", "pNInz6obpgDQGcFmaJgB (Adam)",
                    "ErXwobaYiN019PkySvjV (Antoni)", "...or paste any voice id from elevenlabs.io/app/voice-library"],
@@ -85,6 +85,15 @@ def kokoro(text, voice, speed, out_dir):
     import soundfile as sf
     from kokoro_onnx import Kokoro
     kokoro_download()
+    path = os.path.join(out_dir, "vo_raw.wav")
+    if voice == "adam":                                           # the meme channel's narrator has his own pace and pauses
+        try:
+            import adam
+            samples = adam.narrate(text, float(speed) * adam.SPEED / 0.86)
+        except ImportError as e:
+            raise RuntimeError("Adam needs the spelling tool that shorts_setup.sh installs (%s)" % e)
+        sf.write(path, samples, adam.SR)
+        return path
     pause = settings.load()["voice"].get("pause", 0.42)
     try:                                                          # the chosen narrator, with clean word edges
         import lively_man
@@ -94,7 +103,6 @@ def kokoro(text, voice, speed, out_dir):
     except ImportError:                                           # another voice, or its spelling tool is not installed
         tts = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx"), os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
         samples, sr = kokoro_sentences(tts, text, voice, float(speed), pause)
-    path = os.path.join(out_dir, "vo_raw.wav")
     sf.write(path, np.asarray(samples, dtype=np.float32), sr)
     return path
 

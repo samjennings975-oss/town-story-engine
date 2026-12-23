@@ -11,7 +11,7 @@
 Run it with .venv/bin/python (bash shorts_setup.sh makes that). Recordings are kept in shorts_work/<name>/voice, and a
 line is only recorded again when its words change.
 
-A video is a class: Maths (navy squared paper, 60 fps), Serious (academic, glowing lines, no people, 60 fps), Horror (dark, grain, slower voice, 60 fps) or PS2 (old game look
+A video is a class: Maths (navy squared paper, 60 fps), Serious (academic, glowing lines, no people, 60 fps), Horror (dark, grain, 60 fps) or PS2 (old game look
 with a text box, 30 fps). It sets
     SCRIPT   [(line id, words, pause after it, who speaks)]     who is only for PS2 name tags, and may be left out
     SCENES   [(line id, seconds after that line starts, scene)] a method name, or a function(c, u, t)
@@ -23,6 +23,7 @@ seconds ago a word was said (negative: not yet), self.S / self.E are the start a
 """
 import argparse
 import hashlib
+import importlib
 import math
 import os
 import re
@@ -225,6 +226,7 @@ class Short:
     NUMBERS = {}                                                  # said as words, shown as numbers: {("three", "a", "m"): "3 AM"}
     SAY = {}                                                      # {line id: words spelled the way they sound}, when a line comes out wrong
     SPEED, START, FPS = 0.83, 0.12, 60                            # the approved pace: write fewer words, never speed it up
+    NARRATOR = "lively_man"                                       # or "adam", the fast one of the meme channel (audio_tools/)
     MASTER = "loudnorm=I=-16:TP=-1.5"
     CRF, RATE = 20, 12                                            # picture quality (lower is better) and the most megabits a second
     WORK = None                                                   # where recordings go
@@ -258,11 +260,12 @@ class Short:
         os.makedirs(folder, exist_ok=True)
         clips, words, new, self.tails = {}, {}, [], {}
         for sid, text, _, _ in self.lines:
-            key = hashlib.md5(("%s|%s|%s" % (text, self.SAY.get(sid), self.SPEED)).encode()).hexdigest()[:10]
+            who = "" if self.NARRATOR == "lively_man" else "|" + self.NARRATOR
+            key = hashlib.md5(("%s|%s|%s%s" % (text, self.SAY.get(sid), self.SPEED, who)).encode()).hexdigest()[:10]
             path = os.path.join(folder, "%s-%s.npz" % (sid, key))
             if not os.path.exists(path):
                 import lively_man
-                s, tail = lively_man.sentences(self.SAY.get(sid, text), self.SPEED)
+                s, tail = importlib.import_module(self.NARRATOR).sentences(self.SAY.get(sid, text), self.SPEED)
                 tts = lively_man._load()[0]
                 ph = [len(tts.tokenizer.phonemize(w.strip(",.?!"), "en-us").replace("ˈ", "").replace("ˌ", "")) for w in text.split()]
                 np.savez(path, s=s, ph=ph, tail=tail)
@@ -528,9 +531,10 @@ class Serious(Maths):
 
 
 class Horror(Maths):
-    """Dark, with grain and black corners, a slower voice and long silences. Drawing tools: dont_wave_back.py (D.cam,
+    """Dark, with grain and black corners and long silences. Drawing tools: dont_wave_back.py (D.cam,
     D.light, D.kid, D.tall_man, D.night_street, D.noah_room, D.hall, D.bedroom, D.clock...)."""
-    MUSIC, NOW, INK, CAPTION_SIZE, SPEED, START = "dark", 0xFF4B3E, 0x020308, 84, 0.75, 0.35
+    MUSIC, NOW, INK, CAPTION_SIZE, SPEED, START = "dark", 0xFF4B3E, 0x020308, 84, 0.93, 0.35
+    NARRATOR = "adam"
     MASTER = "volume=3.6dB,alimiter=limit=0.84:level=0"           # loudnorm would fill in the silences
     CRF, RATE = 24, 9                                             # the grain makes huge files otherwise
 
@@ -545,7 +549,7 @@ class Horror(Maths):
 class PS2(Short):
     """A lost PS2-era game: drawn at 360x640, with a text box, name tags and mission banners. Drawing tools: ps2_look.py,
     invisible_button.py (I.body, I.show, I.cam, sets, cars) and memory_card.py (M.park, M.mx, menus, save point...)."""
-    MUSIC, FPS = "game", 30
+    MUSIC, FPS, NARRATOR, SPEED = "game", 30, "adam", 0.93
     SHOWN = {}                                                    # {line id: what the text box shows, if not the words said}
     BANNERS = []                                                  # [("line+0.2", seconds, "MISSION 1", "ROB THE BANK", "new" | "good" | "bad")]
     TEARS = []                                                    # [("line+1", seconds)] where the picture tears

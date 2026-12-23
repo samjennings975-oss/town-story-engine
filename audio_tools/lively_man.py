@@ -61,13 +61,13 @@ def soft_trim(s):
     return out, max(0, b - old_end)
 
 
-def sentence(text, speed=SPEED):
+def sentence(text, speed=SPEED, voice=None):
     """One sentence -> (samples at 24 kHz, quiet tail in samples: take it off the pause that follows)."""
     tts, spell = _load()
     sounds = spell(text.strip())[0]
     for a, b in FIX.items():
         sounds = sounds.replace(a, b)
-    s, _ = tts.create(sounds, voice=VOICE, speed=speed, is_phonemes=True, trim=False)
+    s, _ = tts.create(sounds, voice=voice or VOICE, speed=speed, is_phonemes=True, trim=False)
     return soft_trim(np.asarray(s, np.float32))
 
 
