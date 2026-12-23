@@ -180,7 +180,7 @@ beat("One by one, they fell out of the sky.", STREET, look=NIGHT, wear=CAPES,
      sfx=[["whoosh", 0, 0.6], ["whoosh", "@they", 0.6]])
 # 15
 beat("Even my mom.", STREET, look=NIGHT, wear=CAPES, place={"mom": [-1.8, -3.0, 0], Z: [3.0, 0.2, 40]},
-     do=[do("mom", "drop", "@my", height=24, time=0.4, face="dizzy"), do(Z, "shock", "@my+0.05"), do(Z, "pose", "@mom+0.1", pose={"head.nod": 8, "arms.raise": [16, 16]}, face="teary", keep=True)],
+     do=[do(Z, "face", 0, face="worried"), do("mom", "drop", "@my", height=24, time=0.4, face="dizzy"), do(Z, "shock", "@my+0.05"), do(Z, "pose", "@mom+0.1", pose={"head.nod": 8, "arms.raise": [16, 16]}, face="teary", keep=True)],
      props=[rock([0, 4, -76, 42], [1.4, 3, -66, 34], tilt=30, turn=5, scale=1.5)],
      frames=[box("both", [0.2, -0.4, 0], [8.6, 4, 7.4])],
      shots=[shot(0, "prop:both", 0.48, 0, kick="@my"), shot("@mom+0.12", Z, "close", 30)])
