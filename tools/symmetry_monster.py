@@ -1056,7 +1056,7 @@ class Film(WK.Wide):
             if small:
                 p = path.detach()
                 ink.c.drawPath(p, fill(0x3F74B8, a * flat))
-                ink.q.drawPath(p, fill(0x3C78C8, 0.4 * a))
+                ink.q.drawPath(p, fill(0x3C78C8, 0.4 * a * flat))
             shade = skia.GradientShader.MakeLinear([skia.Point(0, 935), skia.Point(0, 975)], [skia.Color(7, 11, 20, 0), skia.Color(7, 11, 20, 255)])
             ink.c.drawRect(skia.Rect.MakeXYWH(0, 935, W, 145), skia.Paint(Shader=shade, Alphaf=a))
             ink.q.drawRect(skia.Rect.MakeXYWH(0, 950, W, 130), fill(0, a))
@@ -1066,6 +1066,7 @@ class Film(WK.Wide):
                 self.big(ink, "about 6,000 Earths", MID, 630, 86, AMB, c)
         if up > 0 and a > 0:
             ink.c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 330), fill(BG, 0.86 * up * a))
+            ink.q.drawRect(skia.Rect.MakeXYWH(0, 0, W, 330), fill(0, 0.86 * up * a))
         jolt = 6 * window(now, at("h4", "broken") - 0.3, at("h4", "broken") + 0.5, 0.3)
         self.number(ink, MID + jolt * math.sin(now * 70), lerp(lerp(450, 165, up), 450, whole), lerp(lerp(118, 76, up), 118, whole), 1,
                     0.6 + 0.4 * ease(now, S["h3"] - 0.2, 2.2), col=mix(WHITE, AMB, whole), glow=0.3 + 0.6 * whole)
