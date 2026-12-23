@@ -50,8 +50,12 @@ New people and places that could be used again belong in the new video's file as
 
 ## The voice
 
-- "Lively man": `audio_tools/lively_man.py`, Kokoro `am_fenrir`, speed 0.83 (0.80 serious), about 2.9 words a
-  second. For a shorter video write fewer words. Never speed it up.
+- "George" (sam's pick, 2026-12-23): a calm British man for every new video on the maths channel, serious or history.
+  `audio_tools/george.py`, about 2.4 words a second with the pauses: 60 s is about 145 words. The kit's Maths and Serious
+  styles use him. If he gets a name wrong, add its sounds to FIX in that file.
+- "Lively man", the narrator of the videos made before that: `audio_tools/lively_man.py`, Kokoro `am_fenrir`, speed 0.83,
+  about 2.9 words a second.
+- For a shorter video write fewer words. Never change a narrator's speed.
 - "Adam" (sam's pick, 2026-12-23): the fast "In this town" voice for every new story on the meme channel, 3D, PS2, horror
   or cartoon. `audio_tools/adam.py`, about 4 words a second: 60 s is about 240 words, less the silences. It is the default
   in `make_voice.py` and in the kit's PS2 and Horror styles; in `voices.json` write `"voice": "adam"`.
