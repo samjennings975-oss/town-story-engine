@@ -22,6 +22,7 @@ Then run everything with `.venv/bin/python`. It is for Linux and cloud machines.
 | PS2 game look, funny or creepy story | `tools/starters/ps2.py` | `invisible_button.py`, `memory_card.py`, `ps2_look.py` | about 2.5 min |
 | cartoon, funny "In this town" (a 5 second test so far) | `tools/cartoon_look.py` | the note at its top: `tyler`, `frog`, `fish`, `worm`, `bank`, `deep` | seconds for the test |
 | darker cartoon for young teenagers, serious "In this town" | `tools/dylan_lies.py` (people and light: `tools/teen_look.py`) | `person` (dylan, ellie, sue, mum, nan, gardener, tom, ana, raj, jen), `lit`, town with bell, woods, kitchen, nan's, garden, bedroom, prom hall | about 6 min for 48 s |
+| the same, with rewinds, burning photos, a child from head to wellies, a car, rain that goes up | `tools/sorry_memory.py` | the note at its top | see above |
 | satisfying ball videos | `tools/ball_videos.py` (plinko, breakout, rings, sphere), `tools/ball_escape.py` | the note at the top of each | about 40 s |
 | 3D Roblox-style "In this town" | the `make-town-video` skill | `examples/fish_power`, `examples/drawings_alive` | 1.5 h or more: draw it on a computer with a graphics chip |
 
