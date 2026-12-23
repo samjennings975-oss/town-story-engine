@@ -47,6 +47,12 @@ LOOKS = {                                                         # coat, trim, 
     "d": (0xE0705C, YEL, 0x4A2E22, "cap", "tache"), "e": (0x5B87C9, CREAM, 0x8A5A34, None, "bush")}
 
 
+SHORT = {"ferrari", "fior", "bombelli", "boy", "a", "e", "governor"}   # coat and trousers; everyone else wears a long robe
+LONGHAIR = {"mother", "c", "descartes"}
+COLLAR = {"ferrari", "fior", "governor", "descartes"}
+CURLS = set()                                                     # a big curly wig
+
+
 def man(c, x, y, s, who, la=8, ra=8, look=0.0, mood="ok", t=0.0, talk=False, folded=False, lean=0.0, smoke=0.0, bush=1.0, walk=None, a=1.0, hat=True, kid=False, scar=True,
         head=None, down=0.0):
     """la, ra: the arms, 0 hanging .. 90 straight out .. 180 up. walk: a phase that swings the feet. bush: how far a beard has grown.
@@ -58,7 +64,7 @@ def man(c, x, y, s, who, la=8, ra=8, look=0.0, mood="ok", t=0.0, talk=False, fol
     c.translate(x, y)
     c.scale(s, s)
     c.rotate(lean)
-    long_ = who not in ("ferrari", "fior", "bombelli", "boy", "a", "e", "governor")
+    long_ = who not in SHORT
     for k in (-1, 1):
         lift = max(0, math.sin(walk + (0 if k > 0 else PI))) * 22 if walk is not None else 0
         go = 16 * math.cos(walk + (0 if k > 0 else PI)) if walk is not None else 0
@@ -68,7 +74,14 @@ def man(c, x, y, s, who, la=8, ra=8, look=0.0, mood="ok", t=0.0, talk=False, fol
             box(c, k * 34 - 22, -118, 46, 100, 0x6B4A25 if who == "bombelli" else mix(coat, INK, 0.45), 6)
         box(c, k * 34 - 34, -26, 70, 26, 0x4A3222 if who != "ferrari" else 0x2A2F45, 8)
         c.restore()
-    if who in ("mother", "c", "descartes"):                      # long hair behind
+    if who in CURLS:
+        for i in range(9):
+            for k in (-1, 1):
+                q = (k * (62 + 16 * math.sin(i * 1.1)), -400 + 24 * i)
+                c.drawCircle(*q, 31, fill(hair))
+                c.drawCircle(*q, 31, pen(mix(hair, INK, 0.45), 5))
+        c.drawRect(rect(-70, -400, 140, 160), fill(hair))
+    if who in LONGHAIR:                                          # long hair behind
         box(c, -72, -396, 144, 160 if who != "descartes" else 150, hair, 44)
     if not folded:
         for side, ang in ((-1, la), (1, ra)):
@@ -97,7 +110,7 @@ def man(c, x, y, s, who, la=8, ra=8, look=0.0, mood="ok", t=0.0, talk=False, fol
         for i in range(4):
             c.drawCircle(0, -230 + 34 * i, 7, fill(trim))
         c.drawLine(-74, -116, 74, -116, pen(mix(coat, INK, 0.5), 14))
-    if who in ("ferrari", "fior", "governor", "descartes"):      # white collar
+    if who in COLLAR:                                            # white collar
         p = path([(-56, -280), (56, -280), (34, -238), (0, -254), (-34, -238)])
         c.drawPath(p, fill(0xFFFFFF))
         c.drawPath(p, pen(INK, 5))
