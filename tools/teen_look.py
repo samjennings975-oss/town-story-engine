@@ -32,11 +32,20 @@ LOOKS = {
     "ana": dict(skin=0xE7B892, skin2=0xB98466, hair=0x7A4A2A, hair2=0x52301C, shine=0xB07A4C, iris=0x5A3A2A, brow=0x52301C, wide=0.93),
     "raj": dict(skin=0xB57F58, skin2=0x855640, hair=0x221E2A, hair2=0x14121C, shine=0x4A465C, iris=0x3A241A, brow=0x14121C, wide=1.0),
     "jen": dict(skin=0xF6D3BC, skin2=0xD0A08C, hair=0xE2BE72, hair2=0xAE8644, shine=0xF8E2A8, iris=0x5E8C86, brow=0x9A7438, wide=0.93),
+    # the family in every_wish.py (gran's eyes go milky in "gran_blind")
+    "jude": dict(skin=0xD9A07A, skin2=0xA66E54, hair=0x4A2C26, hair2=0x2E1A1A, shine=0x8A5642, iris=0x8A5A2A, brow=0x2E1A1A, wide=1.0),
+    "rosie": dict(skin=0xE0A984, skin2=0xB0785C, hair=0x5A342A, hair2=0x3A2020, shine=0x9A6248, iris=0x8A5A2A, brow=0x3A2020, wide=1.0, kid=True),
+    "jude_kid": dict(skin=0xD9A07A, skin2=0xA66E54, hair=0x4A2C26, hair2=0x2E1A1A, shine=0x8A5642, iris=0x8A5A2A, brow=0x2E1A1A, wide=1.0, kid=True),
+    "tom_kid": dict(skin=0x8A5A42, skin2=0x5F3A2E, hair=0x1C1820, hair2=0x100E16, shine=0x3C3850, iris=0x3A241A, brow=0x14101A, wide=1.0, kid=True),
+    "mam": dict(skin=0xD39A76, skin2=0xA06A52, hair=0x3E2622, hair2=0x271616, shine=0x7A4A3C, iris=0x6A4424, brow=0x271616, wide=0.95),
+    "gran": dict(skin=0xDDAE90, skin2=0xB08068, hair=0xD9D6DE, hair2=0xA6A2B2, shine=0xFFFFFF, iris=0x6A4424, brow=0xA6A2B2, wide=0.97),
+    "gran_blind": dict(skin=0xDDAE90, skin2=0xB08068, hair=0xD9D6DE, hair2=0xA6A2B2, shine=0xFFFFFF, iris=0xD4DEE8, brow=0xA6A2B2, wide=0.97, pupil=0xB6C4D4),
     "george": dict(skin=0xB9CBD8, skin2=0x8AA2B8, hair=0xE4ECF4, hair2=0xB4C4D8, shine=0xFFFFFF, iris=0x5F7890, brow=0xE4ECF4, wide=1.04),
 }
 
-STYLE = {"dylan": "mess", "ellie": "waves", "jen": "waves", "sue": "bob", "ana": "bob", "mum": "tied", "nan": "bun", "gardener": "short", "tom": "short", "raj": "short", "george": "none"}
-GIRLS, OLD = ("ellie", "sue", "mum", "nan", "ana", "jen"), ("nan", "gardener", "george")
+STYLE = {"dylan": "mess", "ellie": "waves", "jen": "waves", "sue": "bob", "ana": "bob", "mum": "tied", "nan": "bun", "gardener": "short", "tom": "short", "raj": "short", "george": "none",
+         "jude": "curls", "jude_kid": "curls", "tom_kid": "short", "rosie": "puffs", "mam": "curly", "gran": "bun", "gran_blind": "bun"}
+GIRLS, OLD = ("ellie", "sue", "mum", "nan", "ana", "jen", "rosie", "mam", "gran", "gran_blind"), ("nan", "gardener", "george", "gran", "gran_blind")
 
 
 def mirror(p):
@@ -63,7 +72,7 @@ def eye(g, x, y, side, L, gaze, open_, shut=False):
         ix, iy = x + gaze[0] * 13, y + gaze[1] * 8 - 1
         dot(g, ix, iy, 16, INK)
         dot(g, ix, iy, 13.5, L["iris"])
-        dot(g, ix, iy, 7, INK)
+        dot(g, ix, iy, 7, L.get("pupil", INK))
         dot(g, ix - 5, iy - 6, 4.2, 0xFFFFFF)
     g.shape(white, 0xF1F1F6, 0, 0xB9BBD0, (0, 5), inside=ball)
     g.line(curve(up, False), 7.5, INK)
@@ -80,12 +89,15 @@ def brow(g, x, y, side, col, worry, low):
 def head(g, who, gaze=(0, 0), mood="flat", worry=0.5, low=0.0, open_=1.0, turn=0.0, hood=False, shut=False, blush=0.0):
     """Middle of the head at 0, 0; about 320 tall. turn slides the face sideways, light comes from the left of the head."""
     L, f = LOOKS[who], turn * 22
+    kid = L.get("kid")                                            # small children: a rounder face, bigger eyes, hardly any nose
     girl = who in GIRLS
     ch = 0.94 if girl else 1.0
     for sx in (-1, 1):
         if not hood and STYLE[who] != "bob":
             g.shape(curve([(sx * 106, -22), (sx * 130, -30), (sx * 130, 14), (sx * 106, 34)]), L["skin"], E, L["skin2"], (-5, -4))
     right = [(0, -168), (72, -150), (113, -60), (109, 22), (88 * ch, 86), (40 * ch, 136), (12, 150)]
+    if kid:
+        right = [(0, -168), (74, -150), (117, -60), (120, 22), (102, 80), (56, 116), (16, 126)]
     skull = curve(right + mirror(right[1:]))
 
     def shadows():
@@ -98,14 +110,16 @@ def head(g, who, gaze=(0, 0), mood="flat", worry=0.5, low=0.0, open_=1.0, turn=0
                 g.c.drawOval(skia.Rect.MakeXYWH(q[0] - 26 * g.k, q[1] - 12 * g.k, 52 * g.k, 24 * g.k), p)
     g.shape(skull, L["skin"], E, inside=shadows)
     for sx in (-1, 1):
-        eye(g, f + sx * 47, -4, sx, L, gaze, open_ * (1.12 if girl else 1.0), shut)
-        if girl and not shut:
+        with g.at(f + sx * (52 if kid else 47), 6 if kid else -4, 1.3 if kid else 1.0):
+            eye(g, 0, 0, sx, L, gaze, open_ * (1.12 if girl or kid else 1.0), shut)
+        if girl and not shut and not kid:
             x = f + sx * 74
             g.line([(x, -8), (x + sx * 10, -17)], 5, INK)
             g.line([(x - sx * 6, -13), (x + sx * 2, -25)], 4, INK)
         brow(g, f + sx * 47, -46, sx, L["brow"], worry, low)
     n = f * 1.35
-    g.shape(curve([(n + 2, 18), (n + 15, 44), (n + 4, 52), (n - 4, 46)]), L["skin2"], 0)
+    if not kid:
+        g.shape(curve([(n + 2, 18), (n + 15, 44), (n + 4, 52), (n - 4, 46)]), L["skin2"], 0)
     g.line(curve([(n - 9, 47), (n + 1, 53), (n + 12, 47)], False), 4, INK)
     m = f * 1.15
     if who in OLD:
@@ -120,6 +134,13 @@ def head(g, who, gaze=(0, 0), mood="flat", worry=0.5, low=0.0, open_=1.0, turn=0
     elif mood == "smile":
         g.line(curve([(m - 34, 84), (m - 14, 96), (m + 14, 96), (m + 34, 82)], False), 5.5, INK)
         g.line(curve([(m - 12, 110), (m + 12, 110)], False), 4, L["skin2"])
+    elif mood == "blow":                                          # blowing out a candle
+        g.shape(oval(m, 92, 13, 14), 0x5A2030, 6)
+        for sx in (-1, 1):
+            g.line(curve([(m + sx * 25, 80), (m + sx * 30, 92), (m + sx * 25, 104)], False), 4, L["skin2"])
+    elif mood == "laugh":
+        g.shape(np.vstack([curve([(m - 42, 76), (m, 84), (m + 42, 76)], False), curve([(m + 42, 76), (m + 28, 112), (m, 124), (m - 28, 112), (m - 42, 76)], False)]), 0x6A2030, 5.5,
+                inside=lambda: (g.shape(lines([(m - 50, 66), (m + 50, 66), (m + 40, 92), (m - 40, 92)]), 0xF1F1F6, 0), g.shape(oval(m, 124, 24, 14), 0xD8606A, 0)))
     elif mood == "part":                                          # about to speak
         g.shape(curve([(m - 25, 91), (m - 6, 85), (m + 4, 87), (m + 24, 90), (m + 12, 103), (m - 12, 104)]), 0x5A2030, 5,
                 inside=lambda: g.shape(lines([(m - 20, 80), (m + 20, 80), (m + 17, 91), (m - 17, 91)]), 0xE8E6EE, 0))
@@ -135,8 +156,25 @@ def strands(g, L, ps, w=4):
         g.line(curve(p, False), w, L["hair2"])
 
 
+def curls(pts, b):
+    """A curly edge: every step along pts bulges out to the left of the way it is going."""
+    p, u, out = np.asarray(pts, float), np.linspace(0, 1, 9)[:-1, None], []
+    for a, z in zip(p[:-1], p[1:]):
+        d = z - a
+        n = np.array([d[1], -d[0]]) / math.hypot(*d)
+        out.append(a + d * u + n * b * np.sin(PI * u) ** 0.7)
+    return np.vstack(out + [p[-1:]])
+
+
 def hair_back(g, who):
     L, style = LOOKS[who], STYLE[who]
+    if style == "curly":                                          # long curls, down to the shoulders
+        g.shape(curls([(-90, 250), (-150, 226), (-172, 150), (-168, 70), (-160, -10), (-152, -90), (-108, -162), (-40, -196), (40, -196), (108, -162), (152, -90), (160, -10), (168, 70), (172, 150), (150, 226), (90, 250), (0, 236), (-90, 250)], 24), L["hair2"], E)
+    elif style == "puffs":                                        # two curly bunches
+        for sx in (-1, 1):
+            k = np.linspace(0, 2 * PI, 9)
+            g.shape(curls(np.stack([sx * 142 + 56 * np.cos(k), -142 + 56 * np.sin(k)], 1), 20), L["hair"], E, L["hair2"], (-12, -10))
+            g.shape(oval(sx * 104, -120, 20, 26, rot=sx * 0.7), 0xF2C230, 5)
     if style == "waves":
         g.shape(curve([(0, -206), (100, -186), (152, -90), (160, 40), (196, 170), (178, 300), (206, 400), (120, 430), (0, 380), (-120, 430), (-206, 400), (-178, 300), (-196, 170), (-160, 40), (-152, -90), (-100, -186)]),
                 L["hair2"], E)
@@ -162,6 +200,16 @@ def hair_front(g, who, blow=0.0):
                 g.line(np.vstack([oval(sx * 47, 0, 40, 34), oval(sx * 47, 0, 40, 34)[:1]]), 5, 0x7A3A4A)
                 g.line([(sx * 86, -4), (sx * 112, -14)], 5, 0x7A3A4A)
             g.line(curve([(-9, -4), (0, -9), (9, -4)], False), 5, 0x7A3A4A)
+    elif style in ("curls", "curly", "puffs"):
+        top = {"curls": 20, "curly": 8, "puffs": 0}[style]
+        rim = [(-116, 8), (-134, -48), (-130, -104), (-96, -158 - top / 2), (-40, -186 - top), (24, -188 - top), (84, -168 - top / 2), (126, -112), (134, -54), (116, 8)]
+        low = {"curls": [(104, -40), (66, -74), (18, -62), (-30, -78), (-74, -60), (-104, -40)], "curly": [(106, -30), (84, -84), (40, -118), (-10, -124), (-56, -90), (-102, -40)],
+               "puffs": [(106, -44), (70, -84), (24, -78), (-24, -78), (-70, -84), (-106, -44)]}[style]
+        g.shape(np.vstack([curls(rim, 20 if style != "puffs" else 9), curls(low, 15), [(-116, 8)]]), L["hair"], E, L["hair2"], (-12, -12))
+        for x, y in ((-84, -134), (-30, -160), (34, -156), (88, -124), (4, -116), (-54, -106), (62, -104)):
+            g.line(curve([(x - 20, y + 10), (x - 12, y - 10), (x + 10, y - 10), (x + 14, y + 8)], False), 4, L["hair2"])
+        g.shape(curve([(-86, -150), (-50, -178), (-42, -164), (-78, -136)]), L["shine"], 0)
+        g.shape(curve([(-12, -190), (20, -192), (18, -178), (-8, -176)]), L["shine"], 0)
     elif style == "mess":                                            # messy, falling over one eye
         out = np.vstack([curve([(-114, 6), (-134, -60), (-128, -136), (-84, -196)], False), [(-96, -226), (-44, -208), (-20, -240), (22, -212), (70, -232), (78, -196), (122, -186), (112, -160)],
                          curve([(134, -110), (132, -50), (114, 4)], False), [(102, -48), (92, -84), (74, -40), (58, -92), (20, -30), (12, -92), (-28, -22), (-34, -84), (-70, -34), (-76, -74), (-98, -46)]])
@@ -201,14 +249,15 @@ def fist(g, x, y, L, rot=0.0, s=1.0):
 def person(g, who, x, y, s, wear, tilt=0.0, rot=0.0, hands=None, hat=None, **face):
     """x, y is the middle of the head. wear is one of the clothes below. hands() is drawn last, in the same places as the body."""
     L = LOOKS[who]
+    low = 74 if L.get("kid") else 0                               # small children have hardly any neck
     with g.at(x, y, s * L["wide"], rot=rot):
-        with g.at(0, 0, rot=tilt):
+        with g.at(0, low, rot=tilt):
             hair_back(g, who)
         if wear is hooded:
             hood_back(g)
-        neck(g, L, 40 if who in GIRLS else 50)
+        neck(g, L, 40 if who in GIRLS or L.get("kid") else 50)
         wear(g, L)
-        with g.at(0, 0, rot=tilt):
+        with g.at(0, low, rot=tilt):
             head(g, who, hood=wear is hooded, **face)
             hair_front(g, who)
             if hat:
@@ -291,6 +340,31 @@ def top(col, col2, kind="tee"):
             g.shape(np.array([(-70, 300), (70, 300), (110, 560), (130, 2300), (-130, 2300), (-110, 560)], float), 0xE8DCC8, E, 0xB9A896, (-14, 0))
             for sx in (-1, 1):
                 g.line([(sx * 62, 304), (sx * 46, 204)], 13, 0xE8DCC8, 4)
+    return wear
+
+
+def jumper(col, col2, w=180, stripe=None, arms=True):
+    """Long sleeves (arms=False when hands() draws them). w is half the shoulders: about 180 for a teenager, 160 for a woman, 116 for a small child."""
+    def wear(g, L):
+        kid = L.get("kid")
+        if kid:                                                   # they are small enough for their feet to show
+            for sx in (-1, 1):
+                g.shape(curve([(sx * 4, 860), (sx * 70, 850), (sx * 108, 890), (sx * 104, 920), (sx * 4, 920)]), 0xF1F1F6, E, 0xB4B6CC, (-8, -8))
+                g.shape(lines([(0, 560), (sx * (w - 14), 560), (sx * (w - 30), 870), (sx * 10, 870)]), 0x3E4A78, E, 0x2A335A, (-14, 0))
+        elbow, low = (400, 570) if kid else (480, 1500)
+        for sx in (-1, 1):
+            if kid and arms:
+                g.shape(oval(sx * (w + 2), 590, 29, 34), L["skin"], E, L["skin2"], (-6, -6))
+            if arms:
+                g.shape(curve([(sx * (w - 56), 272), (sx * (w - 8), 290), (sx * (w + 24), elbow - 20), (sx * (w + 24), low), (sx * (w - 34), low), (sx * (w - 44), elbow)]), col, E, col2, (-14, -4))
+        body = [(54, 204), (w * 0.62, 232), (w - 10, 272), (w - 4, 440), (w - 12, 640)] + ([] if kid else [(w + 6, 2300)])
+
+        def knit():
+            if stripe:
+                for y in (370, 450, 530):
+                    g.shape(curve([(-w - 40, y), (0, y + 12), (w + 40, y), (w + 40, y + 34), (0, y + 46), (-w - 40, y + 34)]), stripe, 0)
+        g.shape(np.array(mirror(body) + body, float), col, E, col2, (-24, 0), inside=knit)
+        g.shape(curve([(-60, 192), (0, 222), (60, 192), (68, 232), (0, 268), (-68, 232)]), col, 5, col2, (-6, -8))
     return wear
 
 
