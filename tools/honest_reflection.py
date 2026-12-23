@@ -756,6 +756,27 @@ class Film(D.Film):
         for txt, y, col in ((self.THUMB[1], 235, V.CREAM), (self.THUMB[2], 1690, self.NOW)):
             K.headline(c, txt, y, 960, col)
         s.makeImageSnapshot().save(out, skia.kJPEG)
+        self.secret(c)                                            # and one that does not give the ending away
+        for txt, y, col in (("SHE ISN'T", 245, V.CREAM), ("SMILING", 1690, self.NOW)):
+            K.headline(c, txt, y, 960, col)
+        root, ext = os.path.splitext(out)
+        s.makeImageSnapshot().save(root + "-no-spoiler" + ext, skia.kJPEG)
+
+    def secret(self, c):
+        """Maya, worried, beside a mirror that is not."""
+        self.now = 1.0
+        c.save()
+        place(c, "den", den, 4)
+        shade(c, 0x05030C, 0.25)
+
+        def inside():
+            place(c, "den_m", den, 9, 200, 0, 1.3)
+            shade(c, 0x040818, 0.45)
+            self.mir(c, "maya", 765, 880, 1.42, MAYA, seed=2, wide=12, mood="forced", worry=0.0, low=0.5, open_=1.2, turn=-0.3, gaze=(-0.7, 0))
+        glass(c, 500, 390, 1040, 1800, inside, 0xC08A3A, 0x7E5620, 40, 40)
+        self.who(c, "maya", 245, 900, 1.36, MAYA, 0xFFE6D6, 0xFFC27A, -1, 0.5, wide=12, seed=2, mood="sad", worry=1.2, open_=1.15, turn=0.45, gaze=(0.95, 0))
+        c.restore()
+        self.after(c, 1.0)
 
     # ------------------------------------------------------------------ sound
     def sounds(self, m):
