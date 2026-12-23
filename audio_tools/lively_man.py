@@ -24,6 +24,7 @@ PAUSE = 0.42
 # Leibniz is said LIBE-nits, not LAYB-niz. The others are spellings that came out as the wrong word when a speech recogniser listened back ("now pi" -> "nelpie", "writers" -> "rioters")
 FIX = {"nˈW": "nˈaʊ", "lˈAbnɪz": "lˈIbnɪts", "ɾəɹ": "ɾɚ",
        "dˈip bˈæs": "dˈip bˈAs",     # deep bass, the sound and not the fish
+       "ɪvɑɹɹˈist ɡˈælwɑ": "ˌAvəɹˈist ɡælwˈɑ",     # Évariste Galois
        "fˈAʤənbˌWm": "fˈIɡənbˌWm"}     # Feigenbaum
 _tools = None
 
