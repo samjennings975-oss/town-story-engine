@@ -44,6 +44,7 @@ on every core, check sheets and thumbnails. Before drawing a person, place or ob
 | `piston_function.py` | | `Ink` glowing lines, `tex` equations, 3D `surface`, graphs, sound field, star |
 | `dont_wave_back.py` | `kid` (Noah, Mia), `tall_man`, `long_hand` | night street, bedroom, front door, hall, clock, `whisper` |
 | `babysitting_rules.py` | `mia_back` (Mia from behind), `fingers` | fridge, `note`, baby monitor, `night_vision`, cot, big house, kitchen, living room, door handle, `torch`, number slams, a sound track that loops |
+| `night_bus.py` | `rider` (anyone, from the front or the back, 10 passengers, Josh, Mum) | the bus from outside (`bus`), its aisle (`cabin_rows`), a pair of seats, the street through a window (`view`), rain, `palm`, wet notes (`paper`), phone, bell |
 | `invisible_button.py` | `body` + `show`: leo, mum, guard, shoppers | shed, garden, bank, town, game shop, kitchen, bedroom, cars, gamepad |
 | `memory_card.py` | `mx` (Max), ellie, ben, bully | park (day, eve, night), school yard, classroom, hall, save point, menus, `dissolve`, `grey` |
 

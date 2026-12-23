@@ -629,7 +629,7 @@ def night_fence(c):
         fence(c)
 
 
-SEGS = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "5": "afgcd", "8": "abcdefg", "9": "abcdfg"}
+SEGS = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "8": "abcdefg", "9": "abcdfg"}
 
 
 def digits(c, x, y, h, txt, a=1.0, col=RED):
