@@ -2,7 +2,9 @@
 
 baby(word)       a small child's voice, a bit too calm          giggle(...)      a baby's giggle, built note by note
 mum(words)       a cheerful woman with something lower underneath
-Each gives samples at 24 kHz. Used by tools/babysitting_rules.py, which also puts them behind doors and through a monitor.
+child(words)     a boy or a girl talking normally                 wrong(words)     the same boy, but it isn't him
+apart(...)       cuts one recording of several short sentences into one piece each
+Each gives samples at 24 kHz. Used by tools/babysitting_rules.py and tools/hide_and_seek.py, which also puts them behind doors and through a monitor.
 """
 import numpy as np
 
@@ -55,9 +57,13 @@ def baby(word, throat=1.24, slow=1.4, voice="af_heart"):
     return _join(f0, _throat(sp, throat), ap * 0.85 + 0.15)
 
 
-def mum(words):
+def mum(words, slow=1.0):
     s = _say(words, "af_bella", 0.92)
     f0, sp, ap = _split(s)
+    if slow != 1:
+        k = np.minimum((np.arange(int(len(f0) * slow)) / slow).astype(int), len(f0) - 1)
+        f0, sp, ap = f0[k], sp[k], ap[k]
+        s = _join(f0, sp, ap)
     low = _join(f0 * 0.5, _throat(sp, 0.84), ap * 0.7 + 0.3)           # the thing that is doing her voice
     n = min(len(s), len(low))
     return (s[:n] / np.abs(s).max() * 0.7).astype(np.float32), low[:n]
@@ -94,3 +100,48 @@ def giggle(runs=((6, 520, 1.0),), rate=5.6, throat=1.36, seed=2, gasp=True):
             put(at_, lambda u, z=hz: z * (1.15 + 0.35 * u) if 0.3 < u < 0.8 else 0.0, 0.55, lambda u, z=g: 0.28 * z * np.sin(np.pi * u), 3, 0.3)
             put(int(0.07 / HOP), lambda u: 0.0, 1.0, lambda u: 0.0, 3, 0)
     return _join(np.array(F), np.array(S), np.array(A)), at
+
+
+# name: (Kokoro voice, speed, smaller throat, pitch in Hz)
+KIDS = {"noah": ("af_heart", 0.86, 1.17, 285), "mia": ("af_sky", 0.95, 1.08, 255)}
+
+
+def child(words, who="noah"):
+    voice, speed, throat, hz = KIDS[who]
+    f0, sp, ap = _split(_say(words, voice, speed))
+    return _join(f0 * hz / np.median(f0[f0 > 0]), _throat(sp, throat), ap)
+
+
+def wrong(words, slow=1.18):
+    """Noah's voice, but every word on nearly the same note, too slow, with a much bigger throat far down underneath.
+    Returns (his voice, what is underneath)."""
+    voice, speed, throat, hz = KIDS["noah"]
+    f0, sp, ap = _split(_say(words, voice, speed))
+    k = np.minimum((np.arange(int(len(f0) * slow)) / slow).astype(int), len(f0) - 1)
+    f0, sp, ap = f0[k], sp[k], ap[k]
+    said = np.median(f0[f0 > 0])
+    flat = np.where(f0 > 0, hz * 0.95 * (np.maximum(f0, 60) / said) ** 0.3, 0.0)
+    return _join(flat, _throat(sp, throat), ap * 0.85 + 0.15), _join(flat * 0.5, _throat(sp, 0.82), ap * 0.6 + 0.4)
+
+
+def apart(s, n, more=()):
+    """Cuts at the n - 1 longest silences. more: other recordings to cut at the same places."""
+    r = np.sqrt(np.convolve(s ** 2, np.ones(480) / 480, "same"))[::240]
+    quiet, gaps, i = r < 0.025 * r.max(), [], 0
+    while i < len(r):
+        j = i
+        while j < len(r) and quiet[j]:
+            j += 1
+        if j > i and i > 0 and j < len(r):
+            gaps.append((j - i, (i + j) // 2 * 240))
+        i = max(j, i + 1)
+    cuts = [0] + sorted(at for _, at in sorted(gaps)[-(n - 1):]) + [len(s)] if n > 1 else [0, len(s)]
+    if len(cuts) != n + 1:
+        raise ValueError("found %d pieces, not %d" % (len(cuts) - 1, n))
+    out = []
+    for a, b in zip(cuts, cuts[1:]):
+        loud = np.flatnonzero(np.abs(s[a:b]) > 0.006 * np.abs(s).max())
+        u, v = max(a, a + loud[0] - 480), min(b, a + loud[-1] + 960)
+        fade = np.minimum(1, np.minimum(np.arange(v - u) / 120, np.arange(v - u)[::-1] / 720)).astype(np.float32)
+        out.append([x[u:min(v, len(x))] * fade[:max(0, min(v, len(x)) - u)] for x in (s, *more)])
+    return out
