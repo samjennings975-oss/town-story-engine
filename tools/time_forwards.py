@@ -361,12 +361,13 @@ class Film(WK.Wide):
         x, y = fold(p0[:n, 0] * 1700 + v[:n, 0] * 190 * t, 120 + r, 1800 - r), fold(p0[:n, 1] * 740 + v[:n, 1] * 190 * t, 100 + r, 860 - r)
         a = ease(t, 0, 0.5)
         self.box(ink, 115, 95, 1690, 770, a, GREY, 4)
-        if n < 260:
+        k = ease(math.log(n), math.log(110), math.log(700 / 110))   # from separate dots to a cloud, without a jump in brightness
+        if k < 1:
             for i in range(n):
-                ink.dot(x[i], y[i], r, AMB if i % 2 == 0 else ICE, a, 0.4)
-        else:
+                ink.dot(x[i], y[i], r, AMB if i % 2 == 0 else ICE, a * (1 - k), 0.4)
+        if k > 0:
             c = np.where((np.arange(n) % 2 == 0)[:, None], D.arr(AMB) / 255, D.arr(ICE) / 255).astype(np.float32)
-            D.cloud(ink, np.stack([x, y], -1), c, 1.8, a, 0.4, None, r * 0.75)
+            D.cloud(ink, np.stack([x, y], -1), c, 1.8, a * k, 0.4, None, r * 0.75)
 
     # ------------------------------------------------------------------ 3. counting
     def halves(self, ink, x, y, w, h, a, mid=1.0):
@@ -399,7 +400,7 @@ class Film(WK.Wide):
                 b = g * ease(now, at("c2", "sixteen") - 0.6 + 0.07 * j, 0.4)
                 n = bin(m).count("1")
                 hit = red if n == 4 else gold if n == 2 else 0
-                dim = 1 - 0.65 * max(red, gold) * (hit == 0) - (0.4 * gold if n == 4 else 0)
+                dim = 1 - (0.4 * gold if n == 4 else 0.65 * red * (1 - gold) if n == 2 else 0.65 * max(red, gold))
                 self.box(ink, x, y, 200, 240, b * dim, mix(GREY, ROSE if n == 4 else AMB, hit), 4 + 3 * hit, 0.03 + 0.10 * hit)
                 ink.line([(x + 100, y + 5), (x + 100, y + 235)], GREY, 2, 0.6 * b * dim, 0, (8, 8))
                 for i in range(4):
