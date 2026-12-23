@@ -494,7 +494,9 @@ class Film(WK.Wide):
         go, stop = E["b6"] - 0.9, S["b7"] - 0.5
         z = 1 + 8 * max(0, min(1, (now - go) / (stop - go)))
         side = ease(now, S["b7"] - 0.3, 1.0)
-        grow(ink, lerp(660, 600, side), 480, 800, z, ease(t, 0, 0.6))
+        grow(ink, lerp(590, 570, side), 480, 800, z, ease(t, 0, 0.6))
+        sh = skia.GradientShader.MakeLinear([skia.Point(960, 0), skia.Point(1130, 0)], [0x00060A13, 0xEE060A13])
+        ink.c.drawRect(skia.Rect.MakeXYWH(960, 0, W - 960, H), skia.Paint(Shader=sh, Alphaf=ease(t, 0, 0.6)))
         n = 27 ** z if z < 9 else TRI
         power(ink, 1270, 330, 3, 190, AMB, side, glow=0.6)
         s = commas(n) if z < 9 else commas(TRI)
@@ -1196,8 +1198,11 @@ class Film(WK.Wide):
                 txt(ink, ch, 1500 - j * 72, y, 92, AMB if j < same else WHITE, k * (1 if j < same else 0.45), glow=0.8 if j < same else 0)
         q = ease(now, E["h5"] + 0.6, 0.7)
         if q > 0:
+            f = ease(now, at("h6", "first") - 1.2, 0.8)
+            whole = q
             for j in range(26):
                 x = 1720 - j * 66
+                q = whole * (1 - f * (x < 430))                   # makes room for the first digit
                 b = self.lock_time(j)
                 hit = ease(now, b, 0.12)
                 flash = max(0, 1 - max(0, now - b) / 0.5) if now > b else 0
@@ -1207,9 +1212,7 @@ class Film(WK.Wide):
                 else:
                     c = int(now * 24 + j * 7) * 7 % 10
                     txt(ink, str(c), x, 470 + 16 * math.sin(now * 40 + j), 112, GREY, 0.45 * q)
-            f = ease(now, at("h6", "first") - 1.2, 0.8)
             if f:
-                ink.c.drawRect(skia.Rect.MakeXYWH(0, 380, 420, 190), fill(BG, 0.96 * f))
                 txt(ink, "?", 130, 470, 200, ROSE, f, glow=0.9)
                 txt(ink, "...", 310, 470, 120, GREY, f)
 
@@ -1226,6 +1229,15 @@ class Film(WK.Wide):
 
     def s_trees(self, ink, u, t):
         S, E, now, at = self.S, self.E, self.now, self.at
+        k = 1 - ease(now, at("i2", "Here's") - 0.2, 0.6)
+        if k > 0.01:                                              # Graham's number shrinks beside something far bigger
+            small = ease(now, S["i2"] - 0.1, 3.2)
+            big = 6 * math.exp(5.2 * ease(now, S["i2"] + 0.5, 3.6))
+            ink.c.drawCircle(1150 + 0.35 * big, 470, big, pen(ROSE, 7, k))
+            halo(ink, 1150 + 0.35 * big, 470, big * 1.25, ROSE, 0.35 * k)
+            ink.dot(420, 470, lerp(110, 7, small), AMB, k, 0.5)
+            ink.tex("g_{64}", 420, lerp(660, 560, small), lerp(130, 80, small), AMB, k)
+            txt(ink, "?", 1330, 470, 300, ROSE, k * ease(now, S["i2"] + 2.2, 0.8), glow=0.5)
         a = 1 - ease(now, S["i3"] - 0.4, 0.5)
         if a > 0.01:
             for i, (n, sd) in enumerate(((4, 3), (7, 11), (6, 24), (5, 8))):
