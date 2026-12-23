@@ -549,7 +549,8 @@
     "verb:fall",
     "verb:drop",
     "verb:fall_back",
-    "verb:sink"
+    "verb:sink",
+    "verb:soar"
    ]
   },
   {
@@ -792,7 +793,8 @@
     "verb:fly",
     "verb:land",
     "creature:firefly",
-    "creature:donkey"
+    "creature:donkey",
+    "verb:soar"
    ]
   },
   {
@@ -1097,6 +1099,56 @@
    "need": [
     "prop:boots",
     "set:frozen_lake"
+   ]
+  },
+  {
+   "words": [
+    "car"
+   ],
+   "need": [
+    "prop:car"
+   ]
+  },
+  {
+   "words": [
+    "meteor"
+   ],
+   "need": [
+    "prop:meteor"
+   ]
+  },
+  {
+   "words": [
+    "machine"
+   ],
+   "need": [
+    "prop:power_machine",
+    "prop:power_machine_zero"
+   ]
+  },
+  {
+   "words": [
+    "screen"
+   ],
+   "need": [
+    "prop:power_machine_zero"
+   ]
+  },
+  {
+   "words": [
+    "superpowers",
+    "superpower"
+   ],
+   "need": [
+    "verb:soar"
+   ]
+  },
+  {
+   "words": [
+    "billion"
+   ],
+   "need": [
+    "prop:power_machine_billion"
    ]
   }
  ]

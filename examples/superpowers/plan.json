@@ -1,0 +1,5240 @@
+{
+ "cast": {
+  "milo": "milo",
+  "mom": "mom",
+  "teacher": "teacher",
+  "gran": "grandma",
+  "doctor": "doctor",
+  "jax": "jax",
+  "tess": "tess",
+  "ben": "ben",
+  "kai": "kai",
+  "nora": "nora",
+  "theo": "theo",
+  "zoe": "zoe",
+  "lily": "lily"
+ },
+ "beats": [
+  {
+   "text": "In this town, everyone is born with superpowers.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ],
+    "kai": [
+     "cape:#d7263d"
+    ],
+    "nora": [
+     "cape:#ffd23f"
+    ],
+    "theo": [
+     "cape:#ff7a1a"
+    ],
+    "zoe": [
+     "cape:#7a3fe0"
+    ],
+    "gran": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "zoe": [
+     0,
+     0.6,
+     0
+    ],
+    "kai": [
+     -7,
+     -22,
+     0
+    ],
+    "nora": [
+     8,
+     -26,
+     0
+    ],
+    "theo": [
+     0,
+     -34,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       -4.8,
+       -3,
+       7.0
+      ],
+      [
+       0.55,
+       -2.9,
+       14,
+       6.6
+      ]
+     ]
+    },
+    {
+     "who": "nora",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       6.0,
+       -11,
+       8.6
+      ],
+      [
+       0.85,
+       3.0,
+       14,
+       6.4
+      ]
+     ]
+    },
+    {
+     "who": "theo",
+     "do": "soar",
+     "at": "w7-0.25",
+     "path": [
+      [
+       "w7-0.25",
+       9,
+       -14,
+       9
+      ],
+      [
+       "w7+0.9",
+       -11,
+       -3,
+       13
+      ]
+     ]
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    }
+   ],
+   "props": [
+    {
+     "prop": "car",
+     "pos": [
+      0,
+      0.4,
+      4.9
+     ],
+     "yaw": 12,
+     "path": [
+      [
+       0,
+       0,
+       0.4,
+       70,
+       7.2
+      ],
+      [
+       0.14,
+       0,
+       0.4,
+       130,
+       8.4
+      ],
+      [
+       0.28,
+       0,
+       0.4,
+       170,
+       7.4
+      ],
+      [
+       0.42,
+       0,
+       0.4,
+       192,
+       4.7
+      ],
+      [
+       0.5,
+       0,
+       0.4,
+       192,
+       4.9
+      ],
+      [
+       "w7-0.2",
+       0,
+       0.4,
+       192,
+       4.9
+      ],
+      [
+       "w7+0.1",
+       0,
+       0.4,
+       260,
+       9.5
+      ],
+      [
+       "w7+0.42",
+       0,
+       0.4,
+       372,
+       4.9
+      ]
+     ]
+    },
+    {
+     "prop": "baby_hero",
+     "pos": [
+      -12,
+      1.0,
+      5
+     ],
+     "yaw": -90,
+     "path": [
+      [
+       0,
+       -20,
+       1.5,
+       -62,
+       4.6
+      ],
+      [
+       "w3+0.1",
+       -18.4,
+       1.5,
+       -62,
+       4.6
+      ],
+      [
+       "w7-0.2",
+       -11.5,
+       3.2,
+       -48,
+       5.2
+      ],
+      [
+       "w7+0.3",
+       14,
+       12,
+       -50,
+       8
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "hero",
+     "pos": [
+      0,
+      0,
+      0.4
+     ],
+     "size": [
+      6.5,
+      5,
+      9.4
+     ]
+    },
+    {
+     "name": "baby lane",
+     "pos": [
+      -14.8,
+      2.2,
+      3.7
+     ],
+     "size": [
+      4.2,
+      3,
+      4.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hero",
+     "size": 0.56,
+     "az": 8,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w3+0.2",
+     "on": "prop:baby lane",
+     "size": 0.62,
+     "az": -10,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w7-0.25",
+     "on": "prop:hero",
+     "size": 0.62,
+     "az": -14,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.8
+    ],
+    [
+     "thud",
+     0.42,
+     0.7
+    ],
+    [
+     "whoosh",
+     "w3+0.2",
+     0.6
+    ],
+    [
+     "thud",
+     "w7+0.42",
+     0.6
+    ],
+    [
+     "sparkle",
+     "w7",
+     0.4
+    ]
+   ],
+   "fx": [
+    [
+     "dust",
+     0.42,
+     {
+      "pos": [
+       0,
+       0.6,
+       0.1
+      ],
+      "n": 8
+     }
+    ],
+    [
+     "dust",
+     "w7+0.42",
+     {
+      "pos": [
+       0,
+       0.6,
+       0.1
+      ],
+      "n": 8
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Except me.",
+   "set": "school_front",
+   "life": [
+    2,
+    1
+   ],
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ],
+    "kai": [
+     "cape:#d7263d"
+    ],
+    "nora": [
+     "cape:#ffd23f"
+    ],
+    "theo": [
+     "cape:#ff7a1a"
+    ],
+    "zoe": [
+     "cape:#7a3fe0"
+    ],
+    "gran": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "milo": [
+     -3.5,
+     1,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       -3.4,
+       1,
+       3.4
+      ],
+      [
+       "w1-0.05",
+       0.4,
+       1,
+       0
+      ],
+      [
+       "w1+0.4",
+       2.6,
+       1,
+       0
+      ]
+     ],
+     "splat": "w1-0.05"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -52,
+     "world_az": true,
+     "height": "ground",
+     "follow": true,
+     "kick": "w1"
+    }
+   ]
+  },
+  {
+   "text": "My mom can fly.",
+   "set": "driveway",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ],
+    "kai": [
+     "cape:#d7263d"
+    ],
+    "nora": [
+     "cape:#ffd23f"
+    ],
+    "theo": [
+     "cape:#ff7a1a"
+    ],
+    "zoe": [
+     "cape:#7a3fe0"
+    ],
+    "gran": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "mom": [
+     0,
+     -5,
+     0
+    ],
+    "milo": [
+     3.4,
+     -1.0,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       0,
+       -5,
+       1.5
+      ],
+      [
+       0.4,
+       -0.6,
+       -3.6,
+       7.5
+      ],
+      [
+       "w3+0.5",
+       -3.5,
+       5,
+       13
+      ]
+     ]
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "nod": -24,
+     "turn": 14
+    },
+    {
+     "who": "milo",
+     "do": "wave",
+     "at": 0.15
+    }
+   ],
+   "frames": [
+    {
+     "name": "both",
+     "pos": [
+      0.8,
+      -2,
+      0
+     ],
+     "size": [
+      7.6,
+      5,
+      12.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:both",
+     "size": 0.72,
+     "az": 4,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w2+0.05",
+     "on": "mom",
+     "size": "medium",
+     "az": -10,
+     "world_az": true,
+     "height": "ground",
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "My teacher lifts school buses.",
+   "set": "school_front",
+   "life": [
+    3,
+    1
+   ],
+   "place": {
+    "teacher": [
+     0,
+     -0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": "w4",
+     "face": "joy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "bus",
+     "pos": [
+      0,
+      -17.5,
+      4.7
+     ],
+     "yaw": 90,
+     "name": "buses",
+     "path": [
+      [
+       0,
+       0,
+       -17.5,
+       90,
+       4.5
+      ],
+      [
+       "w2",
+       0,
+       -17.5,
+       90,
+       4.6
+      ],
+      [
+       "w2+0.2",
+       0,
+       -17.5,
+       90,
+       5.4
+      ],
+      [
+       "w3+0.1",
+       0,
+       -17.5,
+       90,
+       4.6
+      ],
+      [
+       "w4",
+       0,
+       -17.5,
+       90,
+       5.5
+      ],
+      [
+       "w4+0.3",
+       0,
+       -17.5,
+       90,
+       4.6
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "lift",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      8.8,
+      3,
+      14.5
+     ]
+    },
+    {
+     "name": "side",
+     "pos": [
+      0.4,
+      -4,
+      0
+     ],
+     "size": [
+      9,
+      9,
+      14
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:lift",
+     "size": 0.8,
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w3-0.1",
+     "on": "prop:side",
+     "size": 0.62,
+     "az": -48,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "sfx": [
+    [
+     "metal_heavy",
+     "w2",
+     0.35
+    ],
+    [
+     "metal_heavy",
+     "w4",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "Even my grandma runs faster than a car.",
+   "set": "school_front",
+   "life": [
+    0,
+    1
+   ],
+   "place": {
+    "gran": [
+     -20,
+     0.8,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "gran",
+     "do": "run",
+     "at": 0,
+     "to": [
+      30,
+      0.8
+     ],
+     "plow": true
+    },
+    {
+     "who": "gran",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "car",
+     "pos": [
+      -10,
+      -8.5,
+      0.1
+     ],
+     "yaw": -90,
+     "path": [
+      [
+       0,
+       -13,
+       -8.5,
+       -90
+      ],
+      [
+       2.2,
+       14,
+       -8.5,
+       -90
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "gran",
+     "size": "medium",
+     "az": -52,
+     "world_az": true,
+     "height": "ground",
+     "follow": 0.5
+    },
+    {
+     "at": "w4-0.05",
+     "on": "gran",
+     "size": 0.33,
+     "az": -30,
+     "world_az": true,
+     "height": "chest",
+     "follow": 0.5
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.6
+    ],
+    [
+     "whoosh",
+     "w4",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "When I was born, the doctor's power machine gave me a zero.",
+   "set": "doctor_office",
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "gave": "the machine shows it a zero"
+   },
+   "place": {
+    "mom": [
+     -6.6,
+     -1.8,
+     -28
+    ],
+    "doctor": [
+     4.6,
+     -1.6,
+     24
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "love"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": 0,
+     "nod": 14,
+     "turn": 0
+    },
+    {
+     "who": "doctor",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "doctor",
+     "do": "look",
+     "at": "w6",
+     "turn": 30
+    },
+    {
+     "who": "doctor",
+     "do": "pose",
+     "at": "w11+0.12",
+     "pose": "shrug",
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "shock",
+     "at": "w11+0.12"
+    }
+   ],
+   "props": [
+    {
+     "prop": "workbench",
+     "pos": [
+      -3.6,
+      0.2,
+      0
+     ],
+     "name": "table",
+     "yaw": 0,
+     "scale": 0.86
+    },
+    {
+     "prop": "baby",
+     "pos": [
+      -3.4,
+      0.3,
+      2.06
+     ],
+     "yaw": -14
+    },
+    {
+     "prop": "power_machine",
+     "pos": [
+      1.0,
+      -0.4,
+      0
+     ],
+     "name": "power machine",
+     "hide": "w11-0.05"
+    },
+    {
+     "prop": "power_machine_zero",
+     "pos": [
+      1.0,
+      -0.4,
+      0
+     ],
+     "name": "zero",
+     "show": "w11-0.05"
+    }
+   ],
+   "frames": [
+    {
+     "name": "cot",
+     "pos": [
+      -4.4,
+      -0.2,
+      1.4
+     ],
+     "size": [
+      5.6,
+      2,
+      4.6
+     ]
+    },
+    {
+     "name": "dial",
+     "pos": [
+      0.2,
+      0,
+      2.2
+     ],
+     "size": [
+      6.4,
+      2,
+      4.6
+     ]
+    },
+    {
+     "name": "all",
+     "pos": [
+      -0.6,
+      -1,
+      0
+     ],
+     "size": [
+      11.5,
+      3,
+      7
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:cot",
+     "size": 0.66,
+     "az": -10,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w5-0.05",
+     "on": "prop:all",
+     "size": 0.37,
+     "az": 6,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w8-0.05",
+     "on": "prop:dial",
+     "size": 0.62,
+     "az": 8,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w11"
+    },
+    {
+     "at": "w11+0.3",
+     "on": "doctor",
+     "size": "close",
+     "az": 22,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch",
+     "w6",
+     0.4
+    ],
+    [
+     "ui_glitch",
+     "w7",
+     0.4
+    ],
+    [
+     "ui_error",
+     "w11",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "So at school, they called me Zero.",
+   "set": "school_hall",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "milo": [
+     0,
+     1.6,
+     0
+    ],
+    "jax": [
+     -3.6,
+     -0.8,
+     -34
+    ],
+    "tess": [
+     3.6,
+     -0.8,
+     34
+    ],
+    "ben": [
+     0.4,
+     -3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "nod": 10
+    },
+    {
+     "who": "jax",
+     "do": "point",
+     "at": "w3",
+     "xy": [
+      0,
+      1.6
+     ],
+     "face": "grin"
+    },
+    {
+     "who": "jax",
+     "do": "laugh",
+     "at": "w4"
+    },
+    {
+     "who": "tess",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      0,
+      1.6
+     ],
+     "face": "joy"
+    },
+    {
+     "who": "tess",
+     "do": "laugh",
+     "at": "w4+0.2"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "ben",
+     "do": "laugh",
+     "at": 0
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w6",
+     "pose": "hands_on_face",
+     "face": "cry",
+     "keep": true
+    }
+   ],
+   "signs": [
+    {
+     "text": "ZERO",
+     "pos": [
+      0,
+      1.2,
+      7.0
+     ],
+     "show": "w6",
+     "size": 1.5,
+     "color": "#ff5d5d",
+     "sfx": "ui_drop"
+    }
+   ],
+   "frames": [
+    {
+     "name": "gang",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      9.0,
+      4,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:gang",
+     "size": 0.46,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w4-0.05",
+     "on": "jax",
+     "size": "close",
+     "az": 8,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w5",
+     "on": "prop:gang",
+     "size": 0.62,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w6"
+    }
+   ]
+  },
+  {
+   "text": "They picked me last for everything.",
+   "set": "playground",
+   "life": [
+    0,
+    0
+   ],
+   "look": "day",
+   "place": {
+    "milo": [
+     0,
+     1.6,
+     0
+    ],
+    "theo": [
+     -3.6,
+     0.2,
+     0
+    ],
+    "nora": [
+     3.8,
+     -0.2,
+     0
+    ],
+    "kai": [
+     -6.4,
+     -0.8,
+     -8
+    ],
+    "lily": [
+     6.4,
+     -0.8,
+     8
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "soar",
+     "at": "w1-0.1",
+     "path": [
+      [
+       "w1-0.1",
+       -6.4,
+       -0.8,
+       0
+      ],
+      [
+       "w1+0.5",
+       -7.6,
+       -1.5,
+       18
+      ]
+     ],
+     "style": "push",
+     "yaw": 0
+    },
+    {
+     "who": "lily",
+     "do": "soar",
+     "at": "w2-0.1",
+     "path": [
+      [
+       "w2-0.1",
+       6.4,
+       -0.8,
+       0
+      ],
+      [
+       "w2+0.5",
+       7.6,
+       -1.5,
+       18
+      ]
+     ],
+     "style": "push",
+     "yaw": 0
+    },
+    {
+     "who": "theo",
+     "do": "soar",
+     "at": "w2+0.08",
+     "path": [
+      [
+       "w2+0.08",
+       -3.6,
+       0.2,
+       0
+      ],
+      [
+       "w2+0.68",
+       -4.2,
+       -0.4,
+       18
+      ]
+     ],
+     "style": "push",
+     "yaw": 0
+    },
+    {
+     "who": "nora",
+     "do": "soar",
+     "at": "w3+0.05",
+     "path": [
+      [
+       "w3+0.05",
+       3.8,
+       -0.2,
+       0
+      ],
+      [
+       "w3+0.65",
+       4.2,
+       -0.4,
+       18
+      ]
+     ],
+     "style": "push",
+     "yaw": 0
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "wave",
+     "at": 0.05
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w3",
+     "turn": 20,
+     "nod": -16
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w3",
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "arms.swing": [
+       6,
+       6
+      ],
+      "head.nod": 22,
+      "torso.pitch": 10
+     },
+     "face": "sad",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "pos": [
+      1.8,
+      3.0,
+      0
+     ],
+     "name": "ball"
+    }
+   ],
+   "frames": [
+    {
+     "name": "team",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      10.4,
+      3,
+      8.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:team",
+     "size": 0.44,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w5-0.12",
+     "on": "milo",
+     "size": "medium",
+     "az": 10,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Jax even floated my lunch away.",
+   "set": "cafeteria",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "jax": [
+     -3.6,
+     -0.6,
+     -42
+    ],
+    "milo": [
+     2.2,
+     0.8,
+     26
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 118,
+      "rarm.twist": -10,
+      "larm.raise": 20,
+      "head.nod": -8
+     },
+     "face": "evil",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward",
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w2+0.1",
+     "pose": "both_arms_up",
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "jump",
+     "at": "w5-0.1",
+     "height": 2.2
+    }
+   ],
+   "props": [
+    {
+     "prop": "tray",
+     "pos": [
+      1.4,
+      2.6,
+      3.2
+     ],
+     "name": "lunch",
+     "scale": 1.35,
+     "yaw": 20,
+     "path": [
+      [
+       0,
+       1.3,
+       2.6,
+       20,
+       3.2
+      ],
+      [
+       "w2-0.1",
+       1.3,
+       2.6,
+       20,
+       3.4
+      ],
+      [
+       "w2+0.3",
+       0.8,
+       2.0,
+       50,
+       6.2
+      ],
+      [
+       "w4+0.1",
+       0.2,
+       1.4,
+       90,
+       6.9
+      ],
+      [
+       "w5+0.35",
+       -1.8,
+       0.6,
+       170,
+       8.2
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "steal",
+     "pos": [
+      -0.6,
+      0.4,
+      0
+     ],
+     "size": [
+      8.0,
+      3,
+      9.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:steal",
+     "size": 0.62,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w1+0.1",
+     "on": "jax",
+     "size": "close",
+     "az": -34,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w4-0.15",
+     "on": "prop:steal",
+     "size": 0.6,
+     "az": 2,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "fx": [
+    [
+     "sparkle",
+     "w2",
+     {
+      "pos": [
+       0.9,
+       2.2,
+       6
+      ],
+      "n": 5,
+      "area": 1.4
+     }
+    ],
+    [
+     "sparkle",
+     "w5",
+     {
+      "pos": [
+       -1,
+       1,
+       8
+      ],
+      "n": 4,
+      "area": 1.2
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w2-0.1",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Then one night, a giant meteor came straight for our town.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "place": {
+    "milo": [
+     0,
+     1.0,
+     8
+    ],
+    "mom": [
+     -3.4,
+     0.2,
+     -6
+    ],
+    "ben": [
+     4.2,
+     -0.8,
+     12
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "nod": -26
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": 0.15,
+     "nod": -26
+    },
+    {
+     "who": "ben",
+     "do": "look",
+     "at": 0.1,
+     "nod": -26
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "ben",
+     "do": "shock",
+     "at": 0.3
+    },
+    {
+     "who": "mom",
+     "do": "run",
+     "at": "w7-0.2",
+     "to": [
+      -24,
+      0.6
+     ]
+    },
+    {
+     "who": "ben",
+     "do": "run",
+     "at": "w7-0.1",
+     "to": [
+      26,
+      0.4
+     ]
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": "w7",
+     "face": "scream"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w7",
+     "pose": "hands_on_head",
+     "face": "terror",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      26,
+      -230,
+      150
+     ],
+     "scale": 1.7,
+     "path": [
+      [
+       0,
+       26,
+       -230,
+       10,
+       150,
+       30,
+       1.7
+      ],
+      [
+       "w4-0.1",
+       20,
+       -170,
+       10,
+       92,
+       30,
+       1.7
+      ],
+      [
+       "w9+0.7",
+       1,
+       -58,
+       10,
+       40,
+       30,
+       1.7
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "sky",
+     "pos": [
+      0,
+      -34,
+      0
+     ],
+     "size": [
+      26,
+      4,
+      44
+     ]
+    },
+    {
+     "name": "street",
+     "pos": [
+      0,
+      1,
+      -2
+     ],
+     "size": [
+      8,
+      3,
+      15
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "mom",
+      "ben"
+     ],
+     "size": 0.4,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w4-0.1",
+     "on": "prop:sky",
+     "size": 0.8,
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w7-0.1",
+     "on": "prop:street",
+     "size": 0.8,
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w4-0.2",
+     0.6
+    ],
+    [
+     "whoosh",
+     "w4",
+     0.8
+    ],
+    [
+     "whoosh",
+     "w7",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "Everyone flew up to stop it.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ],
+    "kai": [
+     "cape:#d7263d"
+    ],
+    "nora": [
+     "cape:#ffd23f"
+    ],
+    "theo": [
+     "cape:#ff7a1a"
+    ],
+    "zoe": [
+     "cape:#7a3fe0"
+    ],
+    "gran": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "mom": [
+     -3.2,
+     0,
+     0
+    ],
+    "teacher": [
+     3.2,
+     0,
+     0
+    ],
+    "kai": [
+     -6.5,
+     -2.5,
+     0
+    ],
+    "zoe": [
+     6.5,
+     -2.5,
+     0
+    ],
+    "theo": [
+     0,
+     -3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "soar",
+     "at": 0.12,
+     "path": [
+      [
+       0.12,
+       -3.2,
+       0,
+       0
+      ],
+      [
+       0.55,
+       -3,
+       -3,
+       13
+      ],
+      [
+       "w5+0.5",
+       -2,
+       -44,
+       36
+      ]
+     ]
+    },
+    {
+     "who": "teacher",
+     "do": "soar",
+     "at": 0.26,
+     "path": [
+      [
+       0.26,
+       3.2,
+       0,
+       0
+      ],
+      [
+       0.7,
+       3,
+       -3,
+       13
+      ],
+      [
+       "w5+0.5",
+       5,
+       -44,
+       35
+      ]
+     ]
+    },
+    {
+     "who": "kai",
+     "do": "soar",
+     "at": 0.36,
+     "path": [
+      [
+       0.36,
+       -6.5,
+       -2.5,
+       0
+      ],
+      [
+       0.85,
+       -7,
+       -6,
+       14
+      ],
+      [
+       "w5+0.5",
+       -8,
+       -46,
+       30
+      ]
+     ]
+    },
+    {
+     "who": "zoe",
+     "do": "soar",
+     "at": 0.46,
+     "path": [
+      [
+       0.46,
+       6.5,
+       -2.5,
+       0
+      ],
+      [
+       0.95,
+       8,
+       -6,
+       14
+      ],
+      [
+       "w5+0.5",
+       10,
+       -46,
+       29
+      ]
+     ]
+    },
+    {
+     "who": "theo",
+     "do": "soar",
+     "at": 0.05,
+     "path": [
+      [
+       0.05,
+       0,
+       -3,
+       0
+      ],
+      [
+       0.5,
+       0,
+       -6,
+       15
+      ],
+      [
+       "w5+0.5",
+       1,
+       -48,
+       29
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      2,
+      -96,
+      58
+     ],
+     "scale": 1.7,
+     "path": [
+      [
+       0,
+       2,
+       -96,
+       5,
+       58,
+       30,
+       1.7
+      ],
+      [
+       "w5+0.6",
+       1,
+       -72,
+       5,
+       44,
+       30,
+       1.7
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "sky",
+     "pos": [
+      0,
+      -34,
+      0
+     ],
+     "size": [
+      26,
+      4,
+      44
+     ]
+    },
+    {
+     "name": "team",
+     "pos": [
+      0,
+      -1,
+      0
+     ],
+     "size": [
+      11.5,
+      3,
+      10
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:team",
+     "size": 0.62,
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w2",
+     "on": "prop:sky",
+     "size": 0.8,
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1,
+     0.7
+    ],
+    [
+     "whoosh",
+     0.4,
+     0.7
+    ],
+    [
+     "whoosh",
+     "w2",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "My mom pushed.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ],
+    "kai": [
+     "cape:#d7263d"
+    ],
+    "nora": [
+     "cape:#ffd23f"
+    ],
+    "theo": [
+     "cape:#ff7a1a"
+    ],
+    "zoe": [
+     "cape:#7a3fe0"
+    ],
+    "gran": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "mom": [
+     0,
+     -8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       0,
+       -8.6,
+       42.3
+      ],
+      [
+       1.1,
+       0,
+       -8.6,
+       38.3
+      ]
+     ],
+     "style": "push",
+     "yaw": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "pain"
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      0,
+      -14,
+      46.4
+     ],
+     "scale": 1.0,
+     "path": [
+      [
+       0,
+       0,
+       -14,
+       0,
+       46.4,
+       0,
+       1.0
+      ],
+      [
+       1.1,
+       0,
+       -14,
+       0,
+       42.4,
+       0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": 0.36,
+     "az": 14,
+     "world_az": true,
+     "height": "ground",
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "hit_soft",
+     0.02,
+     0.8
+    ]
+   ],
+   "fx": [
+    [
+     "impact",
+     0.05,
+     {
+      "pos": [
+       0,
+       -7.6,
+       47.4
+      ],
+      "radius": 2.0
+     }
+    ]
+   ]
+  },
+  {
+   "text": "My teacher punched.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ],
+    "kai": [
+     "cape:#d7263d"
+    ],
+    "nora": [
+     "cape:#ffd23f"
+    ],
+    "theo": [
+     "cape:#ff7a1a"
+    ],
+    "zoe": [
+     "cape:#7a3fe0"
+    ],
+    "gran": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "teacher": [
+     -13,
+     -11.6,
+     -56
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       -15,
+       -10.5,
+       47
+      ],
+      [
+       "w2-0.02",
+       -10.4,
+       -11.4,
+       46.4
+      ],
+      [
+       "w2+0.5",
+       -10.6,
+       -11.4,
+       44.8
+      ]
+     ],
+     "style": "stand",
+     "yaw": -52
+    },
+    {
+     "who": "teacher",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": -40,
+      "larm.swing": 60,
+      "torso.twist": 22
+     },
+     "face": "angry"
+    },
+    {
+     "who": "teacher",
+     "do": "pose",
+     "at": "w2-0.1",
+     "pose": {
+      "rarm.swing": 96,
+      "larm.swing": -30,
+      "torso.twist": -6
+     },
+     "face": "scream",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      0,
+      -13,
+      41
+     ],
+     "scale": 1.0,
+     "path": [
+      [
+       0,
+       0,
+       -13,
+       0,
+       41,
+       0,
+       1.0
+      ],
+      [
+       1.2,
+       0,
+       -13,
+       0,
+       38.6,
+       0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "fight",
+     "pos": [
+      -7.4,
+      -11,
+      43.4
+     ],
+     "size": [
+      10.5,
+      4,
+      11
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fight",
+     "size": 0.6,
+     "az": 4,
+     "world_az": true,
+     "height": 44,
+     "kick": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1,
+     0.6
+    ],
+    [
+     "punch",
+     "w2",
+     1.0
+    ]
+   ],
+   "fx": [
+    [
+     "impact",
+     "w2",
+     {
+      "pos": [
+       -8.6,
+       -9.8,
+       50.2
+      ],
+      "radius": 2.6,
+      "frames": 4,
+      "n": 10
+     }
+    ],
+    [
+     "dust",
+     "w2",
+     {
+      "pos": [
+       -8.6,
+       -9.8,
+       50.0
+      ],
+      "n": 7,
+      "size": 0.4
+     }
+    ]
+   ]
+  },
+  {
+   "text": "It didn't even slow down.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ],
+    "kai": [
+     "cape:#d7263d"
+    ],
+    "nora": [
+     "cape:#ffd23f"
+    ],
+    "theo": [
+     "cape:#ff7a1a"
+    ],
+    "zoe": [
+     "cape:#7a3fe0"
+    ],
+    "gran": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "mom": [
+     -3,
+     -8,
+     0
+    ],
+    "teacher": [
+     3,
+     -8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       -3,
+       -7.6,
+       29.8
+      ],
+      [
+       1.4,
+       -3,
+       -7.6,
+       10.5
+      ]
+     ],
+     "style": "push",
+     "yaw": 0
+    },
+    {
+     "who": "teacher",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       3,
+       -7.6,
+       29.8
+      ],
+      [
+       1.4,
+       3,
+       -7.6,
+       10.5
+      ]
+     ],
+     "style": "push",
+     "yaw": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      0,
+      -14,
+      34
+     ],
+     "scale": 1.0,
+     "path": [
+      [
+       0,
+       0,
+       -14,
+       0,
+       34,
+       0,
+       1.0
+      ],
+      [
+       1.4,
+       0,
+       -14,
+       0,
+       14.7,
+       0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "fall",
+     "pos": [
+      0,
+      -9,
+      0
+     ],
+     "size": [
+      19,
+      4,
+      44
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fall",
+     "size": 0.78,
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w3-0.1",
+     "on": [
+      "mom",
+      "teacher"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.8
+    ],
+    [
+     "whoosh",
+     "w3",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "One by one, they fell out of the sky.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ],
+    "kai": [
+     "cape:#d7263d"
+    ],
+    "nora": [
+     "cape:#ffd23f"
+    ],
+    "theo": [
+     "cape:#ff7a1a"
+    ],
+    "zoe": [
+     "cape:#7a3fe0"
+    ],
+    "gran": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "kai": [
+     -4.7,
+     -2.2,
+     -4
+    ],
+    "zoe": [
+     4.7,
+     -3.0,
+     4
+    ],
+    "theo": [
+     0.0,
+     -6.8,
+     0
+    ],
+    "teacher": [
+     0.2,
+     0.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "drop",
+     "at": "w0+0.08",
+     "height": 24,
+     "time": 0.6,
+     "face": "scream"
+    },
+    {
+     "who": "zoe",
+     "do": "drop",
+     "at": "w2+0.08",
+     "height": 24,
+     "time": 0.6,
+     "face": "scream"
+    },
+    {
+     "who": "teacher",
+     "do": "drop",
+     "at": "w4",
+     "height": 26,
+     "time": 0.6,
+     "face": "dizzy"
+    },
+    {
+     "who": "theo",
+     "do": "drop",
+     "at": "w8",
+     "height": 26,
+     "time": 0.6,
+     "face": "scream"
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      4,
+      -84,
+      46
+     ],
+     "scale": 1.5,
+     "path": [
+      [
+       0,
+       4,
+       -84,
+       5,
+       46,
+       30,
+       1.5
+      ],
+      [
+       2.0,
+       2,
+       -70,
+       5,
+       36,
+       30,
+       1.5
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "pile",
+     "pos": [
+      0,
+      -1,
+      0
+     ],
+     "size": [
+      10.6,
+      6,
+      10
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pile",
+     "size": 0.46,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "kick": "w0+0.1"
+    },
+    {
+     "at": "w3",
+     "on": "prop:pile",
+     "size": 0.7,
+     "az": -16,
+     "world_az": true,
+     "height": "high",
+     "kick": "w4"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.6
+    ],
+    [
+     "whoosh",
+     "w3",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Even my mom.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ],
+    "kai": [
+     "cape:#d7263d"
+    ],
+    "nora": [
+     "cape:#ffd23f"
+    ],
+    "theo": [
+     "cape:#ff7a1a"
+    ],
+    "zoe": [
+     "cape:#7a3fe0"
+    ],
+    "gran": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "mom": [
+     -1.8,
+     -3.0,
+     0
+    ],
+    "milo": [
+     3.0,
+     0.2,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "drop",
+     "at": "w1",
+     "height": 24,
+     "time": 0.4,
+     "face": "dizzy"
+    },
+    {
+     "who": "milo",
+     "do": "shock",
+     "at": "w1+0.05"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w2+0.1",
+     "pose": {
+      "head.nod": 8,
+      "arms.raise": [
+       16,
+       16
+      ]
+     },
+     "face": "teary",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      4,
+      -76,
+      42
+     ],
+     "scale": 1.5,
+     "path": [
+      [
+       0,
+       4,
+       -76,
+       5,
+       42,
+       30,
+       1.5
+      ],
+      [
+       1.4,
+       3,
+       -66,
+       5,
+       34,
+       30,
+       1.5
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "both",
+     "pos": [
+      0.2,
+      -0.4,
+      0
+     ],
+     "size": [
+      8.6,
+      4,
+      7.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:both",
+     "size": 0.48,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "kick": "w1"
+    },
+    {
+     "at": "w2+0.12",
+     "on": "milo",
+     "size": "close",
+     "az": 30,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "So the kid with no powers ran straight at it.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ],
+    "kai": [
+     "cape:#d7263d"
+    ],
+    "nora": [
+     "cape:#ffd23f"
+    ],
+    "theo": [
+     "cape:#ff7a1a"
+    ],
+    "zoe": [
+     "cape:#7a3fe0"
+    ],
+    "gran": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "milo": [
+     -20,
+     1.6,
+     -90
+    ],
+    "kai": [
+     -6,
+     -2.6,
+     0
+    ],
+    "zoe": [
+     7,
+     -2.9,
+     0
+    ]
+   },
+   "lying": {
+    "kai": [
+     -6,
+     -2.6,
+     70
+    ],
+    "zoe": [
+     7,
+     -2.9,
+     110
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "run",
+     "at": 0.1,
+     "to": [
+      34,
+      1.6
+     ]
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "dizzy"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "dizzy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      60,
+      -46,
+      60
+     ],
+     "scale": 1.3,
+     "path": [
+      [
+       0,
+       60,
+       -46,
+       -60,
+       60,
+       26,
+       1.3
+      ],
+      [
+       2.2,
+       27,
+       -14,
+       -60,
+       17,
+       26,
+       1.3
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "charge",
+     "pos": [
+      14,
+      -3,
+      -5
+     ],
+     "size": [
+      16,
+      6,
+      31
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": -56,
+     "world_az": true,
+     "height": "chest",
+     "follow": 0.5
+    },
+    {
+     "at": "w3",
+     "on": "milo",
+     "size": "medium",
+     "az": -48,
+     "world_az": true,
+     "height": "ground",
+     "follow": 0.5
+    },
+    {
+     "at": "w6",
+     "on": "prop:charge",
+     "size": 0.75,
+     "az": -8,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w6",
+     0.6
+    ],
+    [
+     "rise",
+     "w6",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "I put up one hand.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ],
+    "kai": [
+     "cape:#d7263d"
+    ],
+    "nora": [
+     "cape:#ffd23f"
+    ],
+    "theo": [
+     "cape:#ff7a1a"
+    ],
+    "zoe": [
+     "cape:#7a3fe0"
+    ],
+    "gran": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "milo": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "nod": -14
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w3-0.05",
+     "pose": {
+      "rarm.swing": 172,
+      "rarm.raise": -4,
+      "larm.swing": 0,
+      "larm.raise": 14,
+      "head.nod": -8
+     },
+     "face": "angry",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      1.2,
+      -10,
+      30
+     ],
+     "scale": 1.0,
+     "path": [
+      [
+       0,
+       1.2,
+       -10,
+       0,
+       30,
+       0,
+       1.0
+      ],
+      [
+       1.2,
+       1.2,
+       -1.2,
+       0,
+       13.5,
+       0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "stand",
+     "pos": [
+      0.8,
+      0,
+      -3.4
+     ],
+     "size": [
+      9,
+      3,
+      20
+     ]
+    },
+    {
+     "name": "hand",
+     "pos": [
+      0.6,
+      1,
+      1.4
+     ],
+     "size": [
+      6,
+      2,
+      5.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:stand",
+     "size": 0.8,
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w3-0.08",
+     "on": "prop:hand",
+     "size": 0.7,
+     "az": 6,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "And the meteor stopped.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ],
+    "kai": [
+     "cape:#d7263d"
+    ],
+    "nora": [
+     "cape:#ffd23f"
+    ],
+    "theo": [
+     "cape:#ff7a1a"
+    ],
+    "zoe": [
+     "cape:#7a3fe0"
+    ],
+    "gran": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "milo": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 172,
+      "rarm.raise": -4,
+      "larm.swing": 0,
+      "larm.raise": 14,
+      "head.nod": -8
+     },
+     "face": "pain",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w3+0.35",
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      1.2,
+      -1.2,
+      13.5
+     ],
+     "scale": 1.0,
+     "path": [
+      [
+       0,
+       1.2,
+       -1.2,
+       0,
+       13.5,
+       0,
+       1.0
+      ],
+      [
+       "w3-0.05",
+       1.2,
+       -1.2,
+       0,
+       5.7,
+       0,
+       1.0
+      ],
+      [
+       "w3+0.05",
+       1.2,
+       -1.2,
+       0,
+       5.5,
+       0,
+       1.0
+      ],
+      [
+       "w3+0.2",
+       1.2,
+       -1.2,
+       0,
+       5.9,
+       0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "prop": "force_shield",
+     "pos": [
+      1.5,
+      1.0,
+      5.35
+     ],
+     "show": "w3-0.05"
+    }
+   ],
+   "frames": [
+    {
+     "name": "stand",
+     "pos": [
+      0.8,
+      0,
+      -3.4
+     ],
+     "size": [
+      12,
+      3,
+      22
+     ]
+    },
+    {
+     "name": "hand",
+     "pos": [
+      0.6,
+      1,
+      1.6
+     ],
+     "size": [
+      6,
+      2,
+      5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:stand",
+     "size": 0.75,
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "kick": "w3"
+    },
+    {
+     "at": "w3+0.38",
+     "on": "prop:hand",
+     "size": 0.7,
+     "az": -14,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w3-0.05",
+     1.0
+    ],
+    [
+     "metal_heavy",
+     "w3-0.05",
+     0.8
+    ],
+    [
+     "punch",
+     "w3-0.05",
+     0.9
+    ]
+   ],
+   "fx": [
+    [
+     "dust",
+     "w3-0.05",
+     {
+      "pos": [
+       0,
+       1,
+       0.1
+      ],
+      "n": 14,
+      "spread": 6.5,
+      "size": 0.9,
+      "dur": 0.7
+     }
+    ],
+    [
+     "impact",
+     "w3-0.05",
+     {
+      "pos": [
+       1.4,
+       1.6,
+       5.4
+      ],
+      "radius": 3.4,
+      "frames": 4,
+      "n": 12
+     }
+    ],
+    [
+     "flash",
+     "w3-0.05",
+     {
+      "color": "#fff1c0",
+      "half": 1.5,
+      "peak": 0.6,
+      "frames": 5
+     }
+    ]
+   ]
+  },
+  {
+   "text": "The whole town went silent.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ],
+    "mom": [
+     "cape:#2f6fe0"
+    ],
+    "teacher": [
+     "cape:#f2c230"
+    ]
+   },
+   "place": {
+    "milo": [
+     0,
+     1.0,
+     0
+    ],
+    "mom": [
+     -17,
+     0.6,
+     -8
+    ],
+    "teacher": [
+     -13.2,
+     0.2,
+     4
+    ],
+    "jax": [
+     -20.8,
+     0.2,
+     -10
+    ],
+    "gran": [
+     -15.1,
+     -3.6,
+     0
+    ],
+    "ben": [
+     -18.9,
+     -3.6,
+     -4
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "keep": true,
+     "pose": {
+      "rarm.swing": 172,
+      "rarm.raise": -4,
+      "larm.swing": 0,
+      "larm.raise": 14,
+      "head.nod": -8
+     },
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "gran",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0.2,
+     "pose": "hands_on_head",
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "at": 0.1,
+     "nod": -10
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w4",
+     "turn": -26
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "worried"
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      1.2,
+      -1.2,
+      5.9
+     ],
+     "scale": 1.0,
+     "path": [
+      [
+       0,
+       1.2,
+       -1.2,
+       0,
+       5.9,
+       0,
+       1.0
+      ],
+      [
+       0.7,
+       1.2,
+       -1.2,
+       0,
+       6.05,
+       0,
+       1.0
+      ],
+      [
+       1.6,
+       1.2,
+       -1.2,
+       0,
+       5.9,
+       0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "prop": "force_shield",
+     "pos": [
+      1.5,
+      1.0,
+      5.35
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "stand",
+     "pos": [
+      0.8,
+      0,
+      -3.4
+     ],
+     "size": [
+      14,
+      3,
+      22
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "teacher",
+      "jax"
+     ],
+     "size": 0.42,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3",
+     "on": "prop:stand",
+     "size": 0.72,
+     "az": 10,
+     "world_az": true,
+     "height": "ground"
+    }
+   ]
+  },
+  {
+   "text": "The doctor ran over with his old machine.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "doctor": "he is there himself, out in the street"
+   },
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ]
+   },
+   "place": {
+    "milo": [
+     0,
+     1.0,
+     -6
+    ],
+    "doctor": [
+     27,
+     0.9,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 172,
+      "rarm.raise": -4,
+      "larm.swing": 0,
+      "larm.raise": 14,
+      "head.nod": -8
+     },
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0.3,
+     "turn": -30
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "doctor",
+     "do": "run",
+     "at": 0,
+     "to": [
+      8.2,
+      0.9
+     ],
+     "stop": true
+    },
+    {
+     "who": "doctor",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "doctor",
+     "do": "turn",
+     "at": "w7",
+     "yaw": 26
+    },
+    {
+     "who": "doctor",
+     "do": "face",
+     "at": "w7",
+     "face": "joy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      1.2,
+      -1.2,
+      5.9
+     ],
+     "scale": 1.0,
+     "path": [
+      [
+       0,
+       1.2,
+       -1.2,
+       0,
+       5.9,
+       0,
+       1.0
+      ],
+      [
+       2,
+       1.2,
+       -1.2,
+       0,
+       6.0,
+       0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "prop": "force_shield",
+     "pos": [
+      1.5,
+      1.0,
+      5.35
+     ]
+    },
+    {
+     "prop": "power_machine_zero",
+     "name": "old machine",
+     "pos": [
+      23.4,
+      1.5,
+      0.16
+     ],
+     "with": "doctor",
+     "offset": [
+      -3.6,
+      -1.1
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "meet",
+     "pos": [
+      4.2,
+      0.6,
+      0
+     ],
+     "size": [
+      11.4,
+      3,
+      14
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "doctor",
+     "size": 0.42,
+     "az": 40,
+     "world_az": true,
+     "height": "chest",
+     "follow": 0.5
+    },
+    {
+     "at": "w4",
+     "on": "prop:meet",
+     "size": 0.66,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     0.2,
+     0.3
+    ],
+    [
+     "metal",
+     0.6,
+     0.3
+    ],
+    [
+     "ui_glitch",
+     "w7",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "\"The screen is too small,\" he said.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "milo": [
+     0,
+     1.0,
+     -10
+    ],
+    "doctor": [
+     8.2,
+     0.9,
+     36
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 172,
+      "rarm.raise": -4,
+      "larm.swing": 0,
+      "larm.raise": 14,
+      "head.nod": -8
+     },
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "turn": -28
+    },
+    {
+     "who": "doctor",
+     "do": "point",
+     "at": 0.05,
+     "xy": [
+      4.6,
+      1.8
+     ],
+     "face": "talk"
+    },
+    {
+     "who": "doctor",
+     "do": "face",
+     "at": "w4",
+     "face": "grin"
+    },
+    {
+     "who": "doctor",
+     "do": "nod",
+     "at": "w5"
+    }
+   ],
+   "frames": [
+    {
+     "name": "dial",
+     "pos": [
+      4.6,
+      -0.2,
+      3.2
+     ],
+     "size": [
+      4.4,
+      1,
+      3.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:dial",
+     "size": 0.55,
+     "az": -6,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3",
+     "on": "doctor",
+     "size": "medium",
+     "az": 22,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      1.2,
+      -1.2,
+      5.9
+     ],
+     "scale": 1.0,
+     "path": [
+      [
+       0,
+       1.2,
+       -1.2,
+       0,
+       5.9,
+       0,
+       1.0
+      ],
+      [
+       2,
+       1.2,
+       -1.2,
+       0,
+       6.0,
+       0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "prop": "force_shield",
+     "pos": [
+      1.5,
+      1.0,
+      5.35
+     ]
+    },
+    {
+     "prop": "power_machine_zero",
+     "pos": [
+      4.6,
+      -0.2,
+      0.16
+     ],
+     "name": "screen"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ]
+   },
+   "look": "night_fire"
+  },
+  {
+   "text": "\"It only showed the last number.\"",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "milo": [
+     0,
+     1.0,
+     -10
+    ],
+    "doctor": [
+     8.2,
+     0.9,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 172,
+      "rarm.raise": -4,
+      "larm.swing": 0,
+      "larm.raise": 14,
+      "head.nod": -8
+     },
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "turn": -24
+    },
+    {
+     "who": "doctor",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "doctor",
+     "do": "pose",
+     "at": "w4-0.1",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    }
+   ],
+   "frames": [
+    {
+     "name": "pair",
+     "pos": [
+      6.4,
+      1.2,
+      0
+     ],
+     "size": [
+      7.4,
+      2,
+      7.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pair",
+     "size": 0.6,
+     "az": 4,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w4-0.05",
+     "on": "milo",
+     "size": "close",
+     "az": -8,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      1.2,
+      -1.2,
+      5.9
+     ],
+     "scale": 1.0,
+     "path": [
+      [
+       0,
+       1.2,
+       -1.2,
+       0,
+       5.9,
+       0,
+       1.0
+      ],
+      [
+       2,
+       1.2,
+       -1.2,
+       0,
+       6.0,
+       0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "prop": "force_shield",
+     "pos": [
+      1.5,
+      1.0,
+      5.35
+     ]
+    },
+    {
+     "prop": "power_machine_zero",
+     "pos": [
+      4.6,
+      -0.2,
+      0.16
+     ],
+     "name": "screen"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "cape:#d7263d"
+    ]
+   },
+   "look": "night_fire"
+  },
+  {
+   "text": "I wasn't a zero.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "place": {
+    "doctor": [
+     8.6,
+     0.0,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "doctor",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "power_machine_zero",
+     "pos": [
+      4.6,
+      1.5,
+      0.16
+     ],
+     "name": "zero",
+     "path": [
+      [
+       0.0,
+       4.6,
+       1.5,
+       -1.5,
+       0.16
+      ],
+      [
+       0.045,
+       4.61125,
+       1.5,
+       0.0,
+       0.16
+      ],
+      [
+       0.09,
+       4.5775,
+       1.5,
+       1.5,
+       0.16
+      ],
+      [
+       0.135,
+       4.63375,
+       1.5,
+       -1.5,
+       0.16
+      ],
+      [
+       0.18,
+       4.555,
+       1.5,
+       0.0,
+       0.16
+      ],
+      [
+       0.22499999999999998,
+       4.65625,
+       1.5,
+       1.5,
+       0.16
+      ],
+      [
+       0.27,
+       4.5325,
+       1.5,
+       -1.5,
+       0.16
+      ],
+      [
+       0.315,
+       4.67875,
+       1.5,
+       0.0,
+       0.16
+      ],
+      [
+       0.36,
+       4.51,
+       1.5,
+       1.5,
+       0.16
+      ],
+      [
+       0.40499999999999997,
+       4.6899999999999995,
+       1.5,
+       -1.5,
+       0.16
+      ],
+      [
+       0.44999999999999996,
+       4.51,
+       1.5,
+       0.0,
+       0.16
+      ],
+      [
+       0.495,
+       4.6899999999999995,
+       1.5,
+       1.5,
+       0.16
+      ],
+      [
+       0.54,
+       4.51,
+       1.5,
+       -1.5,
+       0.16
+      ],
+      [
+       0.585,
+       4.6899999999999995,
+       1.5,
+       0.0,
+       0.16
+      ],
+      [
+       0.63,
+       4.51,
+       1.5,
+       1.5,
+       0.16
+      ],
+      [
+       0.6749999999999999,
+       4.6899999999999995,
+       1.5,
+       -1.5,
+       0.16
+      ],
+      [
+       0.72,
+       4.51,
+       1.5,
+       0.0,
+       0.16
+      ],
+      [
+       0.765,
+       4.6899999999999995,
+       1.5,
+       1.5,
+       0.16
+      ],
+      [
+       0.8099999999999999,
+       4.51,
+       1.5,
+       -1.5,
+       0.16
+      ],
+      [
+       0.855,
+       4.6899999999999995,
+       1.5,
+       0.0,
+       0.16
+      ],
+      [
+       0.8999999999999999,
+       4.51,
+       1.5,
+       1.5,
+       0.16
+      ],
+      [
+       0.945,
+       4.6899999999999995,
+       1.5,
+       -1.5,
+       0.16
+      ],
+      [
+       0.99,
+       4.51,
+       1.5,
+       0.0,
+       0.16
+      ],
+      [
+       1.035,
+       4.6899999999999995,
+       1.5,
+       1.5,
+       0.16
+      ],
+      [
+       1.08,
+       4.51,
+       1.5,
+       -1.5,
+       0.16
+      ],
+      [
+       1.125,
+       4.6899999999999995,
+       1.5,
+       0.0,
+       0.16
+      ],
+      [
+       1.17,
+       4.51,
+       1.5,
+       1.5,
+       0.16
+      ],
+      [
+       1.2149999999999999,
+       4.6899999999999995,
+       1.5,
+       -1.5,
+       0.16
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "dial",
+     "pos": [
+      4.6,
+      1.5,
+      3.3
+     ],
+     "size": [
+      4.0,
+      1,
+      3.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:dial",
+     "size": 0.5,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.5
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch",
+     0.05,
+     0.5
+    ],
+    [
+     "ui_glitch",
+     0.4,
+     0.6
+    ],
+    [
+     "rise",
+     0.3,
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "I was a billion.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#ffc531"
+    ]
+   },
+   "place": {
+    "milo": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 172,
+      "rarm.raise": -4,
+      "larm.swing": 0,
+      "larm.raise": 14,
+      "head.nod": -8
+     },
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w3+0.4",
+     "face": "smug"
+    }
+   ],
+   "props": [
+    {
+     "prop": "power_machine_billion",
+     "pos": [
+      -16,
+      0.5,
+      0.16
+     ],
+     "name": "billion",
+     "path": [
+      [
+       0,
+       -16,
+       0.5,
+       0,
+       0.16,
+       0,
+       0.7
+      ],
+      [
+       0.12,
+       -16,
+       0.5,
+       0,
+       0.16,
+       0,
+       1.12
+      ],
+      [
+       0.24,
+       -16,
+       0.5,
+       0,
+       0.16,
+       0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "prop": "meteor",
+     "pos": [
+      1.2,
+      -1.2,
+      5.9
+     ],
+     "scale": 1.0,
+     "path": [
+      [
+       0,
+       1.2,
+       -1.2,
+       0,
+       5.9,
+       0,
+       1.0
+      ],
+      [
+       2,
+       1.2,
+       -1.2,
+       0,
+       6.3,
+       0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "prop": "force_shield",
+     "pos": [
+      1.5,
+      1.0,
+      5.35
+     ]
+    },
+    {
+     "prop": "power_aura",
+     "pos": [
+      0,
+      1.0,
+      0.1
+     ],
+     "show": "w3+0.3"
+    }
+   ],
+   "frames": [
+    {
+     "name": "digits",
+     "pos": [
+      -16,
+      0.5,
+      1.4
+     ],
+     "size": [
+      8.6,
+      1,
+      7
+     ]
+    },
+    {
+     "name": "hero",
+     "pos": [
+      0.6,
+      1,
+      -0.6
+     ],
+     "size": [
+      8.4,
+      3,
+      9.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:digits",
+     "size": 0.42,
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w3+0.3",
+     "on": "prop:hero",
+     "size": 0.72,
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "punch": "w3+0.4"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_maximize",
+     0,
+     0.8
+    ],
+    [
+     "ding",
+     0.1,
+     0.8
+    ],
+    [
+     "sparkle",
+     "w3",
+     0.8
+    ],
+    [
+     "rise",
+     "w3+0.2",
+     0.7
+    ]
+   ],
+   "fx": [
+    [
+     "sparkle",
+     "w3+0.35",
+     {
+      "pos": [
+       -2.6,
+       0,
+       6.6
+      ],
+      "n": 6,
+      "area": 2.0,
+      "size": 0.6
+     }
+    ]
+   ]
+  },
+  {
+   "text": "So I threw the meteor back into space.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "night_fire",
+   "wear": {
+    "milo": [
+     "cape:#ffc531"
+    ]
+   },
+   "place": {
+    "milo": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 172,
+      "torso.pitch": 10,
+      "head.nod": -14,
+      "larm.raise": 24
+     },
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w2",
+     "pose": {
+      "rarm.swing": 178,
+      "larm.raise": 40,
+      "torso.pitch": -8,
+      "head.nod": -20
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "jump",
+     "at": "w2-0.12",
+     "height": 2.5
+    }
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      1.2,
+      -1.2,
+      5.9
+     ],
+     "scale": 1.0,
+     "path": [
+      [
+       0,
+       1.2,
+       -1.2,
+       0,
+       5.9,
+       0,
+       1.0
+      ],
+      [
+       "w2-0.05",
+       1.2,
+       -1.2,
+       0,
+       5.3,
+       0,
+       1.0
+      ],
+      [
+       "w2+0.12",
+       1.2,
+       -4,
+       0,
+       24,
+       0,
+       1.0
+      ],
+      [
+       "w4+0.3",
+       2,
+       -60,
+       0,
+       62,
+       0,
+       1.0
+      ],
+      [
+       "w7+0.1",
+       -4,
+       -420,
+       0,
+       300,
+       0,
+       1.0
+      ]
+     ],
+     "hide": "w7+0.2"
+    },
+    {
+     "prop": "force_shield",
+     "pos": [
+      1.5,
+      1.0,
+      5.35
+     ],
+     "hide": "w2+0.08"
+    },
+    {
+     "prop": "power_aura",
+     "pos": [
+      0,
+      1.0,
+      0.1
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "sky",
+     "pos": [
+      0,
+      -34,
+      0
+     ],
+     "size": [
+      26,
+      4,
+      44
+     ]
+    },
+    {
+     "name": "throw",
+     "pos": [
+      0.6,
+      0,
+      -3.4
+     ],
+     "size": [
+      10,
+      3,
+      21
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:throw",
+     "size": 0.75,
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "kick": "w2"
+    },
+    {
+     "at": "w4",
+     "on": "prop:sky",
+     "size": 0.8,
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w2",
+     1.0
+    ],
+    [
+     "punch",
+     "w2",
+     0.8
+    ],
+    [
+     "whoosh",
+     "w5",
+     0.6
+    ],
+    [
+     "ding",
+     "w7+0.12",
+     0.9
+    ]
+   ],
+   "fx": [
+    [
+     "dust",
+     "w2",
+     {
+      "pos": [
+       0,
+       1,
+       0.1
+      ],
+      "n": 14,
+      "spread": 6,
+      "size": 0.9
+     }
+    ],
+    [
+     "sparkle",
+     "w7+0.1",
+     {
+      "pos": [
+       -3.2,
+       -330,
+       240
+      ],
+      "n": 1,
+      "size": 26,
+      "hold": 6
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Now I get picked first for everything.",
+   "set": "playground",
+   "life": [
+    0,
+    0
+   ],
+   "look": "day",
+   "wear": {
+    "milo": [
+     "cape:#ffc531"
+    ]
+   },
+   "place": {
+    "milo": [
+     0,
+     1.4,
+     0
+    ],
+    "theo": [
+     -4.0,
+     0.8,
+     -40
+    ],
+    "nora": [
+     4.0,
+     0.8,
+     40
+    ],
+    "kai": [
+     -6.4,
+     -3.4,
+     -30
+    ],
+    "lily": [
+     6.4,
+     -3.4,
+     30
+    ],
+    "tess": [
+     -2.4,
+     -5.4,
+     -8
+    ],
+    "ben": [
+     2.4,
+     -5.4,
+     8
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "fly",
+     "at": 0,
+     "h": 4.6,
+     "dur": 0.5
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "joy"
+    },
+    {
+     "who": "theo",
+     "do": "point",
+     "at": 0.05,
+     "xy": [
+      0,
+      1.4
+     ],
+     "face": "joy"
+    },
+    {
+     "who": "nora",
+     "do": "point",
+     "at": 0.13,
+     "xy": [
+      0,
+      1.4
+     ],
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "point",
+     "at": 0.21000000000000002,
+     "xy": [
+      0,
+      1.4
+     ],
+     "face": "joy"
+    },
+    {
+     "who": "lily",
+     "do": "point",
+     "at": 0.29,
+     "xy": [
+      0,
+      1.4
+     ],
+     "face": "joy"
+    },
+    {
+     "who": "tess",
+     "do": "point",
+     "at": 0.37,
+     "xy": [
+      0,
+      1.4
+     ],
+     "face": "joy"
+    },
+    {
+     "who": "ben",
+     "do": "point",
+     "at": 0.45,
+     "xy": [
+      0,
+      1.4
+     ],
+     "face": "joy"
+    },
+    {
+     "who": "theo",
+     "do": "hop",
+     "at": "w4+0.00"
+    },
+    {
+     "who": "nora",
+     "do": "hop",
+     "at": "w4+0.05"
+    },
+    {
+     "who": "kai",
+     "do": "hop",
+     "at": "w4+0.10"
+    },
+    {
+     "who": "lily",
+     "do": "hop",
+     "at": "w4+0.15"
+    },
+    {
+     "who": "tess",
+     "do": "hop",
+     "at": "w4+0.20"
+    },
+    {
+     "who": "ben",
+     "do": "hop",
+     "at": "w4+0.25"
+    }
+   ],
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "pos": [
+      2.0,
+      3.4,
+      0
+     ],
+     "name": "ball"
+    }
+   ],
+   "frames": [
+    {
+     "name": "team",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      11,
+      4,
+      12
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:team",
+     "size": 0.58,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w5-0.1",
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_confirm",
+     "w4",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "And Jax carries my lunch.",
+   "set": "cafeteria",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "milo": [
+     "cape:#ffc531"
+    ]
+   },
+   "place": {
+    "jax": [
+     -3.0,
+     0.4,
+     -10
+    ],
+    "milo": [
+     2.6,
+     0.0,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": "arms_crossed",
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "fly",
+     "at": 0,
+     "h": 1.0,
+     "dur": 0.2
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward",
+     "face": "sad",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w4",
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "tray",
+     "pos": [
+      -3.2,
+      2.1,
+      3.1
+     ],
+     "name": "lunch",
+     "scale": 1.35
+    }
+   ],
+   "frames": [
+    {
+     "name": "pair",
+     "pos": [
+      -0.3,
+      0.6,
+      0
+     ],
+     "size": [
+      8.2,
+      3,
+      7.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pair",
+     "size": 0.46,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3-0.05",
+     "on": "jax",
+     "size": "close",
+     "az": -4,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w4+0.1",
+     0.4
+    ]
+   ]
+  }
+ ]
+}

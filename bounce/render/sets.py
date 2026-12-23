@@ -119,6 +119,11 @@ LOOKS["cabin"] = dict(         # indoors by the fire at night
     dof=((16.0, 0.0), (10.0, 2.5), (5.5, 5.0)),
     sun=dict(energy=0.0, elev=40.0, az=-30.0, color="#fff1dc", angle=4.0, shadow=False),
     ambient=dict(color="#e0b496", strength=0.55), lights=1.0)
+LOOKS["night_fire"] = dict(LOOKS["night"], bloom=0.5, night=True,        # a bright night: faces readable, far things not lost in the haze
+    haze=dict(color="#231a3a", start=70.0, scale=200.0, max=0.6),
+    sun=dict(energy=3.6, elev=42.0, az=-24.0, color="#ffe3cf", angle=2.0),
+    ambient=dict(color="#8480cc", strength=0.85),
+    night_sky=[(0.0, "#7a3b5e"), (0.08, "#4a2a63"), (0.3, "#241c4e"), (1.0, "#0c0d2b")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -583,7 +588,7 @@ def sky(scene, kind, lk):
     L(py, comb.inputs["Y"])
     dome = comb.outputs[0]
     if kind == "night":
-        col = ramp(z, [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
+        col = ramp(z, lk.get("night_sky") or [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
         # big sparse grey 4-point stars + a few small dots
         rot = nt.nodes.new("ShaderNodeVectorRotate")
         rot.rotation_type = "Z_AXIS"

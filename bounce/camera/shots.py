@@ -528,8 +528,9 @@ def _follow(S, cam, actor, t0, alpha=0.15, lead=None, wz=None, dead=None):
     c += alpha (p - c) per 30 fps frame; z follows at weight wz outside a +-dead zone; lead room in the
     direction of travel (fraction of frame width, saturating at ~2 studs/s)."""
     lead = P["follow_lead"] if lead is None else lead
-    wz = P["follow_z"] if wz is None else wz
-    dead = P["follow_dead"] if dead is None else dead
+    fly = getattr(actor, "soars", False)                # someone flying: keep them in frame up and down as well
+    wz = (1.0 if fly else P["follow_z"]) if wz is None else wz
+    dead = (0.0 if fly else P["follow_dead"]) if dead is None else dead
     k = -math.log(1 - alpha) * 30.0
     cache = {}
     v0 = cam.info["frame"] if hasattr(cam, "info") else None
