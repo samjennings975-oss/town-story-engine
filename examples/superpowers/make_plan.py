@@ -278,6 +278,8 @@ beat("And Jax carries my lunch.", FOOD, wear={Z: ["cape:#ffc531"]}, place={"jax"
      shots=[shot(0, "prop:pair", 0.46, 0), shot("@my-0.05", "jax", "close", -4)], sfx=[["boing", "@lunch+0.1", 0.4]])
 
 plan = dict(cast={Z: "milo", "mom": "mom", "teacher": "teacher", "gran": "grandma", "doctor": "doctor", **{k: k for k in ("jax", "tess", "ben", "kai", "nora", "theo", "zoe", "lily")}}, beats=BEATS)
+for k in (17, 18, 21, 23, 24):     # words lower down: his face or the screen is in the middle
+    BEATS[k]["caption_y"] = 0.8
 if __name__ == "__main__":
     json.dump(plan, open(sys.argv[1] + "/plan.json", "w", encoding="utf8"), indent=1, ensure_ascii=False)
     print(len(BEATS), "beats")

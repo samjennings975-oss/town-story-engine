@@ -120,14 +120,18 @@ def _layout(img, text, style, baseline_px=None, scale=1.0):
 def _render(img, items, color, shadow=True):
     W, H = img.size
     if shadow:
-        sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        # only the strip of the picture around the words: blurring the whole frame is slow
+        pad = int(items[0][3].size * 1.5) + 6 * max(i[5] for i in items) if items else 0
+        top = max(0, int(min(i[2] for i in items)) - pad) if items else 0
+        end = min(H, int(max(i[2] for i in items)) + pad) if items else 1
+        sh = Image.new("RGBA", (W, max(1, end - top)), (0, 0, 0, 0))
         d = ImageDraw.Draw(sh)
         for ln, x, y, font, track, sw in items:
             xs, _ = _advances(font, ln, track)
             for ch, cx in zip(ln, xs):
-                d.text((x + cx + sw * 0.5, y + sw * 1.2), ch, font=font, anchor="ls", fill=(0, 0, 0, 110),
+                d.text((x + cx + sw * 0.5, y - top + sw * 1.2), ch, font=font, anchor="ls", fill=(0, 0, 0, 110),
                        stroke_width=sw, stroke_fill=(0, 0, 0, 110))
-        img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(max(1.0, sw * 1.1))))
+        img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(max(1.0, sw * 1.1))), (0, top))
     d = ImageDraw.Draw(img)
     for pass_ in ("stroke", "fill"):           # all strokes first so neighbouring letters' strokes never cover fills
         for ln, x, y, font, track, sw in items:
@@ -141,10 +145,10 @@ def _render(img, items, color, shadow=True):
 
 
 def _draw_caps(img, live, t, fps):
-    """live: [(t0, t1, text, style)] -> draws title(s) first, then subs under the last title line."""
+    """live: [(t0, t1, text, style[, baseline as a share of the height])] -> draws title(s) first, then subs under the last title line."""
     last_title_base = None
     order = {"title": 0, "big": 1, "voice": 2, "scream": 2, "sub": 3}
-    for t0, t1, text, style in sorted(live, key=lambda c: order.get(c[3], 9)):
+    for t0, t1, text, style, *at in sorted(live, key=lambda c: order.get(c[3], 9)):
         style = style if style in STYLES else "title"
         st = STYLES[style]
         scale = 1.0
@@ -153,7 +157,7 @@ def _draw_caps(img, live, t, fps):
             if k < 3:
                 u = min(1.0, max(0.0, k / 3.0))
                 scale = 0.78 + 0.22 * (1 - (1 - u) ** 2)
-        base = None
+        base = at[0] * img.size[1] if at and at[0] else None
         if style == "sub" and last_title_base is not None:
             base = last_title_base + st["below"] * img.size[1]
         items, lb = _layout(img, text, style, base, scale)

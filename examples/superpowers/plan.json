@@ -3250,7 +3250,8 @@
      0,
      0.8
     ]
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "And the meteor stopped.",
@@ -3477,7 +3478,8 @@
       "frames": 5
      }
     ]
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "The whole town went silent.",
@@ -4031,7 +4033,8 @@
      "cape:#d7263d"
     ]
    },
-   "look": "night_fire"
+   "look": "night_fire",
+   "caption_y": 0.8
   },
   {
    "text": "\"It only showed the last number.\"",
@@ -4462,7 +4465,8 @@
      0.3,
      0.7
     ]
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "I was a billion.",
@@ -4682,7 +4686,8 @@
       "size": 0.6
      }
     ]
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "So I threw the meteor back into space.",

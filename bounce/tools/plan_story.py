@@ -22,6 +22,7 @@ plan.json
      "life": [4, 2],            extras: walkers, idle groups (default from the set; [0, 0] = nobody)
      "bus": "w2",               a school bus passes behind (school_front)
      "sfx": [["sparkle", "w5", 0.5]],
+     "caption_y": 0.8,          optional: captions of this beat lower (0.61 is normal), off a face or a sign
      "look": "hall_night"}      optional look override
   ]
 }
