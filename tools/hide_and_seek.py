@@ -518,7 +518,7 @@ class Film(K.Horror):
         ("hour", "We stopped playing an hour ago.", 0.35),
         ("still", "Something is still counting.", 2.0),
         ("play", "Mia and her little brother Noah were playing hide and seek.", 0.3),
-        ("count", "Noah was counting.", 1.6),
+        ("count", "Noah was counting.", 1.95),
         ("tea", "Then Mum shouted that tea was ready, and they both ran downstairs.", 0.4),
         ("over", "Game over.", 1.7),
         ("bed", "But at bedtime, Mia heard Noah's voice in her wardrobe.", 0.6),
@@ -562,7 +562,7 @@ class Film(K.Horror):
         S, E, at = self.S, self.E, self.at
         self.taps = [S[k] + 0.12 for k in ("n91", "n92", "n93", "n94", "n95", "n98", "n99")] + [S["still"] + 0.3, S["still"] + 1.3]
         self.title = E["still"] + 0.35
-        self.noahs = [E["count"] + d for d in (-0.15, 0.4, 0.95)]                 # 88, 89, 90
+        self.noahs = [E["count"] + d for d in (0.47, 0.92, 1.37)]                 # 88, 89, 90
         self.creak = E["over"] + 0.25                             # the door opens a little, on its own
         self.dusk = E["over"] + 0.85
         self.turn = E["am"] + 0.45                                # Mia understands
@@ -874,7 +874,7 @@ class Film(K.Horror):
                     y = lerp(640, 1560, k)
                     hop = abs(math.sin(n * 13 + d * 9)) * 34 * s
                     a = 40 * math.sin(n * 13 + d * 9)
-                    D.kid(c, 540 + dx * s * 1.6, y - hop, s, who, (62, 120 + a), (62, 120 - a), n, mood="smile", mouth=0.7)
+                    D.kid(c, 540 + dx * s * 1.6, y - hop, s, who, (62, 120 + a), (62, 120 - a) if who == "noah" else (34, 60 - a), n, mood="smile", mouth=0.7)
 
     def left(self, c, u, t):
         """The warm room, empty. Then the light goes, and the door opens on its own."""
