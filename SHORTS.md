@@ -19,7 +19,7 @@ Then run everything with `.venv/bin/python`. It is for Linux and cloud machines.
 | maths and history, bright, with funny people | `tools/starters/maths.py` | `pendulum_video.py`, `archimedes_pi.py`, `newton_leibniz.py` | 1 to 4 min |
 | serious academic maths, no people | `tools/starters/serious.py` | `piston_function.py` | about 7 min for 2 min of video |
 | 2D horror, "In this town" | `tools/starters/horror.py` | `dont_wave_back.py` | about 3 min |
-| PS2 game look, funny or creepy story | `tools/starters/ps2.py` | `invisible_button.py`, `memory_card.py`, `ps2_look.py` | about 2.5 min |
+| PS2 game look, funny or creepy story | `tools/starters/ps2.py` | `invisible_button.py`, `memory_card.py`, `out_of_bounds.py`, `ps2_look.py` | about 2.5 min |
 | satisfying ball videos | `tools/ball_videos.py` (plinko, breakout, rings, sphere), `tools/ball_escape.py` | the note at the top of each | about 40 s |
 | 3D Roblox-style "In this town" | the `make-town-video` skill | `examples/fish_power`, `examples/drawings_alive` | 1.5 h or more: draw it on a computer with a graphics chip |
 
@@ -45,6 +45,7 @@ on every core, check sheets and thumbnails. Before drawing a person, place or ob
 | `dont_wave_back.py` | `kid` (Noah, Mia), `tall_man`, `long_hand` | night street, bedroom, front door, hall, clock, `whisper` |
 | `invisible_button.py` | `body` + `show`: leo, mum, guard, shoppers | shed, garden, bank, town, game shop, kitchen, bedroom, cars, gamepad |
 | `memory_card.py` | `mx` (Max), ellie, ben, bully | park (day, eve, night), school yard, classroom, hall, save point, menus, `dissolve`, `grey` |
+| `out_of_bounds.py` | ellie's unfinished copy (`other`), "blank" face, `wire` (anyone as lines), `part_of` (take an arm off) | `void`, `island`, `home`, dead trees, car with no wheels, drawn door, `unfinished` (half painted), loading `bar`, `fist` with a spoon |
 
 New people and places that could be used again belong in the new video's file as plain functions, like these.
 
