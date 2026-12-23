@@ -120,6 +120,11 @@ def head(g, who, gaze=(0, 0), mood="flat", worry=0.5, low=0.0, open_=1.0, turn=0
     elif mood == "smile":
         g.line(curve([(m - 34, 84), (m - 14, 96), (m + 14, 96), (m + 34, 82)], False), 5.5, INK)
         g.line(curve([(m - 12, 110), (m + 12, 110)], False), 4, L["skin2"])
+    elif mood == "scream":
+        g.shape(curve([(m - 46, 78), (m, 66), (m + 46, 78), (m + 42, 118), (m, 138), (m - 42, 118)]), 0x4A1424, 6,
+                inside=lambda: [g.shape(lines([(m - 60, 60), (m + 60, 60), (m + 50, 84), (m - 50, 84)]), 0xF1F1F6, 4), g.shape(oval(m, 132, 26, 20), 0xC0505A, 0)])
+    elif mood == "oo":                                            # half way through a word
+        g.shape(oval(m, 95, 13, 15), 0x4A1424, 6)
     elif mood == "part":                                          # about to speak
         g.shape(curve([(m - 25, 91), (m - 6, 85), (m + 4, 87), (m + 24, 90), (m + 12, 103), (m - 12, 104)]), 0x5A2030, 5,
                 inside=lambda: g.shape(lines([(m - 20, 80), (m + 20, 80), (m + 17, 91), (m - 17, 91)]), 0xE8E6EE, 0))
