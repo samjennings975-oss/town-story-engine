@@ -419,9 +419,9 @@ class Film(WK.Wide):
         """daylight 0..1, height of the weight 0..1, tonne-lifts of energy left over, weak: how much weaker night is"""
         now, S, E, at = self.now, self.S, self.E, self.at
         day, h, gain = 1.0, 0.0, 0.0
-        day -= ease(now, at("b5", "night") - 1.0, 1.0)
+        day -= ease(now, at("b5", "night") - 1.2, 1.4)
         up = ease(now, at("b5", "lift"), 2.4)
-        day += ease(now, at("b5", "noon") - 0.7, 0.9)
+        day += ease(now, at("b5", "noon") - 0.9, 1.3)
         f = max(0, now - at("b5", "fall") + 0.1) / 0.75
         h = up * (1 - min(1, f * f)) if f > 0 else up
         gain = ease(now, at("b5", "back") - 0.2, 0.8)
@@ -429,14 +429,14 @@ class Film(WK.Wide):
         for i in range(4):
             q = (now - c0) / c - i
             if 0 <= q < 1:
-                day = 1 - ease(q, 0, 0.2) + ease(q, 0.52, 0.2)
+                day = 1 - ease(q, -0.04, 0.34) + ease(q, 0.40, 0.34)
                 f = max(0, q - 0.70) / 0.2
                 h = ease(q, 0.12, 0.4) * (1 - min(1, f * f))
             gain += ease(q, 0.86, 0.14) if q > 0 else 0
         z = S["b7"]                                               # the real world: the same cycle, and nothing left over
         if now > z:
             q = ((now - z) / 3.4) % 1
-            day = 1 - ease(q, 0, 0.15) + ease(q, 0.5, 0.15)
+            day = 1 - ease(q, 0, 0.26) + ease(q, 0.42, 0.26)
             f = max(0, q - 0.66) / 0.17
             h = ease(q, 0.1, 0.38) * (1 - min(1, f * f))
         real = ease(now, at("b7", "Gravity") - 0.3, 0.8)
@@ -453,8 +453,8 @@ class Film(WK.Wide):
         sun, moon = max(0, 2 * day - 1), max(0, 1 - 2 * day)      # one goes down before the other comes up
         ink.c.save()
         ink.c.clipRect(skia.Rect.MakeWH(1180, 846))
-        ink.dot(230, lerp(420, 190, sun), 78, AMB, a * ease(sun, 0.1, 0.8), 1.2)
-        D.ball(ink, 230, lerp(420, 190, moon), 62, 0xC9D3E6, a * ease(moon, 0.1, 0.8), 0.4)
+        ink.dot(230, lerp(420, 190, sun), 78, AMB, a * sun, 0.6)
+        D.ball(ink, 230, lerp(420, 190, moon), 62, 0xC9D3E6, a * moon, 0.4)
         ink.c.restore()
         ink.line([(90, 850), (1130, 850)], GREY, 5, a, 0.2)
         x0, x1, top = 640, 790, 170                               # the tower
@@ -638,13 +638,15 @@ class Film(WK.Wide):
         now, S, E, at = self.now, self.S, self.E, self.at
         a = ease(t, 0, 0.6)
         go = max(0, now - at("d4", "Whatever") + 0.1)             # they are let go
-        wrong = window(now, at("d3", "didn't") - 0.2, S["d4"] - 0.5, 0.4)
+        snap = S["d4"] - 0.6                                      # they fade out, and come back in the middle
+        wrong = ease(now, at("d3", "didn't") - 0.4, 0.4) if now < snap else 0
+        a *= 1 - (1 - ease(abs(now - snap), 0.02, 0.4)) * (0 if now < S["d3"] or now > S["d4"] + 1 else 1)
         w = max(0, now - at("d3", "didn't"))
         slide = 230 * math.sin(1.1 * max(0, now - at("d2", "where") + 0.4)) * (1 - ease(now, S["d3"] - 0.6, 0.6)) if now < S["d3"] + 0.2 else 0
-        run = 26 * w * w * wrong if now < S["d4"] - 0.2 else 0
+        run = 26 * w * w * wrong
         gap = 190 + 15 * go + 24 * max(0, go - 0.8)
         cx, y = MID + slide + run, 420
-        self.grid(ink, 0, 0, 120, 0.8 * a)
+        self.grid(ink, 0, 0, 120, 0.8 * ease(t, 0, 0.6))
         fa = a * (1 - ease(go, 0.2, 1.0))
         self.field(ink, cx - 190, cx + 190, y, fa * (1 - 0.6 * wrong))
         L = 130 + 14 * go
@@ -653,7 +655,7 @@ class Film(WK.Wide):
             col = (ICE, AMB)[s > 0]
             D.ball(ink, x, y, 48, col, a, 0.6)
             ink.text("+", x, y - 2, 76, BG, a)
-            k = ease(now, at("d1", "pushing") - 0.2, 0.5)
+            k = a * ease(now, at("d1", "pushing") - 0.2, 0.5)
             l = L * (1 if s > 0 else 1 - 0.65 * wrong)
             ink.arrow(x + s * 62, y, x + s * (62 + l), y, col, 9, k, 36, 0.8)
         k = ease(now, at("d2", "gap") - 0.4, 0.5) * (1 - ease(now, S["d3"], 0.5))
@@ -661,7 +663,7 @@ class Film(WK.Wide):
             ink.arrow(cx, y + 130, cx + s * 185, y + 130, WHITE, 4, k, 22, 0.3)
         self.big(ink, "gap", cx, y + 180, 64, WHITE, k)
         if wrong > 0.01:
-            q = ease(now, at("d3", "reason") - 0.2, 0.4) * wrong
+            q = a * ease(now, at("d3", "reason") - 0.2, 0.4) * wrong
             ink.line([(cx - 330, y - 190), (cx + 430, y + 190)], ROSE, 12, q, 0.9)
             ink.line([(cx - 330, y + 190), (cx + 430, y - 190)], ROSE, 12, q, 0.9)
         k = ease(now, at("d3", "match") - 0.3, 0.4) * (1 - ease(now, at("d3", "didn't") - 0.3, 0.3))
@@ -1396,19 +1398,24 @@ class Film(WK.Wide):
         self.frame(1.0, False)
         ink, self.now = self.ink, 7.0
         ink.begin()
-        self.zoomgrid(ink, 170, 0.5)
-        for i, (x, y, th, v) in enumerate(DATA["old"][:34]):
-            self.ripple(ink, 950 + x * 1000, y * 1200, th, 40 * v, 52 * v, 24, ROSE, 0.6, 4)
-        x, y = 1430, 540
-        D.ball(ink, x, y, 190, AMB, 1, 1.3)
-        for r, a in ((260, 0.9), (330, 0.5), (400, 0.25)):
-            ink.path(skia.Path.Circle(x, y, r), AMB, 6, a, 0.9)
+        for i in range(12):                                       # squares that get wider, like space
+            x = 1920 * (i / 11) ** 1.8
+            ink.c.drawLine(x, 0, x, H, pen(0x3A66A8, 2.5, 0.45))
+        for y in range(90, H, 180):
+            ink.c.drawLine(0, y, W, y, pen(0x3A66A8, 2.5, 0.3))
+        x = np.linspace(-20, W + 20, 1500)                        # light that stretches and fades
+        k = (x + 20) / (W + 40)
+        ph = 2 * PI * np.cumsum(1 / (34 * 26 ** k)) * (x[1] - x[0])
+        p = np.stack([x, 895 + np.interp(k, (0, 1), (125, 55)) * np.sin(ph)], -1)
+        for i in range(60):
+            q = i / 59
+            ink.line(p[i * 25:i * 25 + 26], mix(AMB, ROSE, q * 1.3), lerp(11, 7, q), lerp(1, 0.75, q), lerp(1.2, 0.5, q))
+        self.bar(ink, 1700, 690, 210, 560, 0.02, ROSE)
+        self.big(ink, "0.1%", 1350, 610, 190, ROSE, glow=0.7)
         ink.end()
-        shade = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(1250, 0)], [skia.Color(5, 8, 16, 240), skia.Color(5, 8, 16, 0)], [0.5, 1])
-        ink.c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Shader=shade))
-        for s, y, size, col in (("Where did", 270, 200, WHITE), ("the energy", 490, 200, WHITE), ("go?", 800, 330, AMB)):
-            ink.c.drawString(s, 80, y, serif(size), pen(BG, 26, 0.85))
-            ink.c.drawString(s, 80, y, serif(size), fill(col))
+        for s, y, size, col in (("Where did", 220, 190, WHITE), ("the energy", 420, 190, WHITE), ("go?", 680, 270, AMB)):
+            ink.c.drawString(s, 90, y, serif(size), pen(BG, 30, 0.9))
+            ink.c.drawString(s, 90, y, serif(size), fill(col))
         ink.s.makeImageSnapshot().save(out, skia.kJPEG, 93)
 
     # ---- sound
