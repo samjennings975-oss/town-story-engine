@@ -301,8 +301,7 @@
       "frames": 8
      }
     ]
-   ],
-   "caption_y": 0.8
+   ]
   },
   {
    "text": "and everyone on Earth disappeared.",
@@ -617,7 +616,8 @@
      "w4+0.24",
      0.7
     ]
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "Everyone except me.",
@@ -711,7 +711,8 @@
      "height": "high",
      "amount": 0.4
     }
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "My mum was waving me off to school.",
@@ -1023,7 +1024,8 @@
       "area": 1.4
      }
     ]
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "The school bus was still running.",
@@ -1859,7 +1861,8 @@
      "w4",
      0.35
     ]
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "I ran to the park. Empty.",
@@ -2254,7 +2257,8 @@
      "world_az": true,
      "height": "chest"
     }
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "and rode my bike through the school.",
@@ -2590,7 +2594,8 @@
      "w6",
      0.5
     ]
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "and talked to Mum's empty chair.",
@@ -3442,7 +3447,8 @@
      "world_az": true,
      "height": "chest"
     }
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "Mum's favourite.",
@@ -4953,7 +4959,8 @@
      "height": "chest",
      "follow": 0.5
     }
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "Up the hill.",
@@ -5747,7 +5754,8 @@
      "w1",
      0.7
     ]
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "But this time, it stopped.",
@@ -6464,7 +6472,8 @@
       "frames": 6
      }
     ]
-   ]
+   ],
+   "caption_y": 0.15
   },
   {
    "text": "and he disappeared.",
@@ -6556,7 +6565,7 @@
      "amount": 0.5
     }
    ],
-   "caption_y": 0.8
+   "caption_y": 0.15
   },
   {
    "text": "That's when I realised.",
@@ -7004,7 +7013,7 @@
      "amount": 0.5
     }
    ],
-   "caption_y": 0.8
+   "caption_y": 0.15
   },
   {
    "text": "I was the one",
@@ -7404,7 +7413,8 @@
      "w3-0.1",
      0.6
     ]
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "The radio went quiet.",
@@ -7668,7 +7678,8 @@
      1.5,
      0.8
     ]
-   ]
+   ],
+   "caption_y": 0.8
   },
   {
    "text": "\"Leo?\"",

@@ -295,8 +295,10 @@ beat("\"Leo?\"", ROOM, look=DAYROOM, place={M: [-2.0, 0.6, 16]}, do=[do(M, "look
 
 NAMES = {L: "red", M: "mom", "teacher": "teacher", **{k: k for k in ("jax", "tess", "ben", "kai", "nora", "zoe")}}
 plan = dict(cast=NAMES, beats=BEATS)
-for k in (0, 17, 32, 35, 41):       # words lower down: the clock, the poster or a face is in the middle
+for k in (1, 2, 5, 8, 12, 15, 17, 19, 24, 27, 38, 40, 41):       # words lower down: a face or a clock is in the middle
     BEATS[k]["caption_y"] = 0.8
+for k in (31, 32, 35):              # words at the top: the poster fills the rest
+    BEATS[k]["caption_y"] = 0.15
 if __name__ == "__main__":
     json.dump(plan, open(sys.argv[1] + "/plan.json", "w", encoding="utf8"), indent=1, ensure_ascii=False)
     print(len(BEATS), "beats")
