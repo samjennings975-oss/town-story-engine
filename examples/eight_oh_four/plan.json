@@ -7291,8 +7291,8 @@
      "do": "pose",
      "at": "w3+0.1",
      "pose": {
-      "rarm.swing": 96,
-      "rarm.twist": 30,
+      "rarm.swing": 86,
+      "rarm.twist": 12,
       "larm.swing": 6,
       "head.nod": 6
      },
@@ -7432,8 +7432,8 @@
      "do": "pose",
      "at": 0.03,
      "pose": {
-      "rarm.swing": 96,
-      "rarm.twist": 30,
+      "rarm.swing": 86,
+      "rarm.twist": 12,
       "larm.swing": 6,
       "head.nod": 6
      },

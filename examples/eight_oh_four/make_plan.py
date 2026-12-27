@@ -276,7 +276,7 @@ beat("who disappeared.", HOME, look="day", place={M: SPOT[M]},
      do=[do(M, "face", 0, face="shock"), do(M, "turn", 0.1, yaw=60), do(M, "run", 0.35, to=[-1.6, 0.6], stop=True), do(M, "turn", "@disappeared+0.7", yaw=0), do(M, "pose", "@disappeared+0.8", pose="hands_on_face", face="cry", keep=True)],
      frames=PAIR, shots=[shot(0, "prop:both", 0.48, 0), shot("@disappeared+0.72", M, "medium", 8)], fx=[["sparkle", 0.02, {"pos": [-2.8, 0.4, 2.6], "n": 5, "area": 1.4}]])
 # 38
-TALK = {"rarm.swing": 96, "rarm.twist": 30, "larm.swing": 6, "head.nod": 6}
+TALK = {"rarm.swing": 86, "rarm.twist": 12, "larm.swing": 6, "head.nod": 6}
 beat("I grabbed the microphone. \"Mum?\"", ROOM, place={L: [0.0, 0.8, 60]},
      do=[do(L, "face", 0, face="shock"), do(L, "run", 0, to=[-2.2, 0.8], stop=True), do(L, "hold", "@microphone-0.1", item="hand_mic"), do(L, "turn", "@microphone", yaw=16), do(L, "pose", "@microphone+0.1", pose=TALK, face="teary", keep=True), do(L, "face", "@mum", face="talk"), do(L, "face", "@mum+0.5", face="teary"), do(L, "face", "@microphone", face="teary")],
      props=studio(mic=False) + [prop("desk_mic", MIC, name="microphone", yaw=-60, scale=1.25, hide="@microphone-0.1")],
