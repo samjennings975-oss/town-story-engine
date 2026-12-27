@@ -591,10 +591,10 @@ class Film(K.Serious):
         """Seconds of video -> time in the crash, for the later pieces: melting, throwing out, falling back."""
         t0 = crash()[4]
         a, b = self.S["melt"], self.S["escape"]
-        if now < b:
+        if now < self.S["under"]:
             return lerp(t0 + 1.0, t0 + 4.2, (now - a) / (b - a))
         a, b = self.S["wins"] - 0.2, self.S["film"]
-        return lerp(t0 + 4.2, crash()[2][-1] - 0.1, min(1, (now - a) / (b - a)) ** 1.25)
+        return lerp(t0 + 4.2, crash()[2][-1] - 0.1, min(1, max(0, (now - a) / (b - a))) ** 1.25)
 
     def stamp(self, ink, tm, a=1.0):
         m = max(0, (tm - crash()[4]) * crash()[5] * 60)
