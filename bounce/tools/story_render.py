@@ -108,6 +108,16 @@ cp = os.path.join(clip, "captions.json")       # a dub (tools/dub.py): staging k
 if os.path.exists(cp):                         # show the spoken language
     c = json.load(open(cp, encoding="utf8"))
     words, times = c["words"], c["times"]
+plan_path = os.path.join(clip, "plan.json")     # "caption_y" on a beat moves its captions off a face or a sign
+beats = json.load(open(plan_path, encoding="utf8"))["beats"] if os.path.exists(plan_path) else []
+
+
+def caption_y(t):
+    for (_n, a, b, *_), beat in zip(story.SEGMENTS, beats):
+        if a <= t < b:
+            return beat.get("caption_y")
+
+
 caps = []
 for k, w in enumerate(words):
     t0 = times[k][0]
@@ -115,7 +125,7 @@ for k, w in enumerate(words):
     t1 = min(nxt, times[k][1] + 0.6)               # a word goes away in a long silence (action, or the ending)
     text = w.strip('".,!?;:¿¡…').lower()
     if text:
-        caps.append([t0, t1, text, "word"])
+        caps.append([t0, t1, text, "word", caption_y(t0)])
 data = dict(fps=FPS, captions=caps, effects=[])
 post.captions(fdir, data)
 

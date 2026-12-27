@@ -22,6 +22,7 @@ plan.json
      "life": [4, 2],            extras: walkers, idle groups (default from the set; [0, 0] = nobody)
      "bus": "w2",               a school bus passes behind (school_front)
      "sfx": [["sparkle", "w5", 0.5]],
+     "caption_y": 0.8,          optional: captions of this beat lower (0.61 is normal), off a face or a sign
      "look": "hall_night"}      optional look override
   ]
 }
@@ -32,6 +33,8 @@ drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (ou
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
 lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
+skate (path, until, style pro|wobbly), laugh (until), props "with": actor + "offset", beat "fx", soar (path [[time, x, y, z]], style super|stand|push|tumble, yaw). Beat "wear": {"man": ["scarf", "skates"]} (also plan-wide),
+"lying": {"man": [x, y, yaw]} opens on the back, "turkeys" with style "donkey" take "acts" (moves/donkey_moves.py).
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
 """
@@ -50,11 +53,13 @@ import jump as J  # noqa: E402
 import fall as FL  # noqa: E402
 import sit as SI  # noqa: E402
 import act as A  # noqa: E402
+import shot_check  # noqa: E402
 import shots as C  # noqa: E402
 import crowd  # noqa: E402
 import setinfo  # noqa: E402
 import propinfo  # noqa: E402
 import use as U  # noqa: E402
+import donkey_moves as DK  # noqa: E402
 
 F = anim.F30
 FPS = 24
@@ -252,6 +257,15 @@ def add_turkeys(S, b, at, actors):
             vis.append([show, True])
         if "hide" in tk:
             vis.append([at(tk["hide"]), False])
+        if str(tk.get("style", "")).startswith("donkey"):         # its own acting: moves/donkey_moves.py
+            acts = [[at(c[0])] + list(c[1:]) for c in tk.get("acts", [])]
+            keys, joints = DK.track((x, y, yaw), acts, [(at(p), at(q)) for p, q in tk.get("talk", [])], S.duration, FPS)
+            sc = tk.get("scale", 0.9)
+            S.props.append(dict(kind="turkey", pos=(x, y, 0.0), yaw=yaw, scale=sc, path=keys, vis=vis, style=tk["style"], joints=joints))
+            donkey_sounds(S, acts, keys)
+            actors[tk["id"]] = DK.stand_in(S, tk["id"], keys, sc)     # shots can say "on": "<id>"
+            out[tk["id"]] = (x, y)
+            continue
         legs = [(at(w[0]), w[1], w[2]) for w in tk.get("walk", [])]
         keys = _turkey_keys((0.0, x, y, yaw), legs, [at(p) for p in tk.get("pecks", [])], S.duration,
                             speed=tk.get("speed", 5.5), z0=tk.get("z", 0.0))
@@ -295,6 +309,181 @@ def add_turkeys(S, b, at, actors):
                             talk=[(at(a), at(z)) for a, z in tk.get("talk", [])]))
         out[tk["id"]] = (x, y)
     return out
+
+
+def donkey_sounds(S, acts, keys):
+    """Hooves, the belly flop and flying snow for the donkey's cues."""
+    def where(t):
+        k = min(len(keys) - 1, max(0, int(round(t * FPS))))
+        return keys[k][1], keys[k][2]
+    for c in acts:
+        t, w = c[0], c[1]
+        x, y = where(t)
+        surf = "step_" + setinfo.surface(S.set, x, y)
+        if w in ("walk", "run", "plod"):
+            v = c[4] if len(c) > 4 else dict(walk=5.0, run=13.0, plod=2.6)[w]
+            T, gap = math.hypot(c[2] - x, c[3] - y) / v, dict(walk=1.7, run=2.0, plod=1.3)[w] / v
+            q = 0.05
+            while q < T and t + q < S.duration:
+                S.effect(t + q, "sfx", name=surf, gain=0.3 if w == "run" else 0.2)
+                if w == "run":
+                    S.effect(t + q, "dust", pos=(*where(t + q), 0.0), n=4, spread=1.4, size=0.45)
+                q += gap
+        elif w == "slip":
+            for j in range(int(c[2] / 0.13)):
+                S.effect(t + j * 0.13, "sfx", name="step_tile", gain=0.35)
+        elif w == "splat" and t > 0.05:
+            S.effect(t + 0.12, "sfx", name="bodyfall", gain=1.0)
+            S.effect(t + 0.12, "sfx", name="thud", gain=0.8)
+            S.effect(t + 0.12, "dust", pos=(x, y, 0.0), n=10, spread=3.4)
+            S.effect(t + 0.12, "impact", pos=(x, y, 0.05), style="ground", radius=2.6)
+        elif w == "shake":
+            for j in range(int(c[2] / 0.12)):
+                S.effect(t + j * 0.12, "sfx", name="cloth", gain=0.45)
+                S.effect(t + j * 0.12, "dust", pos=(x, y, 2.6), n=6, spread=3.4, size=0.42)
+        elif w in ("stomp", "hop"):
+            S.effect(t + 0.3, "sfx", name=surf, gain=0.8)
+
+
+# ------------------------------------------------------------------ skating
+
+def _spline(pts, n=24):
+    """Catmull-Rom through pts -> dense [(x, y)]."""
+    q = [pts[0]] + list(pts) + [pts[-1]]
+    out = []
+    for a, b, c, d in zip(q, q[1:], q[2:], q[3:]):
+        for k in range(n):
+            u = k / n
+            out.append(tuple(0.5 * (2 * b[i] + (c[i] - a[i]) * u + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * u * u
+                                    + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * u ** 3) for i in (0, 1)))
+    return out + [tuple(pts[-1])]
+
+
+def skate(S, a, t0, t1, pts, style="pro", ease_in=False, ease_out=False, trail=True):
+    """Glide along a smooth curve through pts (the first is where they stand). "pro": long pushes, leaning into the
+    turns, arms easy. "wobbly": stiff, arms windmilling."""
+    P_ = _spline([(a.value("root.x", t0), a.value("root.y", t0))] + [tuple(p) for p in pts])
+    cum = [0.0]
+    for (x0, y0), (x1, y1) in zip(P_, P_[1:]):
+        cum.append(cum[-1] + math.hypot(x1 - x0, y1 - y0))
+
+    def pos(t):
+        u = min(1.0, max(0.0, (t - t0) / (t1 - t0)))
+        if ease_in and ease_out:
+            u = u * u * (3 - 2 * u)
+        elif ease_in:
+            u = u ** 1.6
+        elif ease_out:
+            u = 1 - (1 - u) ** 1.7
+        s = u * cum[-1]
+        k = 0
+        while k < len(cum) - 2 and cum[k + 1] < s:
+            k += 1
+        f = (s - cum[k]) / max(1e-6, cum[k + 1] - cum[k])
+        return tuple(P_[k][i] + (P_[k + 1][i] - P_[k][i]) * f for i in (0, 1))
+
+    def heading(t):
+        (x0, y0), (x1, y1) = pos(max(t0, t - 0.06)), pos(min(t1, t + 0.06))
+        return math.degrees(math.atan2(-(x1 - x0), y1 - y0)) if math.hypot(x1 - x0, y1 - y0) > 1e-3 else None
+    if t0 > 0.02:                                    # stay put until the first push
+        a.hold(max(0.0, t0 - 0.01), ["root.x", "root.y", "root.yaw"])
+    yaw, n = a.value("root.yaw", t0), int((t1 - t0) * FPS)
+    yaws, marks = [], []
+    for i in range(n + 1):
+        t = t0 + i / FPS
+        h = heading(t)
+        if h is not None:
+            yaw += (h - yaw + 180) % 360 - 180
+        x, y = pos(t)
+        yaws.append(yaw)
+        a.key(t, {"root.x": x, "root.y": y, "root.yaw": yaw}, "linear")
+        if i % 3 == 0:
+            marks.append((t, x, y))
+    pro = style == "pro"
+
+    @a.layer
+    def fn(actor, t):
+        if t < t0 or t > t1 + 0.4:
+            return {}
+        k = min(1.0, (t - t0) / 0.3 if t0 > 0.05 else 1.0, max(0.0, (t1 + 0.4 - t) / 0.4))
+        i = min(n, max(0, int((t - t0) * FPS)))
+        turn = (yaws[min(n, i + 3)] - yaws[max(0, i - 3)]) / max(1, min(n, i + 3) - max(0, i - 3)) * FPS    # deg/s
+        q = t - t0
+        if pro:
+            s = math.sin(2 * math.pi * q / 1.5)
+            l, r = max(0.0, s), max(0.0, -s)
+            return {"torso.pitch": 13 * k, "head.nod": -9 * k, "torso.roll": max(-20, min(20, -0.2 * turn)) * k,
+                    "lleg.swing": (12 - 40 * l) * k, "rleg.swing": (12 - 40 * r) * k, "lleg.raise": 15 * l * k, "rleg.raise": 15 * r * k,
+                    "larm.swing": (-18 + 34 * r - 10 * l) * k, "rarm.swing": (-18 + 34 * l - 10 * r) * k,
+                    "larm.raise": 24 * k, "rarm.raise": 24 * k}
+        s, c = math.sin(2 * math.pi * 1.9 * q), math.cos(2 * math.pi * 1.4 * q)
+        return {"torso.pitch": (4 + 9 * c) * k, "torso.roll": 8 * s * k, "larm.raise": (74 + 26 * s) * k, "rarm.raise": (74 - 26 * s) * k,
+                "larm.swing": 22 * c * k, "rarm.swing": -22 * c * k, "lleg.swing": 14 * s * k, "rleg.swing": -14 * s * k,
+                "lleg.raise": 7 * k, "rleg.raise": 7 * k}
+    if trail:
+        S.props.append(dict(kind="trail", pts=[[round(v, 3) for v in m] for m in marks]))
+    q = t0 + 0.05
+    while q < t1:
+        S.effect(q, "sfx", name="whoosh", gain=0.12)
+        q += 0.75
+
+
+def soar(S, a, keys, style="super", yaw=None):
+    """Free flight through keys [(t, x, y, z)], z = height of the lowest point of the body. Styles: "super" (arms out in
+    front, the body along the way it flies), "stand" (upright), "push" (upright, both hands pressed up overhead),
+    "tumble" (falling out of control). Holds the last key; before the first one nothing changes."""
+    t0, n = keys[0][0], 0
+    ts = [k[0] for k in keys]
+
+    def pos(t):
+        if t <= ts[0]:
+            return keys[0][1:4]
+        for p, q in zip(keys, keys[1:]):
+            if t <= q[0]:
+                u = (t - p[0]) / max(1e-6, q[0] - p[0])
+                return tuple(p[i] + (q[i] - p[i]) * u for i in (1, 2, 3))
+        return keys[-1][1:4]
+    a.soars = True                                    # cameras follow the height too (camera/shots.py)
+    chans = ["root.x", "root.y", "root.z", "root.yaw", "torso.pitch", "torso.roll"]
+    if t0 > 0.02:
+        a.hold(max(0.0, t0 - 0.01), chans)
+    a.nospring(chans, t0, 1e9)
+    yw = a.value("root.yaw", t0) if yaw is None else yaw
+    n = int(round((ts[-1] - t0) * FPS))
+    pitch = 0.0
+    for i in range(n + 1):
+        t = t0 + i / FPS
+        x, y, z = pos(t)
+        (xa, ya, za), (xb, yb, zb) = pos(t - 0.09), pos(t + 0.09)
+        h, v = math.hypot(xb - xa, yb - ya), zb - za
+        if style == "super":
+            if h > 0.02 and yaw is None:
+                yw += (math.degrees(math.atan2(-(xb - xa), yb - ya)) - yw + 180) % 360 - 180
+            pitch = max(4.0, min(120.0, 82.0 - 0.9 * math.degrees(math.atan2(v, h)))) if h + abs(v) > 0.02 else pitch
+        elif style == "tumble":
+            pitch = -420.0 * (t - t0)
+        a.key(t, {"root.x": x, "root.y": y, "root.z": z, "root.yaw": yw, "torso.pitch": pitch}, "linear")
+        if style == "super":
+            a.key(t, {"head.nod": -min(80.0, pitch * 0.95)}, "linear")
+    if style == "super":
+        a.move(t0, 0.12, {"arms.swing": (172, 172), "arms.raise": (-4, -4), "lleg.swing": -4, "rleg.swing": 6})
+    elif style == "push":
+        a.move(t0, 0.12, {"arms.swing": (168, 168), "arms.raise": (-8, -8), "head.nod": -14, "lleg.swing": -12, "rleg.swing": 14})
+    elif style == "tumble":
+        a.move(t0, 0.12, {"arms.swing": (60, 120), "arms.raise": (60, 60), "lleg.swing": 35, "rleg.swing": -30})
+    S.effect(t0, "sfx", name="whoosh", gain=0.5)
+
+
+def laugh(S, a, t0, t1, big=1.0):
+    """Shaking with laughter, standing or lying down."""
+    @a.layer
+    def fn(actor, t):
+        if t < t0 or t > t1:
+            return {}
+        k = min(1.0, (t - t0) / 0.2, (t1 - t) / 0.2) * big
+        h = abs(math.sin(2 * math.pi * 2.3 * (t - t0)))
+        return {"root.z": 0.13 * k * h, "torso.pitch": -5 * k * h, "head.nod": -14 * k * h, "lleg.swing": 9 * k * h, "rleg.swing": 14 * k * (1 - h),
+                "larm.swing": 12 * k * h, "rarm.swing": 12 * k * h}
 
 
 # ------------------------------------------------------------------ follower crowds
@@ -493,6 +682,9 @@ def build_beat(plan, i):
     at = lambda v: _at(b, v, T0)  # noqa: E731
     dur = S.duration
     busy, falls, walkers, reactions = set(), [], [], []
+    for name, xyyaw in (b.get("lying") or {}).items():   # "lying": {"man": [x, y, yaw]}: opens flat on the back
+        U.lie(actors[name], -1.0, xyyaw[0], xyyaw[1], 0.0, xyyaw[2])
+        busy.add(name)
     for d in b.get("do", []):
         verb = d["do"]
         t = at(d.get("at", 0.0))
@@ -641,6 +833,12 @@ def build_beat(plan, i):
                 done = U.hold_ropes(a, done)
             SI.sit_idle(a, done, at(d["until"]) if "until" in d else dur)
             reactions.append((t, a))
+        elif verb == "skate":                        # {"path": [[x, y], ...], "until", "style": "pro" | "wobbly"}
+            skate(S, a, t, at(d["until"]) if "until" in d else dur + 0.1, d["path"], d.get("style", "pro"), d.get("ease_in", False),
+                  d.get("ease_out", False), d.get("trail", True))
+            walkers.append((t, a))
+        elif verb == "laugh":
+            laugh(S, a, t, at(d["until"]) if "until" in d else dur, d.get("big", 1.0))
         elif verb == "stand":
             SI.stand_up(a, t, face=d.get("face"))
         elif verb in ("lie", "sleep"):              # {"x", "y", "z" (bed top 2.5), "yaw"} or {"on": "bed"}
@@ -757,6 +955,13 @@ def build_beat(plan, i):
         elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
             fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
             S.effect(t, "sfx", name="whoosh", gain=0.5)
+        elif verb == "soar":                         # {"path": [["w0", x, y, z], ...], "style": super|stand|push|tumble, "yaw"}
+            soar(S, a, [(at(k[0]),) + tuple(k[1:4]) for k in d["path"]], d.get("style", "super"), d.get("yaw"))
+            if "splat" in d:                         # lands on the belly at this moment
+                q = at(d["splat"])
+                a.face(q, d.get("face", "pain"))
+                S.effect(q, "sfx", name="thud", gain=0.9)
+                S.effect(q, "dust", pos=(a.value("root.x", q), a.value("root.y", q), 0.1), n=9, spread=2.6)
         elif verb == "land":
             fly_to(a, t, 0.0, d.get("dur", 0.45))
         elif verb == "erase":                        # {"part": "Left Arm"}: the end of that limb is rubbed out
@@ -799,6 +1004,10 @@ def build_beat(plan, i):
         tr = t_ + d.get("hold", 1.6)
         if tr < nxt - 0.3 and tr < dur - 0.4:
             A.pose(actors[d["who"]], tr, "neutral")
+    S.worn = {k_: v_ for k_, v_ in {**plan.p.get("wear", {}), **b.get("wear", {})}.items() if k_ in actors}
+    for k_, v_ in S.worn.items():                    # skate blades lift their wearer off the ice
+        if "skates" in v_:
+            actors[k_].layer(lambda a_, t_: {"root.z": 0.31 * max(0.0, math.cos(math.radians(a_._raw("torso.pitch", t_))))})
     add_turkeys(S, b, at, actors)
     add_followers(S, b, at, actors, cast, i)
     for (na, nb, c0, c1) in b.get("contacts", []):  # intended touching: [["kai", "red", "w8", "w12"]] (holding hands)
@@ -840,6 +1049,10 @@ def build_beat(plan, i):
                 for k_ in range(len(lp["path"])):    # pad z with the prop's own height so 4-value keys keep it
                     if len(lp["path"][k_]) == 4:
                         lp["path"][k_] = lp["path"][k_] + (pz,)
+            if pr.get("with"):          # goes along with an actor: "with": "doc", "offset": [dx, dy(, dz)]
+                o, off = actors[pr["with"]], list(pr.get("offset", [0, 0])) + [0.0]
+                lp["path"] = [(k / FPS, o.value("root.x", k / FPS) + off[0], o.value("root.y", k / FPS) + off[1], pr.get("yaw", 0), pz + off[2])
+                              for k in range(int(dur * FPS) + 1)]
             if pr.get("show") is not None or pr.get("hide") is not None:      # {"show": "w3", "hide": "w9"}
                 sh = at(pr["show"]) if pr.get("show") is not None else 0.0
                 lp["vis"] = [[0.0, sh <= 0.0]] + ([[sh, True]] if sh > 0 else [])
@@ -866,12 +1079,16 @@ def build_beat(plan, i):
             crowd.groups(S, 0.0, dur, n=life[1], seed=61 + i, avoid=avoid)
     if b.get("bus") is not None:
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
+    for kind, tt, kw in b.get("fx", []):             # "fx": [["impact" | "dust" | "sparkle" | "flash", "w3", {"pos": [x, y, z], ...}]]
+        S.effect(at(tt), kind, **kw)
     for name, tt, g in b.get("sfx", []):
         S.effect(at(tt), "sfx", name=name, gain=g)
     # shots
     group = list(actors.values())
     if b.get("shots"):
         for sh in b["shots"]:
+            t = at(sh.get("at", 0.0))
+            t = 0.0 if t < 0.06 else t
             on = sh.get("on")
             if isinstance(on, dict):                 # frame a spot (e.g. a turkey): invisible stand-in actor there
                 px = S.actor("_spot%d" % len(S.actors), avatar="red", x=on["x"], y=on["y"], yaw=on.get("yaw", 0))
@@ -888,12 +1105,11 @@ def build_beat(plan, i):
                         pn = n[5:].lower()
                         for pr in S.props:
                             if pn in ((pr.get("name") or "").lower(), (pr.get("prop") or "").lower()):
-                                return dict(pos=pr["pos"], size=pr["size"], yaw=pr.get("yaw", 0))
+                                px_, py_, pz_, yw_ = shot_check._prop_at(pr, t)      # where a moving prop is at the cut
+                                return dict(pos=(px_, py_, pz_), size=pr["size"], yaw=yw_)
                         raise ValueError("beat %d: shot on unknown prop %r" % (i, n))
                     return actors[n]
                 subj = [_res(n) for n in on] if isinstance(on, list) else (_res(on) if on else group)
-            t = at(sh.get("at", 0.0))
-            t = 0.0 if t < 0.06 else t
             subj_list = subj if isinstance(subj, list) else [subj]
             others = [x for x in actors.values() if x not in subj_list]
             c = None

@@ -21,7 +21,7 @@ Then run everything with `.venv/bin/python`. It is for Linux and cloud machines.
 | 2D horror, "In this town" | `tools/starters/horror.py` | `dont_wave_back.py` | about 3 min |
 | PS2 game look, funny or creepy story | `tools/starters/ps2.py` | `invisible_button.py`, `memory_card.py`, `ps2_look.py` | about 2.5 min |
 | satisfying ball videos | `tools/ball_videos.py` (plinko, breakout, rings, sphere), `tools/ball_escape.py` | the note at the top of each | about 40 s |
-| 3D Roblox-style "In this town" | the `make-town-video` skill | `examples/fish_power`, `examples/drawings_alive` | 1.5 h or more: draw it on a computer with a graphics chip |
+| 3D Roblox-style "In this town" | the `make-town-video` skill | `examples/fish_power`, `examples/drawings_alive`, `examples/donkey_ice` (a donkey who acts and talks, a frozen lake, a snowy village, skating) | 1.5 h or more: draw it on a computer with a graphics chip |
 
 ## Make a 2D Short
 

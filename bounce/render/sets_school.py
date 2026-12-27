@@ -608,7 +608,7 @@ def school_front(rng, lk):
     # entrance: pillars, canopy, glass doors, steps
     B.box((0, Y0 + 0.2, 4.8), (11.0, 0.4, 9.6), frame)
     for k in (-1, 1):
-        B.box((k * 2.4, Y0 + 0.3, 4.3), (4.4, 0.2, 8.6), glass)
+        B.box((k * 2.4, Y0 + 0.4, 4.3), (4.4, 0.2, 8.6), glass)
         B.box((k * 6.6, Y0 + 5.0, 5.5), (1.2, 1.2, 11.0), trim)
     B.box((0, Y0 + 3.0, 11.2), (16.0, 7.0, 0.8), trim)
     for k in range(3):

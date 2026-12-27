@@ -171,6 +171,17 @@ for aname, items in (data.get("held") or {}).items():
     for kind, t0, t1 in items:
         HELD.setdefault(aname, []).append((_hand_item(kind, arm), t0, t1))
 
+# things worn all through the beat (plan "wear": {"man": ["scarf:#c0392b", "boots"]}), hung on the body part they belong to
+for aname, items in (data.get("worn") or {}).items():
+    import proplib
+    for it in items:
+        kind, _, arg = it.partition(":")
+        for part, root in proplib.wear(kind, arg, rigs[aname]["parts"]):
+            root.parent = rigs[aname]["parts"][part]
+            for o in [root] + list(root.children_recursive):
+                if o.name not in rigs[aname]["collection"].objects:
+                    rigs[aname]["collection"].objects.link(o)
+
 # rubbed-out limbs (plan verb "erase"): a copy of the arm that stops short, swapped in at its time
 ERASED = {}
 for aname, cuts in (data.get("erased") or {}).items():
@@ -388,7 +399,7 @@ def _make_hole(aname):
     HOLES[aname] = (root, objs)
 
 
-for aname in rigs:
+for aname in data.get("sunk", list(rigs)):           # only people who really sink: lying down is not a pit
     if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.2 for fr in frames):
         _make_hole(aname)
 
@@ -657,5 +668,12 @@ os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
 print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
-bpy.ops.render.render(animation=True)
+STILLS = opt("--stills", None)                       # "--stills 3,40,77": only these frames (bounce/tools/stills.py)
+if STILLS:
+    for f_ in (int(v) for v in STILLS.split(",")):
+        scene.frame_set(f_)
+        scene.render.filepath = os.path.join(outdir, "%04d" % f_)
+        bpy.ops.render.render(write_still=True)
+else:
+    bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)

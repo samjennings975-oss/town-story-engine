@@ -866,6 +866,260 @@ def giant_eraser(k):                                 # rubbing face at z = 0
     _fist(k, 0, 10.0)
 
 
+# ------------------------------------------------------------------ winter (the donkey and the ice)
+
+def _boot(k, blade=False, z=0.0):
+    """A big brown boot round an R6 leg end; sole at z. With a blade it stands 0.35 higher."""
+    k.box((1.14, 1.16, 0.95), (0, 0, z + 0.62), "#7a4526", bevel=0.12, rough=0.6)
+    k.box((1.16, 0.75, 0.5), (0, 0.72, z + 0.38), "#7a4526", bevel=0.16, rough=0.6)
+    k.box((1.24, 1.98, 0.18), (0, 0.27, z + 0.09), "#3b2417", bevel=0.05)
+    k.box((1.24, 1.26, 0.24), (0, 0, z + 1.12), "#ead9bd", bevel=0.1, rough=0.95)
+    for i in range(3):
+        k.box((0.7, 0.1, 0.09), (0, 0.6 + 0.02 * i, z + 0.98 - i * 0.17), "#f3d36b", bevel=0.02)
+    if blade:
+        k.box((0.12, 2.3, 0.22), (0, 0.3, z - 0.2), "#dfe8f2", rough=0.15, bevel=0.02)
+        k.box((0.14, 0.4, 0.34), (0, 1.5, z - 0.08), "#dfe8f2", rot=(38, 0, 0), rough=0.15, bevel=0.02)
+        for y in (-0.35, 0.85):
+            k.box((0.3, 0.26, 0.3), (0, y, z - 0.08), "#8b95a3", rough=0.3, bevel=0.03)
+
+
+def wear(kind, arg, parts):
+    """-> [(body part, root)]: "scarf[:#colour]", "boots", "skates", "hat[:#colour]" on an R6 body (part-centred space)."""
+    out = []
+    if kind in ("boots", "skates"):
+        for part in ("Left Leg", "Right Leg"):
+            k = Kit("wear_" + kind)
+            _boot(k, kind == "skates", -1.03)
+            out.append((part, k.root))
+    elif kind == "scarf":
+        c, k = arg or "#d7263d", Kit("wear_scarf")
+        k.box((1.66, 1.42, 0.42), (0, 0.02, 1.02), c, bevel=0.16, rough=0.95)
+        k.box((0.46, 0.2, 1.35), (0.42, 0.62, 0.35), c, rot=(-3, 5, 0), bevel=0.07, rough=0.95)
+        k.box((0.47, 0.22, 0.16), (0.36, 0.64, -0.05), "#ffffff", rot=(-3, 5, 0), bevel=0.03, rough=0.95)
+        out.append(("Torso", k.root))
+    elif kind == "hat":
+        c, k = arg or "#2f6fb0", Kit("wear_hat")
+        k.cyl(0.86, 0.6, (0, -0.05, 0.78), c, r2=0.6, sides=18, bevel=0.12, rough=0.95)
+        k.cyl(0.92, 0.32, (0, -0.05, 0.5), "#ffffff", sides=18, bevel=0.1, rough=0.95)
+        k.sphere(0.27, (0, -0.05, 1.22), "#ffffff", rough=0.95)
+        out.append(("Head", k.root))
+    elif kind == "cape":
+        c, k = arg or "#d7263d", Kit("wear_cape")
+        k.box((2.1, 0.34, 0.34), (0, -0.52, 0.94), c, bevel=0.1, rough=0.9)
+        k.box((2.0, 0.14, 1.7), (0, -0.82, 0.12), c, rot=(-14, 0, 0), bevel=0.05, rough=0.9)
+        k.box((2.35, 0.14, 1.7), (0, -1.42, -1.38), c, rot=(-28, 0, 0), bevel=0.05, rough=0.9)
+        for x in (-0.72, 0.72):
+            k.box((0.34, 1.3, 0.2), (x, 0, 1.03), c, bevel=0.06, rough=0.9)
+        out.append(("Torso", k.root))
+    else:
+        raise ValueError("unknown thing to wear %r" % kind)
+    return out
+
+
+def boot(k):
+    _boot(k)
+
+
+def boot_skate(k):
+    _boot(k, True, 0.33)
+
+
+def skate_blade(k):
+    k.box((0.14, 2.3, 0.3), (0, 0, 0.17), "#dfe8f2", rough=0.15, bevel=0.02)
+    k.box((0.14, 0.45, 0.4), (0, 1.2, 0.33), "#dfe8f2", rot=(38, 0, 0), rough=0.15, bevel=0.02)
+    for y in (-0.6, 0.6):
+        k.box((0.34, 0.3, 0.3), (0, y, 0.45), "#a2572c", bevel=0.03)
+
+
+def hammer(k):
+    k.cyl(0.1, 1.9, (0, 0, 0.95), "#a8703f", sides=10)
+    k.box((0.42, 1.05, 0.42), (0, 0.1, 1.95), "#8b95a3", rough=0.3, bevel=0.06)
+
+
+def workbench(k):
+    k.box((4.6, 2.0, 0.3), (0, 0, 2.25), "#a8703f", bevel=0.05)
+    for x in (-2.0, 2.0):
+        for y in (-0.75, 0.75):
+            k.box((0.3, 0.3, 2.1), (x, y, 1.05), "#5b3a26", bevel=0.04)
+    k.box((4.0, 0.2, 0.5), (0, 0.75, 1.8), "#5b3a26", bevel=0.03)
+
+
+def danger_sign(k):
+    k.box((0.36, 0.3, 4.6), (0, -0.1, 2.3), "#7a4f2e", bevel=0.05)
+    k.box((4.4, 0.28, 2.5), (0, 0.12, 3.9), "#f2c230", bevel=0.08)
+    k.box((4.7, 0.2, 2.8), (0, 0.06, 3.9), "#3b2417", bevel=0.08)
+    for body, z, sz in (("DANGER!", 4.35, 0.95), ("ICE", 3.3, 0.95)):
+        t = S_text(body, (0, 0.3, z), sz, "#b3201f")
+        t.parent = k.root
+    k.box((4.6, 0.6, 0.24), (0, 0.06, 5.36), "#ffffff", bevel=0.1)
+
+
+def ice_crack(k):                                    # a star of cracks where someone landed; lies flat on the ice
+    rng = random.Random(5)
+    for i in range(9):
+        a = i * 40 + rng.uniform(-14, 14)
+        x = y = 0.0
+        for j in range(rng.choice((2, 3, 4))):
+            L = rng.uniform(0.6, 1.2)
+            dx, dy = math.cos(math.radians(a)) * L, math.sin(math.radians(a)) * L
+            k.box((L + 0.06, 0.13 - 0.025 * j, 0.02), (x + dx / 2, y + dy / 2, 0.02), "#f4fbff", rot=(0, 0, a), bevel=0.0)
+            x, y, a = x + dx, y + dy, a + rng.uniform(-38, 38)
+
+
+# ------------------------------------------------------------------ superpowers
+
+def _glow(k, ob, color, strength, alpha=1.0):
+    """Give a part a pure glowing material that night haze does not dim."""
+    ob.data.materials.clear()
+    ob.data.materials.append(S.emit_mat("glow_%s_%s" % (color.strip("#"), strength), color, strength, alpha))
+    ob.visible_shadow = False
+    return ob
+
+
+def meteor(k):
+    """A burning rock 18 across, middle at z = 9, flames streaming up (tilt it with the path's pitch and yaw)."""
+    rng, R = random.Random(4), 8.6
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=R)
+    for v in bm.verts:
+        n = v.co.normalized()
+        v.co *= 1.0 + 0.07 * math.sin(3.1 * n.x + 1.7) * math.sin(4.3 * n.y) + 0.05 * math.sin(6.0 * n.z + 2 * n.x) + rng.uniform(-0.022, 0.022)
+    edges = [(e.verts[0].co.copy(), e.verts[1].co.copy()) for e in bm.edges]
+    rock = k._ob(bm, "#5a3f38", (0, 0, 9), (0, 0, 0), 0.95, 0.0, 0.0, False)
+    rock.data.materials.clear()
+    m = S.mat("meteor_rock", "#5a3f38", 0.95)
+    m["no_haze"] = True
+    rock.data.materials.append(m)
+    nodes = {}                                        # lava cracks: walks along the edges of the rock
+    for a, b in edges:
+        for p, q in ((a, b), (b, a)):
+            nodes.setdefault(tuple(round(v, 3) for v in p), []).append((p, q))
+    keys = sorted(nodes)
+    for _ in range(26):
+        p, prev = rng.choice(keys), None
+        for j in range(rng.choice((3, 4, 5))):
+            a, b = rng.choice([e for e in nodes[p] if tuple(round(v, 3) for v in e[1]) != prev])
+            mid, d = (a + b) / 2 * 1.004, b - a
+            ob = k.box((0.42 - 0.05 * j, 0.42 - 0.05 * j, d.length + 0.2), (mid.x, mid.y, mid.z + 9), "#ff7a1a", bevel=0.0)
+            ob.rotation_mode = "QUATERNION"
+            ob.rotation_quaternion = d.to_track_quat("Z", "Y")
+            _glow(k, ob, "#ff8a1f", 3.2)
+            prev, p = p, tuple(round(v, 3) for v in b)
+    for i in range(15):                               # flames
+        a, r = 2 * math.pi * i / 15 + rng.uniform(-0.15, 0.15), rng.uniform(5.2, 7.6)
+        h = rng.uniform(9, 19)
+        c = ("#ff5a14", "#ff8a1f", "#ffc531")[i % 3]
+        _glow(k, k.cyl(rng.uniform(1.5, 2.5), h, (r * math.cos(a), r * math.sin(a), 11.5 + h / 2), c, r2=0.05, sides=7, bevel=0.0), c, 1.9)
+    for r, h, c in ((5.4, 27, "#ff8a1f"), (3.4, 32, "#ffc531")):
+        _glow(k, k.cyl(r, h, (0, 0, 15 + h / 2), c, r2=0.05, sides=8, bevel=0.0), c, 1.9)
+    lt = S.point((0, 0, -2.5), "#ff8a3a", 5200.0, 4.0)
+    lt.parent = k.root
+
+
+def bus(k):
+    import sets_school
+    sets_school.school_bus((0, 0, 0), 0).parent = k.root
+
+
+def car(k):                                           # front toward +y
+    red, dark, glass = "#e0322f", "#1b1b1f", "#233a55"
+    k.box((5.0, 11.0, 1.7), (0, 0, 1.75), red, bevel=0.3, rough=0.3)
+    k.box((4.4, 5.6, 1.7), (0, -0.6, 3.35), red, bevel=0.35, rough=0.3)
+    k.box((4.0, 0.2, 1.2), (0, 2.2, 3.35), glass, rough=0.1, bevel=0.03)
+    k.box((4.0, 0.2, 1.2), (0, -3.42, 3.35), glass, rough=0.1, bevel=0.03)
+    for x in (-2.18, 2.18):
+        for y in (-1.95, 0.75):
+            k.box((0.16, 2.2, 1.1), (x, y, 3.35), glass, rough=0.1, bevel=0.03)
+        for y in (-3.4, 3.4):
+            k.cyl(1.15, 0.9, (x * 1.07, y, 1.15), dark, rot=(0, 90, 0), sides=20)
+            k.cyl(0.55, 0.95, (x * 1.09, y, 1.15), "#d6dbe2", rot=(0, 90, 0), sides=14, rough=0.25)
+        k.box((0.9, 0.12, 0.5), (x * 0.78, 5.5, 2.0), "#fff6cf", emit=1.6)
+        k.box((0.9, 0.12, 0.4), (x * 0.78, -5.5, 2.0), "#ff4040", emit=0.6)
+    k.box((5.1, 0.4, 0.6), (0, 5.45, 1.15), "#d6dbe2", rough=0.25)
+
+
+def _baby(k, suit, skin, hair, z=0.0, flat=False):
+    def P(x, y, zz):                                  # flat = flying on its tummy, head toward +y
+        return (x, zz - 0.9, z + 0.8 - y) if flat else (x, y, z + zz)
+
+    def B(sx, sy, sz):
+        return (sx, sz, sy) if flat else (sx, sy, sz)
+    k.box(B(0.95, 0.7, 0.95), P(0, 0, 0.72), suit, bevel=0.16, rough=0.8)
+    for x in (-0.3, 0.3):
+        k.box(B(0.4, 0.45, 0.55), P(x, -0.05 if flat else 0.35, 0.1 if flat else 0.25), suit, bevel=0.12, rough=0.8)
+        k.box(B(0.32, 0.36, 0.75), P(x * 2.15, 0.05, 1.35 if flat else 0.72), skin, bevel=0.1, rough=0.7)
+    k.box((1.15, 1.05, 1.0), (0, 1.0, z + 1.15) if flat else (0, 0.05, z + 1.65), skin, bevel=0.26, rough=0.7)
+    fy, fz = (1.54, 1.15) if flat else (0.59, 1.65)
+    for x in (-0.24, 0.24):
+        k.box((0.14, 0.05, 0.24), (x, fy, z + fz + 0.08), "#111111", bevel=0.02)
+    k.box((0.34, 0.05, 0.09), (0, fy, z + fz - 0.2), "#111111", bevel=0.02)
+    k.sphere(0.5, (0, (0.95 if flat else 0.0), z + fz + 0.55), hair, scale=(1.05, 1.0, 0.62), rough=0.95)
+
+
+def baby(k):                                          # little Milo
+    _baby(k, "#8b3fd1", "#8d5a3c", "#1d1a1c")
+
+
+def baby_hero(k):                                     # flies toward +y
+    _baby(k, "#ff7ab8", "#f3c6a5", "#e8b04a", flat=True)
+    k.box((1.2, 2.0, 0.1), (0, -0.75, 1.45), "#ffd23f", rot=(-10, 0, 0), bevel=0.03, rough=0.9)
+
+
+def _machine(k, digits, wide=False):
+    """A trolley with a screen and an antenna; the screen only has room for one number."""
+    k.box((4.6, 2.6, 2.6), (0, 0, 2.0), "#e8edf3", bevel=0.2)
+    k.box((4.2, 0.2, 1.6), (0, 1.3, 1.95), "#3aa6a0", bevel=0.06)
+    for i, c in enumerate(("#ff5d5d", "#ffd23c", "#4ade80")):
+        k.cyl(0.24, 0.24, (-1.3 + i * 0.7, 1.46, 2.3), c, rot=(90, 0, 0), sides=14, emit=0.5)
+    k.box((1.5, 0.14, 0.24), (-0.6, 1.42, 1.55), "#1f2937", bevel=0.03)
+    k.box((1.1, 0.14, 0.9), (1.25, 1.42, 1.95), "#1f2937", bevel=0.03)
+    for x in (-1.8, 1.8):
+        for y in (-0.9, 0.9):
+            k.cyl(0.42, 0.3, (x, y, 0.42), "#1b1b1f", rot=(0, 90, 0), sides=16)
+    k.box((0.5, 0.5, 0.5), (0, 0, 3.4), "#94a3b8", bevel=0.04)
+    w, h = (8.6, 4.5) if wide else (2.5, 2.4)
+    k.box((w, 0.9, h), (0, 0, 3.5 + h / 2), "#334155", bevel=0.16)
+    k.box((w - 0.5, 0.12, h - 0.5), (0, 0.44, 3.5 + h / 2), "#06130c", bevel=0.03)
+    rows = digits.split()
+    for i, row in enumerate(rows):
+        t = S_text(row, (0, 0.54, 3.52 + h / 2 + (0.95 if i == 0 else -0.95) * (len(rows) > 1)), 2.0, "#5bff8a")
+        t.parent = k.root
+        _glow(k, t, "#5bff8a", 2.4)
+    k.cyl(0.06, 1.0, (0, 0, 3.8 + h), "#94a3b8", sides=8)
+    k.sphere(0.2, (0, 0, 4.3 + h), "#ff5d5d", emit=1.0)
+
+
+def power_machine(k):
+    _machine(k, "?")
+
+
+def power_machine_zero(k):
+    _machine(k, "0")
+
+
+def power_machine_billion(k):
+    _machine(k, "1,000, 000,000", True)
+
+
+def force_shield(k):                                  # glowing rings between a raised hand and what it stops
+    for R, r, z, c in ((0.9, 0.12, 0.0, "#ffffff"), (1.7, 0.11, 0.18, "#ffe27a"), (2.5, 0.09, 0.4, "#ffc531")):
+        _glow(k, k.torus(R, r, (0, 0, z), c, seg=36, ring=8), c, 5.0)
+    S.point((0, 1.5, -0.4), "#ffe2a0", 420.0, 1.0).parent = k.root
+
+
+def power_aura(k):                                    # golden rays standing round someone; middle at the feet
+    rng = random.Random(9)
+    for i in range(16):
+        a, h = 2 * math.pi * i / 16, rng.uniform(3.0, 7.0)
+        if math.sin(a) > 0.25:                        # none in front of the face
+            continue
+        c = ("#ffd23f", "#fff1b0")[i % 2]
+        _glow(k, k.box((0.16, 0.16, h), (3.1 * math.cos(a), 3.1 * math.sin(a), h / 2 + rng.uniform(0.1, 1.5)), c, bevel=0.0), c, 4.0)
+    for R in (2.6, 3.7):
+        _glow(k, k.torus(R, 0.1, (0, 0, 0.3), "#ffd23f", seg=40, ring=8), "#ffd23f", 5.0)
+    S.point((0, 3.2, 3.0), "#ffe08a", 260.0, 1.5).parent = k.root
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -874,6 +1128,8 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
     "sketchbook sketchpad dragon_drawing cat_drawing pencil pencil_stub eraser pee_puddle pee_arc toon_school toon_school_bit "
     "toon_school_bit2 school_rubble giant_pencil giant_eraser "
+    "meteor bus car baby baby_hero power_machine power_machine_zero power_machine_billion force_shield power_aura "
+    "boot boot_skate skate_blade hammer workbench danger_sign ice_crack "
     "fishing_rod fishing_rod_backwards fish fish_blue fish_pink top_hat").split()}
 
 
