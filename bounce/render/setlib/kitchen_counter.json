@@ -1,0 +1,15 @@
+{
+ "use": "the kitchen with no table in the way: things on the counter, dancing",
+ "look": "room",
+ "surface": "tile",
+ "ambience": null,
+ "stage": [
+  -9,
+  -6,
+  9,
+  7
+ ],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

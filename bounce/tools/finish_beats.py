@@ -1,6 +1,6 @@
 """Finish a video whose beats were drawn on another computer (silent mp4 per beat).
 
-    python bounce/tools/finish_beats.py bounce/clips/<name> <folder with the mp4s> <prefix, e.g. sp_>
+    python bounce/tools/finish_beats.py bounce/clips/<name> <folder with the mp4s> <prefix, e.g. sp_> [--music-db 16 ...]
 
 Unpacks <prefix>00.mp4 ... into the clip, checks the frame counts, repairs the first frame of each beat (it is drawn
 with default faces: frame 2 is used instead), then runs story_render.py --only-post (sound, captions, final mix).
@@ -42,4 +42,4 @@ with ThreadPoolExecutor(3) as ex:
     bad = [m for m in ex.map(one, range(len(segs))) if m]
 if bad:
     sys.exit("\n".join(bad))
-sys.exit(subprocess.run([sys.executable, os.path.join(HERE, "story_render.py"), clip, "--only-post"]).returncode)
+sys.exit(subprocess.run([sys.executable, os.path.join(HERE, "story_render.py"), clip, "--only-post"] + sys.argv[4:]).returncode)

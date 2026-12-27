@@ -1,0 +1,7755 @@
+{
+ "cast": {
+  "leo": "red",
+  "mum": "mom",
+  "teacher": "teacher",
+  "jax": "jax",
+  "tess": "tess",
+  "ben": "ben",
+  "kai": "kai",
+  "nora": "nora",
+  "zoe": "zoe"
+ },
+ "beats": [
+  {
+   "text": "At 8:04, the sky turned red,",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "red_sky",
+   "place": {
+    "leo": [
+     0,
+     2.6,
+     0
+    ],
+    "jax": [
+     -6.0,
+     -6.5,
+     -80
+    ],
+    "tess": [
+     5.6,
+     -2.0,
+     80
+    ],
+    "ben": [
+     -4.4,
+     1.0,
+     -20
+    ],
+    "kai": [
+     6.0,
+     -11,
+     70
+    ],
+    "nora": [
+     -13,
+     -6.5,
+     -70
+    ],
+    "teacher": [
+     5.4,
+     1.0,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "run",
+     "at": 0,
+     "to": [
+      22,
+      -6.5
+     ]
+    },
+    {
+     "who": "tess",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -20,
+      -2.0
+     ]
+    },
+    {
+     "who": "ben",
+     "do": "shock",
+     "at": 0.1
+    },
+    {
+     "who": "kai",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -20,
+      -11
+     ]
+    },
+    {
+     "who": "nora",
+     "do": "run",
+     "at": 0,
+     "to": [
+      16,
+      -6.5
+     ]
+    },
+    {
+     "who": "teacher",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": 0,
+     "nod": -18
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w4",
+     "turn": 24,
+     "nod": -10
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5",
+     "face": "terror"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    }
+   ],
+   "signs": [
+    {
+     "text": "8:04",
+     "pos": [
+      0,
+      -6,
+      13.2
+     ],
+     "show": 0.0,
+     "size": 2.6,
+     "color": "#ff3b30",
+     "sfx": "ui_error"
+    }
+   ],
+   "props": [
+    {
+     "prop": "red_ring",
+     "pos": [
+      0,
+      -60,
+      0.2
+     ],
+     "path": [
+      [
+       0,
+       0,
+       -60,
+       0,
+       0.2,
+       0,
+       6
+      ],
+      [
+       1.1,
+       0,
+       -60,
+       0,
+       0.2,
+       0,
+       60
+      ]
+     ],
+     "show": 0,
+     "hide": 1.1,
+     "name": "glow1"
+    },
+    {
+     "prop": "red_ring",
+     "pos": [
+      0,
+      -60,
+      0.2
+     ],
+     "path": [
+      [
+       "w4",
+       0,
+       -60,
+       0,
+       0.2,
+       0,
+       4
+      ],
+      [
+       "w5+0.6",
+       0,
+       -60,
+       0,
+       0.2,
+       0,
+       62
+      ]
+     ],
+     "show": "w4",
+     "hide": "w5+0.6",
+     "name": "glow2"
+    }
+   ],
+   "frames": [
+    {
+     "name": "street",
+     "pos": [
+      0,
+      -1,
+      0
+     ],
+     "size": [
+      12,
+      5,
+      14.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:street",
+     "size": 0.74,
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w4-0.05",
+     "on": "leo",
+     "size": "medium",
+     "az": 14,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0,
+     0.9
+    ],
+    [
+     "rise",
+     0,
+     0.8
+    ],
+    [
+     "whoosh",
+     0.05,
+     0.8
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     0,
+     {
+      "color": "#ff3020",
+      "half": 3,
+      "peak": 0.55,
+      "frames": 8
+     }
+    ]
+   ],
+   "caption_y": 0.8
+  },
+  {
+   "text": "and everyone on Earth disappeared.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "red_sky",
+   "place": {
+    "leo": [
+     0,
+     1.6,
+     0
+    ],
+    "tess": [
+     -4.8,
+     0.6,
+     -30
+    ],
+    "ben": [
+     -2.9,
+     -4.4,
+     10
+    ],
+    "teacher": [
+     2.9,
+     -4.4,
+     -10
+    ],
+    "kai": [
+     4.8,
+     0.6,
+     30
+    ],
+    "nora": [
+     -7.6,
+     -4.8,
+     -20
+    ],
+    "jax": [
+     7.6,
+     -4.8,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w1",
+     "turn": 40
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w2",
+     "turn": -40
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w4",
+     "turn": 36
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w4+0.3",
+     "pose": "hands_on_head",
+     "face": "terror",
+     "keep": true
+    },
+    {
+     "who": "tess",
+     "do": "shock",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "shock",
+     "at": 0
+    },
+    {
+     "who": "teacher",
+     "do": "shock",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "shock",
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "shock",
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "shock",
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "vanish",
+     "at": "w1+0.05"
+    },
+    {
+     "who": "jax",
+     "do": "vanish",
+     "at": "w1+0.22"
+    },
+    {
+     "who": "tess",
+     "do": "vanish",
+     "at": "w2"
+    },
+    {
+     "who": "kai",
+     "do": "vanish",
+     "at": "w3"
+    },
+    {
+     "who": "ben",
+     "do": "vanish",
+     "at": "w4"
+    },
+    {
+     "who": "teacher",
+     "do": "vanish",
+     "at": "w4+0.24"
+    }
+   ],
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "pos": [
+      6.8,
+      1.4,
+      0
+     ],
+     "name": "ball",
+     "path": [
+      [
+       0,
+       4.6,
+       2.6,
+       0,
+       2.2
+      ],
+      [
+       "w3",
+       4.6,
+       2.6,
+       0,
+       2.2
+      ],
+      [
+       "w3+0.22",
+       4.5,
+       2.7,
+       0,
+       0
+      ],
+      [
+       "w3+0.36",
+       4.3,
+       2.8,
+       0,
+       0.7
+      ],
+      [
+       "w3+0.5",
+       4.1,
+       2.9,
+       0,
+       0
+      ],
+      [
+       "w3+1.3",
+       3.2,
+       3.2,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "row",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      13.5,
+      5,
+      9
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:row",
+     "size": 0.5,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.5
+    }
+   ],
+   "fx": [
+    [
+     "flash",
+     "w1+0.05",
+     {
+      "color": "#ff5030",
+      "half": 1,
+      "peak": 0.3,
+      "frames": 3
+     }
+    ],
+    [
+     "flash",
+     "w1+0.22",
+     {
+      "color": "#ff5030",
+      "half": 1,
+      "peak": 0.3,
+      "frames": 3
+     }
+    ],
+    [
+     "flash",
+     "w2",
+     {
+      "color": "#ff5030",
+      "half": 1,
+      "peak": 0.3,
+      "frames": 3
+     }
+    ],
+    [
+     "flash",
+     "w3",
+     {
+      "color": "#ff5030",
+      "half": 1,
+      "peak": 0.3,
+      "frames": 3
+     }
+    ],
+    [
+     "flash",
+     "w4",
+     {
+      "color": "#ff5030",
+      "half": 1,
+      "peak": 0.3,
+      "frames": 3
+     }
+    ],
+    [
+     "flash",
+     "w4+0.24",
+     {
+      "color": "#ff5030",
+      "half": 1,
+      "peak": 0.3,
+      "frames": 3
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "hit_soft",
+     "w1+0.05",
+     0.7
+    ],
+    [
+     "hit_soft",
+     "w1+0.22",
+     0.7
+    ],
+    [
+     "hit_soft",
+     "w2",
+     0.7
+    ],
+    [
+     "hit_soft",
+     "w3",
+     0.7
+    ],
+    [
+     "hit_soft",
+     "w4",
+     0.7
+    ],
+    [
+     "hit_soft",
+     "w4+0.24",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "Everyone except me.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "lonely",
+   "place": {
+    "leo": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": 0.1,
+     "turn": 45
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w1",
+     "turn": -45
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w2",
+     "turn": 0,
+     "nod": 6
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "pos": [
+      4.2,
+      2.4,
+      0
+     ],
+     "name": "ball"
+    }
+   ],
+   "frames": [
+    {
+     "name": "all alone",
+     "pos": [
+      0,
+      -4,
+      0
+     ],
+     "size": [
+      26,
+      10,
+      22
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": -10,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w1",
+     "on": "prop:all alone",
+     "size": 0.62,
+     "az": 12,
+     "world_az": true,
+     "height": "high",
+     "amount": 0.4
+    }
+   ]
+  },
+  {
+   "text": "My mum was waving me off to school.",
+   "set": "driveway",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mum": [
+     3.0,
+     -6.5,
+     10
+    ],
+    "leo": [
+     -2.2,
+     -3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mum",
+     "do": "wave",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mum",
+     "do": "wave",
+     "at": 0.8,
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "walk",
+     "at": 0.1,
+     "to": [
+      -2.4,
+      0.6
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": "w3"
+    }
+   ],
+   "frames": [
+    {
+     "name": "both",
+     "pos": [
+      0.2,
+      -4,
+      0
+     ],
+     "size": [
+      9.6,
+      6,
+      8.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mum",
+     "size": "medium",
+     "az": 8,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3-0.05",
+     "on": "prop:both",
+     "size": 0.46,
+     "az": 4,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "One flash,",
+   "set": "driveway",
+   "life": [
+    0,
+    0
+   ],
+   "look": "red_sky",
+   "place": {
+    "mum": [
+     2.6,
+     -1.6,
+     14
+    ],
+    "leo": [
+     -2.8,
+     0.4,
+     -14
+    ]
+   },
+   "do": [
+    {
+     "who": "mum",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mum",
+     "do": "face",
+     "at": "w1",
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w1",
+     "face": "shock"
+    },
+    {
+     "who": "mum",
+     "do": "vanish",
+     "at": "w1+0.3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "red_ring",
+     "pos": [
+      0,
+      -40,
+      0.2
+     ],
+     "path": [
+      [
+       0,
+       0,
+       -40,
+       0,
+       0.2,
+       0,
+       3
+      ],
+      [
+       "w1+0.55",
+       0,
+       -40,
+       0,
+       0.2,
+       0,
+       60
+      ]
+     ],
+     "show": 0,
+     "hide": "w1+0.55",
+     "name": "ring"
+    }
+   ],
+   "frames": [
+    {
+     "name": "both",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      9.0,
+      4,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:both",
+     "size": 0.48,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "kick": "w1+0.1"
+    }
+   ],
+   "fx": [
+    [
+     "flash",
+     "w1+0.25",
+     {
+      "color": "#ff2a18",
+      "half": 3,
+      "peak": 1.0,
+      "frames": 10
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.7
+    ],
+    [
+     "thud",
+     "w1+0.2",
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "and she was gone.",
+   "set": "driveway",
+   "life": [
+    0,
+    0
+   ],
+   "look": "lonely",
+   "place": {
+    "leo": [
+     -2.8,
+     0.4,
+     -14
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "turn",
+     "at": "w1",
+     "yaw": -70
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w3+0.05",
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 8,
+      "head.nod": 4
+     },
+     "face": "teary",
+     "keep": true
+    }
+   ],
+   "frames": [
+    {
+     "name": "both",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      9.0,
+      4,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:both",
+     "size": 0.48,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3-0.05",
+     "on": "leo",
+     "size": "close",
+     "az": -34,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "fx": [
+    [
+     "sparkle",
+     0.02,
+     {
+      "pos": [
+       2.6,
+       -1.6,
+       2.6
+      ],
+      "n": 5,
+      "area": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "text": "The school bus was still running.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "lonely",
+   "place": {
+    "leo": [
+     -13.0,
+     1.2,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -4.8,
+      -0.6
+     ],
+     "stop": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": "w4"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "bus",
+     "pos": [
+      0,
+      -26,
+      0.1
+     ],
+     "yaw": 90,
+     "path": [
+      [
+       0,
+       0,
+       -26,
+       90,
+       0.1
+      ],
+      [
+       0.0,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       0.08,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       0.16,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       0.24,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       0.32,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       0.4,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       0.48,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       0.56,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       0.64,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       0.72,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       0.8,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       0.88,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       0.96,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       1.04,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       1.12,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       1.2,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       1.28,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       1.36,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       1.44,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       1.52,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       1.6,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       1.68,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       1.76,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       1.84,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       1.92,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       2.0,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       2.08,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       2.16,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       2.24,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       2.32,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       2.4,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       2.48,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       2.6,
+       0,
+       -26,
+       90,
+       0.1
+      ]
+     ],
+     "name": "bus"
+    }
+   ],
+   "frames": [
+    {
+     "name": "bus front",
+     "pos": [
+      -1.2,
+      -4,
+      0
+     ],
+     "size": [
+      17,
+      8,
+      12.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:bus front",
+     "size": 0.6,
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w4-0.05",
+     "on": "prop:bus front",
+     "size": 0.66,
+     "az": -16,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "fx": [
+    [
+     "dust",
+     0.1,
+     {
+      "pos": [
+       3.4,
+       -9.5,
+       0.4
+      ],
+      "n": 5,
+      "spread": 2.0,
+      "size": 0.6
+     }
+    ],
+    [
+     "dust",
+     0.5,
+     {
+      "pos": [
+       3.4,
+       -9.5,
+       0.4
+      ],
+      "n": 5,
+      "spread": 2.0,
+      "size": 0.6
+     }
+    ],
+    [
+     "dust",
+     0.9,
+     {
+      "pos": [
+       3.4,
+       -9.5,
+       0.4
+      ],
+      "n": 5,
+      "spread": 2.0,
+      "size": 0.6
+     }
+    ],
+    [
+     "dust",
+     1.3,
+     {
+      "pos": [
+       3.4,
+       -9.5,
+       0.4
+      ],
+      "n": 5,
+      "spread": 2.0,
+      "size": 0.6
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "metal_heavy",
+     0.05,
+     0.25
+    ],
+    [
+     "metal",
+     0.5,
+     0.2
+    ],
+    [
+     "metal",
+     1.0,
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Nobody was driving it.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "lonely",
+   "place": {
+    "leo": [
+     4.6,
+     0.4,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "backwards",
+     "at": "w2",
+     "dist": 3.0,
+     "dur": 0.9
+    }
+   ],
+   "props": [
+    {
+     "prop": "bus",
+     "pos": [
+      0,
+      -26,
+      0.1
+     ],
+     "yaw": 90,
+     "path": [
+      [
+       0,
+       0,
+       -26,
+       90,
+       0.1
+      ],
+      [
+       0.0,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       0.08,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       0.16,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       0.24,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       0.32,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       0.4,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       0.48,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       0.56,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       0.64,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       0.72,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       0.8,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       0.88,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       0.96,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       1.04,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       1.12,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       1.2,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       1.28,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       1.36,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       1.44,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       1.52,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       1.6,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       1.68,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       1.76,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       1.84,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       1.92,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       2.0,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       2.08,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       2.16,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       2.24,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       2.32,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       2.4,
+       0,
+       -26,
+       88.4,
+       0.1
+      ],
+      [
+       2.48,
+       0,
+       -26,
+       91.6,
+       0.22
+      ],
+      [
+       2.6,
+       0,
+       -26,
+       90,
+       0.1
+      ]
+     ],
+     "name": "bus"
+    }
+   ],
+   "frames": [
+    {
+     "name": "windscreen",
+     "pos": [
+      0,
+      -10,
+      3.4
+     ],
+     "size": [
+      8.6,
+      4,
+      8.4
+     ]
+    },
+    {
+     "name": "pair",
+     "pos": [
+      2.4,
+      -4,
+      0
+     ],
+     "size": [
+      13.0,
+      8,
+      12
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:windscreen",
+     "size": 0.55,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.6
+    },
+    {
+     "at": "w2",
+     "on": "prop:pair",
+     "size": 0.62,
+     "az": 10,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     0.1,
+     0.2
+    ],
+    [
+     "metal",
+     0.7,
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "I ran to school. Empty.",
+   "set": "school_hall",
+   "life": [
+    0,
+    0
+   ],
+   "look": "hall_lonely",
+   "place": {
+    "leo": [
+     -12,
+     1.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      1.0,
+      1.0
+     ],
+     "stop": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "turn",
+     "at": "w4-0.05",
+     "yaw": 0
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hands_on_head",
+     "face": "shock",
+     "keep": true
+    }
+   ],
+   "frames": [
+    {
+     "name": "hall",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      22,
+      8,
+      14
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": 0.44,
+     "az": -40,
+     "world_az": true,
+     "height": "chest",
+     "follow": 0.5
+    },
+    {
+     "at": "w4-0.08",
+     "on": "prop:hall",
+     "size": 0.62,
+     "az": 34,
+     "world_az": true,
+     "height": "high"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w4",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "I ran to the park. Empty.",
+   "set": "park",
+   "life": [
+    0,
+    0
+   ],
+   "look": "lonely",
+   "place": {
+    "leo": [
+     13,
+     0.6,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -1.4,
+      1.4
+     ],
+     "stop": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "turn",
+     "at": "w5-0.05",
+     "yaw": 0
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5",
+     "face": "teary"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w5",
+     "nod": 12
+    }
+   ],
+   "props": [
+    {
+     "prop": "swing_set",
+     "pos": [
+      4.4,
+      -7.0,
+      0
+     ],
+     "name": "swings"
+    }
+   ],
+   "frames": [
+    {
+     "name": "wide park",
+     "pos": [
+      1.6,
+      -5,
+      0
+     ],
+     "size": [
+      17,
+      8,
+      13
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": 0.44,
+     "az": 40,
+     "world_az": true,
+     "height": "chest",
+     "follow": 0.5
+    },
+    {
+     "at": "w5-0.08",
+     "on": "prop:wide park",
+     "size": 0.62,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w5",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "I shouted until my voice broke.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "lonely",
+   "place": {
+    "leo": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       24,
+       24
+      ],
+      "arms.raise": [
+       52,
+       52
+      ],
+      "head.nod": -16,
+      "torso.pitch": -9
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w2",
+     "turn": 34,
+     "nod": -12
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "arms.swing": [
+       24,
+       24
+      ],
+      "arms.raise": [
+       52,
+       52
+      ],
+      "head.nod": -16,
+      "torso.pitch": -9
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5",
+     "face": "cry"
+    }
+   ],
+   "frames": [
+    {
+     "name": "road",
+     "pos": [
+      0,
+      -4,
+      0
+     ],
+     "size": [
+      30,
+      12,
+      24
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "close",
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "kick": 0.1
+    },
+    {
+     "at": "w2",
+     "on": "leo",
+     "size": "medium",
+     "az": -30,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w4+0.1",
+     "on": "prop:road",
+     "size": 0.7,
+     "az": -14,
+     "world_az": true,
+     "height": "high"
+    }
+   ]
+  },
+  {
+   "text": "Nobody shouted back.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "lonely",
+   "place": {
+    "leo": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "sit",
+     "at": 0.05,
+     "on": "floor",
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w2",
+     "face": "cry"
+    }
+   ],
+   "frames": [
+    {
+     "name": "whole street",
+     "pos": [
+      0,
+      -4,
+      0
+     ],
+     "size": [
+      42,
+      20,
+      34
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:whole street",
+     "size": 0.7,
+     "az": 0,
+     "world_az": true,
+     "height": "high",
+     "move": "pull",
+     "amount": 0.5
+    },
+    {
+     "at": "w2+0.2",
+     "on": "leo",
+     "size": "medium",
+     "az": 16,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Day one, I ate cake for breakfast",
+   "set": "kitchen",
+   "life": [
+    0,
+    0
+   ],
+   "look": "room_lonely",
+   "not_shown": {
+    "breakfast": "the cake is his breakfast"
+   },
+   "place": {
+    "leo": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "signs": [
+    {
+     "text": "DAY 1",
+     "pos": [
+      0,
+      -3.6,
+      8.6
+     ],
+     "size": 1.25,
+     "color": "#ffd23f",
+     "sfx": "ui_drop",
+     "show": 0,
+     "hide": "w4-0.05"
+    }
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "eat",
+     "at": "w3-0.1"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w4",
+     "face": "joy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "pos": [
+      0,
+      0,
+      3.0
+     ],
+     "name": "cake",
+     "scale": 1.15,
+     "path": [
+      [
+       0,
+       2.5,
+       1.0,
+       0,
+       3.0
+      ],
+      [
+       0.1,
+       2.5,
+       1.0,
+       0,
+       3.0
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "feast",
+     "pos": [
+      0.9,
+      0.6,
+      0.6
+     ],
+     "size": [
+      6.6,
+      3,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:feast",
+     "size": 0.62,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w4-0.05",
+     "on": "leo",
+     "size": "close",
+     "az": 12,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "and rode my bike through the school.",
+   "set": "school_hall",
+   "life": [
+    0,
+    0
+   ],
+   "look": "hall_lonely",
+   "place": {
+    "leo": [
+     -16,
+     0.8,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "ride",
+     "at": 0,
+     "to": [
+      14,
+      0.8
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "wide",
+     "az": -42,
+     "world_az": true,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "leo",
+     "size": 0.42,
+     "az": -50,
+     "world_az": true,
+     "height": "ground",
+     "follow": 0.5
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.5
+    ],
+    [
+     "whoosh",
+     "w4",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Day ten, I missed being told off.",
+   "set": "school_hall",
+   "life": [
+    0,
+    0
+   ],
+   "look": "hall_lonely",
+   "place": {
+    "leo": [
+     -2.0,
+     0.6,
+     -30
+    ],
+    "teacher": [
+     3.4,
+     -0.4,
+     38
+    ]
+   },
+   "signs": [
+    {
+     "text": "DAY 10",
+     "pos": [
+      0.6,
+      -2.6,
+      8.4
+     ],
+     "size": 1.25,
+     "color": "#ffd23f",
+     "sfx": "ui_drop",
+     "show": 0,
+     "hide": "w6-0.05"
+    }
+   ],
+   "do": [
+    {
+     "who": "teacher",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      -2.0,
+      1.4
+     ],
+     "face": "angry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": 0,
+     "turn": 10
+    },
+    {
+     "who": "teacher",
+     "do": "vanish",
+     "at": "w5+0.05"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5+0.1",
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w6",
+     "nod": 16
+    }
+   ],
+   "frames": [
+    {
+     "name": "telling",
+     "pos": [
+      0.6,
+      0,
+      0
+     ],
+     "size": [
+      9.0,
+      4,
+      9.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:telling",
+     "size": 0.6,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w6-0.05",
+     "on": "leo",
+     "size": "medium",
+     "az": 4,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Day one hundred, I set the table for two,",
+   "set": "kitchen",
+   "life": [
+    0,
+    0
+   ],
+   "look": "room_lonely",
+   "place": {
+    "leo": [
+     0.0,
+     1.5,
+     0
+    ]
+   },
+   "signs": [
+    {
+     "text": "DAY 100",
+     "pos": [
+      0,
+      -3.6,
+      8.6
+     ],
+     "size": 1.25,
+     "color": "#ffd23f",
+     "sfx": "ui_drop",
+     "show": 0
+    }
+   ],
+   "not_shown": {
+    "table": "the kitchen has it"
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "turn",
+     "at": "w4-0.1",
+     "yaw": -60
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "rarm.swing": 72,
+      "larm.swing": 60,
+      "head.nod": 14
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "turn",
+     "at": "w8-0.1",
+     "yaw": 0
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w8",
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "place_setting",
+     "pos": [
+      -1.75,
+      -0.7,
+      3.0
+     ],
+     "name": "plates",
+     "yaw": 0
+    },
+    {
+     "prop": "place_setting",
+     "pos": [
+      1.75,
+      -0.7,
+      3.0
+     ],
+     "name": "mum's plate",
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       1.6,
+       2.2,
+       0,
+       3.6
+      ],
+      [
+       "w4",
+       1.6,
+       2.2,
+       0,
+       3.6
+      ],
+      [
+       "w4+0.35",
+       1.75,
+       -0.4,
+       0,
+       3.0
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "laid",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      8.4,
+      4,
+      9.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:laid",
+     "size": 0.6,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w6",
+     "on": "prop:laid",
+     "size": 0.56,
+     "az": 8,
+     "world_az": true,
+     "height": "high"
+    }
+   ],
+   "sfx": [
+    [
+     "plate",
+     "w6",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "and talked to Mum's empty chair.",
+   "set": "kitchen",
+   "life": [
+    0,
+    0
+   ],
+   "look": "room_lonely",
+   "place": {
+    "leo": [
+     -3.9,
+     -1.2,
+     -62
+    ]
+   },
+   "not_shown": {
+    "chair": "part of the kitchen"
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "sit",
+     "at": 0,
+     "on": "chair1",
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0.3,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w4+0.1",
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w5+0.25",
+     "nod": 20
+    }
+   ],
+   "props": [
+    {
+     "prop": "place_setting",
+     "pos": [
+      -1.75,
+      -0.7,
+      3.0
+     ],
+     "name": "plates",
+     "yaw": 0
+    },
+    {
+     "prop": "place_setting",
+     "pos": [
+      1.75,
+      -0.7,
+      3.0
+     ],
+     "name": "mum's plate",
+     "yaw": 0
+    }
+   ],
+   "frames": [
+    {
+     "name": "for two",
+     "pos": [
+      0,
+      -1,
+      0
+     ],
+     "size": [
+      11.5,
+      4,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "az": -14,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3-0.05",
+     "on": "prop:for two",
+     "size": 0.5,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "move": "pull",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "But every morning, at exactly 8:04,",
+   "set": "kitchen_counter",
+   "life": [
+    0,
+    0
+   ],
+   "look": "room_lonely",
+   "place": {
+    "leo": [
+     3.4,
+     -3.8,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w4",
+     "turn": 20
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w4",
+     "face": "sus"
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_803",
+     "pos": [
+      -4.7,
+      -7.9,
+      3.65
+     ],
+     "name": "old clock",
+     "hide": "w4+0.62"
+    },
+    {
+     "prop": "clock_804",
+     "pos": [
+      -4.7,
+      -7.9,
+      3.65
+     ],
+     "name": "clock",
+     "show": "w4+0.62"
+    },
+    {
+     "prop": "old_radio",
+     "pos": [
+      -1.4,
+      -7.9,
+      3.65
+     ],
+     "name": "radio",
+     "yaw": -6
+    }
+   ],
+   "frames": [
+    {
+     "name": "counter",
+     "pos": [
+      -3.0,
+      -8,
+      3.4
+     ],
+     "size": [
+      6.6,
+      2,
+      4.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:counter",
+     "size": 0.42,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.3
+    },
+    {
+     "at": "w4-0.05",
+     "on": "prop:clock",
+     "size": 0.3,
+     "az": 6,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w4+0.62"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_toggle",
+     "w2",
+     0.4
+    ],
+    [
+     "ui_toggle",
+     "w4",
+     0.4
+    ],
+    [
+     "ui_confirm",
+     "w4+0.62",
+     0.7
+    ]
+   ],
+   "caption_y": 0.8
+  },
+  {
+   "text": "our old radio switched itself on.",
+   "set": "kitchen_counter",
+   "life": [
+    0,
+    0
+   ],
+   "look": "room_lonely",
+   "place": {
+    "leo": [
+     2.6,
+     -5.0,
+     50
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w3+0.1"
+    },
+    {
+     "who": "leo",
+     "do": "backwards",
+     "at": "w5",
+     "dist": 0.8,
+     "dur": 0.5
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_804",
+     "pos": [
+      -4.7,
+      -7.9,
+      3.65
+     ],
+     "name": "clock"
+    },
+    {
+     "prop": "old_radio",
+     "pos": [
+      -1.4,
+      -7.9,
+      3.65
+     ],
+     "name": "off",
+     "yaw": -6,
+     "hide": "w3+0.05"
+    },
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      -1.4,
+      -7.9,
+      3.65
+     ],
+     "yaw": -6,
+     "path": [
+      [
+       0,
+       -1.4,
+       -7.9,
+       -6,
+       3.65
+      ],
+      [
+       1.0,
+       -1.4,
+       -7.9,
+       -7.6,
+       3.65
+      ],
+      [
+       1.08,
+       -1.4,
+       -7.9,
+       -4.4,
+       3.71
+      ],
+      [
+       1.16,
+       -1.4,
+       -7.9,
+       -7.6,
+       3.65
+      ],
+      [
+       1.24,
+       -1.4,
+       -7.9,
+       -4.4,
+       3.71
+      ],
+      [
+       1.32,
+       -1.4,
+       -7.9,
+       -7.6,
+       3.65
+      ],
+      [
+       1.4,
+       -1.4,
+       -7.9,
+       -4.4,
+       3.71
+      ],
+      [
+       1.48,
+       -1.4,
+       -7.9,
+       -7.6,
+       3.65
+      ],
+      [
+       1.6,
+       -1.4,
+       -7.9,
+       -6,
+       3.65
+      ]
+     ],
+     "name": "radio",
+     "show": "w3+0.05"
+    }
+   ],
+   "frames": [
+    {
+     "name": "pair",
+     "pos": [
+      0.6,
+      -6,
+      0.4
+     ],
+     "size": [
+      9.6,
+      5,
+      8.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:off",
+     "size": 0.34,
+     "az": -8,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3-0.05",
+     "on": "prop:radio",
+     "size": 0.36,
+     "az": -8,
+     "world_az": true,
+     "height": "chest",
+     "punch": "w3+0.05"
+    },
+    {
+     "at": "w5-0.05",
+     "on": "prop:pair",
+     "size": 0.55,
+     "az": -6,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch",
+     "w3+0.05",
+     0.7
+    ],
+    [
+     "ui_toggle",
+     "w3+0.05",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "And it played one sad song.",
+   "set": "kitchen_counter",
+   "life": [
+    0,
+    0
+   ],
+   "look": "room_lonely",
+   "place": {
+    "leo": [
+     2.6,
+     -4.6,
+     34
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "teary"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w4",
+     "turn": 16,
+     "nod": 10
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_804",
+     "pos": [
+      -4.7,
+      -7.9,
+      3.65
+     ],
+     "name": "clock"
+    },
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      -1.4,
+      -7.9,
+      3.65
+     ],
+     "name": "radio",
+     "yaw": -6
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.6,
+      -7.2,
+      5.4
+     ],
+     "name": "note0",
+     "path": [
+      [
+       0.0,
+       -1.5500000000000003,
+       -7.2,
+       12,
+       5.4,
+       0,
+       0.55
+      ],
+      [
+       0.425,
+       -2.475,
+       -7.1000000000000005,
+       -12,
+       6.15,
+       0,
+       0.8875000000000001
+      ],
+      [
+       0.85,
+       -2.0,
+       -7.0,
+       12,
+       6.9,
+       0,
+       1.0
+      ],
+      [
+       1.275,
+       -2.9250000000000003,
+       -6.9,
+       -12,
+       7.65,
+       0,
+       1.0
+      ],
+      [
+       1.7,
+       -2.4499999999999997,
+       -6.8,
+       12,
+       8.4,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.0,
+     "hide": 1.7
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.6,
+      -7.2,
+      5.4
+     ],
+     "name": "note1",
+     "path": [
+      [
+       0.4,
+       -2.25,
+       -7.2,
+       12,
+       5.4,
+       0,
+       0.55
+      ],
+      [
+       0.825,
+       -1.775,
+       -7.1000000000000005,
+       -12,
+       6.15,
+       0,
+       0.8875000000000001
+      ],
+      [
+       1.25,
+       -2.7,
+       -7.0,
+       12,
+       6.9,
+       0,
+       1.0
+      ],
+      [
+       1.6749999999999998,
+       -2.225,
+       -6.9,
+       -12,
+       7.65,
+       0,
+       1.0
+      ],
+      [
+       2.1,
+       -3.15,
+       -6.8,
+       12,
+       8.4,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.4,
+     "hide": 2.1
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.6,
+      -7.2,
+      5.4
+     ],
+     "name": "note2",
+     "path": [
+      [
+       0.8,
+       -1.5500000000000003,
+       -7.2,
+       12,
+       5.4,
+       0,
+       0.55
+      ],
+      [
+       1.225,
+       -2.475,
+       -7.1000000000000005,
+       -12,
+       6.15,
+       0,
+       0.8875000000000001
+      ],
+      [
+       1.65,
+       -2.0,
+       -7.0,
+       12,
+       6.9,
+       0,
+       1.0
+      ],
+      [
+       2.075,
+       -2.9250000000000003,
+       -6.9,
+       -12,
+       7.65,
+       0,
+       1.0
+      ],
+      [
+       2.5,
+       -2.4499999999999997,
+       -6.8,
+       12,
+       8.4,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.8,
+     "hide": 2.5
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.6,
+      -7.2,
+      5.4
+     ],
+     "name": "note3",
+     "path": [
+      [
+       1.2000000000000002,
+       -2.25,
+       -7.2,
+       12,
+       5.4,
+       0,
+       0.55
+      ],
+      [
+       1.6250000000000002,
+       -1.775,
+       -7.1000000000000005,
+       -12,
+       6.15,
+       0,
+       0.8875000000000001
+      ],
+      [
+       2.0500000000000003,
+       -2.7,
+       -7.0,
+       12,
+       6.9,
+       0,
+       1.0
+      ],
+      [
+       2.475,
+       -2.225,
+       -6.9,
+       -12,
+       7.65,
+       0,
+       1.0
+      ],
+      [
+       2.9000000000000004,
+       -3.15,
+       -6.8,
+       12,
+       8.4,
+       0,
+       1.0
+      ]
+     ],
+     "show": 1.2000000000000002,
+     "hide": 2.9000000000000004
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.6,
+      -7.2,
+      5.4
+     ],
+     "name": "note4",
+     "path": [
+      [
+       1.6,
+       -1.5500000000000003,
+       -7.2,
+       12,
+       5.4,
+       0,
+       0.55
+      ],
+      [
+       2.025,
+       -2.475,
+       -7.1000000000000005,
+       -12,
+       6.15,
+       0,
+       0.8875000000000001
+      ],
+      [
+       2.45,
+       -2.0,
+       -7.0,
+       12,
+       6.9,
+       0,
+       1.0
+      ],
+      [
+       2.875,
+       -2.9250000000000003,
+       -6.9,
+       -12,
+       7.65,
+       0,
+       1.0
+      ],
+      [
+       3.3,
+       -2.4499999999999997,
+       -6.8,
+       12,
+       8.4,
+       0,
+       1.0
+      ]
+     ],
+     "show": 1.6,
+     "hide": 3.3
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.6,
+      -7.2,
+      5.4
+     ],
+     "name": "note5",
+     "path": [
+      [
+       2.0,
+       -2.25,
+       -7.2,
+       12,
+       5.4,
+       0,
+       0.55
+      ],
+      [
+       2.425,
+       -1.775,
+       -7.1000000000000005,
+       -12,
+       6.15,
+       0,
+       0.8875000000000001
+      ],
+      [
+       2.85,
+       -2.7,
+       -7.0,
+       12,
+       6.9,
+       0,
+       1.0
+      ],
+      [
+       3.275,
+       -2.225,
+       -6.9,
+       -12,
+       7.65,
+       0,
+       1.0
+      ],
+      [
+       3.7,
+       -3.15,
+       -6.8,
+       12,
+       8.4,
+       0,
+       1.0
+      ]
+     ],
+     "show": 2.0,
+     "hide": 3.7
+    }
+   ],
+   "frames": [
+    {
+     "name": "pair",
+     "pos": [
+      0.4,
+      -6,
+      0.6
+     ],
+     "size": [
+      7.6,
+      5,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pair",
+     "size": 0.58,
+     "az": -4,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.4
+    },
+    {
+     "at": "w4-0.05",
+     "on": "leo",
+     "size": "close",
+     "az": 22,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Mum's favourite.",
+   "set": "kitchen_counter",
+   "life": [
+    0,
+    0
+   ],
+   "look": "room",
+   "place": {
+    "mum": [
+     2.0,
+     3.2,
+     62
+    ],
+    "leo": [
+     -2.0,
+     3.2,
+     -62
+    ]
+   },
+   "do": [
+    {
+     "who": "mum",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": 0.25
+    },
+    {
+     "who": "mum",
+     "do": "hop",
+     "at": 0.6
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": 0.95
+    },
+    {
+     "who": "mum",
+     "do": "hop",
+     "at": 1.3
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0.05,
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      -1.4,
+      -7.9,
+      3.65
+     ],
+     "name": "radio",
+     "yaw": -6
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.4,
+      -6.6,
+      6.0
+     ],
+     "name": "note0",
+     "path": [
+      [
+       0.0,
+       -1.5499999999999998,
+       -6.6,
+       12,
+       6.0,
+       0,
+       0.55
+      ],
+      [
+       0.425,
+       -2.625,
+       -6.5,
+       -12,
+       6.75,
+       0,
+       0.8875000000000001
+      ],
+      [
+       0.85,
+       -2.3,
+       -6.3999999999999995,
+       12,
+       7.5,
+       0,
+       1.0
+      ],
+      [
+       1.275,
+       -3.375,
+       -6.3,
+       -12,
+       8.25,
+       0,
+       1.0
+      ],
+      [
+       1.7,
+       -3.05,
+       -6.199999999999999,
+       12,
+       9.0,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.0,
+     "hide": 1.7
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.4,
+      -6.6,
+      6.0
+     ],
+     "name": "note1",
+     "path": [
+      [
+       0.3,
+       -2.25,
+       -6.6,
+       12,
+       6.0,
+       0,
+       0.55
+      ],
+      [
+       0.725,
+       -1.9249999999999998,
+       -6.5,
+       -12,
+       6.75,
+       0,
+       0.8875000000000001
+      ],
+      [
+       1.15,
+       -3.0,
+       -6.3999999999999995,
+       12,
+       7.5,
+       0,
+       1.0
+      ],
+      [
+       1.575,
+       -2.675,
+       -6.3,
+       -12,
+       8.25,
+       0,
+       1.0
+      ],
+      [
+       2.0,
+       -3.75,
+       -6.199999999999999,
+       12,
+       9.0,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.3,
+     "hide": 2.0
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.4,
+      -6.6,
+      6.0
+     ],
+     "name": "note2",
+     "path": [
+      [
+       0.6,
+       -1.5499999999999998,
+       -6.6,
+       12,
+       6.0,
+       0,
+       0.55
+      ],
+      [
+       1.025,
+       -2.625,
+       -6.5,
+       -12,
+       6.75,
+       0,
+       0.8875000000000001
+      ],
+      [
+       1.45,
+       -2.3,
+       -6.3999999999999995,
+       12,
+       7.5,
+       0,
+       1.0
+      ],
+      [
+       1.875,
+       -3.375,
+       -6.3,
+       -12,
+       8.25,
+       0,
+       1.0
+      ],
+      [
+       2.3,
+       -3.05,
+       -6.199999999999999,
+       12,
+       9.0,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.6,
+     "hide": 2.3
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.4,
+      -6.6,
+      6.0
+     ],
+     "name": "note3",
+     "path": [
+      [
+       0.8999999999999999,
+       -2.25,
+       -6.6,
+       12,
+       6.0,
+       0,
+       0.55
+      ],
+      [
+       1.325,
+       -1.9249999999999998,
+       -6.5,
+       -12,
+       6.75,
+       0,
+       0.8875000000000001
+      ],
+      [
+       1.75,
+       -3.0,
+       -6.3999999999999995,
+       12,
+       7.5,
+       0,
+       1.0
+      ],
+      [
+       2.175,
+       -2.675,
+       -6.3,
+       -12,
+       8.25,
+       0,
+       1.0
+      ],
+      [
+       2.5999999999999996,
+       -3.75,
+       -6.199999999999999,
+       12,
+       9.0,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.8999999999999999,
+     "hide": 2.5999999999999996
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.4,
+      -6.6,
+      6.0
+     ],
+     "name": "note4",
+     "path": [
+      [
+       1.2,
+       -1.5499999999999998,
+       -6.6,
+       12,
+       6.0,
+       0,
+       0.55
+      ],
+      [
+       1.625,
+       -2.625,
+       -6.5,
+       -12,
+       6.75,
+       0,
+       0.8875000000000001
+      ],
+      [
+       2.05,
+       -2.3,
+       -6.3999999999999995,
+       12,
+       7.5,
+       0,
+       1.0
+      ],
+      [
+       2.4749999999999996,
+       -3.375,
+       -6.3,
+       -12,
+       8.25,
+       0,
+       1.0
+      ],
+      [
+       2.9,
+       -3.05,
+       -6.199999999999999,
+       12,
+       9.0,
+       0,
+       1.0
+      ]
+     ],
+     "show": 1.2,
+     "hide": 2.9
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.4,
+      -6.6,
+      6.0
+     ],
+     "name": "note5",
+     "path": [
+      [
+       1.5,
+       -2.25,
+       -6.6,
+       12,
+       6.0,
+       0,
+       0.55
+      ],
+      [
+       1.925,
+       -1.9249999999999998,
+       -6.5,
+       -12,
+       6.75,
+       0,
+       0.8875000000000001
+      ],
+      [
+       2.35,
+       -3.0,
+       -6.3999999999999995,
+       12,
+       7.5,
+       0,
+       1.0
+      ],
+      [
+       2.775,
+       -2.675,
+       -6.3,
+       -12,
+       8.25,
+       0,
+       1.0
+      ],
+      [
+       3.2,
+       -3.75,
+       -6.199999999999999,
+       12,
+       9.0,
+       0,
+       1.0
+      ]
+     ],
+     "show": 1.5,
+     "hide": 3.2
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.0,
+      -6.6,
+      6.0
+     ],
+     "name": "note0",
+     "path": [
+      [
+       0.15,
+       -0.15000000000000002,
+       -6.6,
+       12,
+       6.0,
+       0,
+       0.55
+      ],
+      [
+       0.575,
+       -0.475,
+       -6.5,
+       -12,
+       6.75,
+       0,
+       0.8875000000000001
+      ],
+      [
+       1.0,
+       0.6,
+       -6.3999999999999995,
+       12,
+       7.5,
+       0,
+       1.0
+      ],
+      [
+       1.4249999999999998,
+       0.275,
+       -6.3,
+       -12,
+       8.25,
+       0,
+       1.0
+      ],
+      [
+       1.8499999999999999,
+       1.35,
+       -6.199999999999999,
+       12,
+       9.0,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.15,
+     "hide": 1.8499999999999999
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.0,
+      -6.6,
+      6.0
+     ],
+     "name": "note1",
+     "path": [
+      [
+       0.55,
+       -0.85,
+       -6.6,
+       12,
+       6.0,
+       0,
+       0.55
+      ],
+      [
+       0.9750000000000001,
+       0.22499999999999998,
+       -6.5,
+       -12,
+       6.75,
+       0,
+       0.8875000000000001
+      ],
+      [
+       1.4,
+       -0.09999999999999998,
+       -6.3999999999999995,
+       12,
+       7.5,
+       0,
+       1.0
+      ],
+      [
+       1.825,
+       0.975,
+       -6.3,
+       -12,
+       8.25,
+       0,
+       1.0
+      ],
+      [
+       2.25,
+       0.65,
+       -6.199999999999999,
+       12,
+       9.0,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.55,
+     "hide": 2.25
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.0,
+      -6.6,
+      6.0
+     ],
+     "name": "note2",
+     "path": [
+      [
+       0.9500000000000001,
+       -0.15000000000000002,
+       -6.6,
+       12,
+       6.0,
+       0,
+       0.55
+      ],
+      [
+       1.375,
+       -0.475,
+       -6.5,
+       -12,
+       6.75,
+       0,
+       0.8875000000000001
+      ],
+      [
+       1.8,
+       0.6,
+       -6.3999999999999995,
+       12,
+       7.5,
+       0,
+       1.0
+      ],
+      [
+       2.225,
+       0.275,
+       -6.3,
+       -12,
+       8.25,
+       0,
+       1.0
+      ],
+      [
+       2.65,
+       1.35,
+       -6.199999999999999,
+       12,
+       9.0,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.9500000000000001,
+     "hide": 2.65
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.0,
+      -6.6,
+      6.0
+     ],
+     "name": "note3",
+     "path": [
+      [
+       1.35,
+       -0.85,
+       -6.6,
+       12,
+       6.0,
+       0,
+       0.55
+      ],
+      [
+       1.7750000000000001,
+       0.22499999999999998,
+       -6.5,
+       -12,
+       6.75,
+       0,
+       0.8875000000000001
+      ],
+      [
+       2.2,
+       -0.09999999999999998,
+       -6.3999999999999995,
+       12,
+       7.5,
+       0,
+       1.0
+      ],
+      [
+       2.625,
+       0.975,
+       -6.3,
+       -12,
+       8.25,
+       0,
+       1.0
+      ],
+      [
+       3.05,
+       0.65,
+       -6.199999999999999,
+       12,
+       9.0,
+       0,
+       1.0
+      ]
+     ],
+     "show": 1.35,
+     "hide": 3.05
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.0,
+      -6.6,
+      6.0
+     ],
+     "name": "note4",
+     "path": [
+      [
+       1.75,
+       -0.15000000000000002,
+       -6.6,
+       12,
+       6.0,
+       0,
+       0.55
+      ],
+      [
+       2.175,
+       -0.475,
+       -6.5,
+       -12,
+       6.75,
+       0,
+       0.8875000000000001
+      ],
+      [
+       2.6,
+       0.6,
+       -6.3999999999999995,
+       12,
+       7.5,
+       0,
+       1.0
+      ],
+      [
+       3.025,
+       0.275,
+       -6.3,
+       -12,
+       8.25,
+       0,
+       1.0
+      ],
+      [
+       3.45,
+       1.35,
+       -6.199999999999999,
+       12,
+       9.0,
+       0,
+       1.0
+      ]
+     ],
+     "show": 1.75,
+     "hide": 3.45
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.0,
+      -6.6,
+      6.0
+     ],
+     "name": "note5",
+     "path": [
+      [
+       2.15,
+       -0.85,
+       -6.6,
+       12,
+       6.0,
+       0,
+       0.55
+      ],
+      [
+       2.5749999999999997,
+       0.22499999999999998,
+       -6.5,
+       -12,
+       6.75,
+       0,
+       0.8875000000000001
+      ],
+      [
+       3.0,
+       -0.09999999999999998,
+       -6.3999999999999995,
+       12,
+       7.5,
+       0,
+       1.0
+      ],
+      [
+       3.425,
+       0.975,
+       -6.3,
+       -12,
+       8.25,
+       0,
+       1.0
+      ],
+      [
+       3.8499999999999996,
+       0.65,
+       -6.199999999999999,
+       12,
+       9.0,
+       0,
+       1.0
+      ]
+     ],
+     "show": 2.15,
+     "hide": 3.8499999999999996
+    }
+   ],
+   "frames": [
+    {
+     "name": "dance",
+     "pos": [
+      0,
+      2,
+      0
+     ],
+     "size": [
+      8.4,
+      4,
+      9.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:dance",
+     "size": 0.6,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w1+0.75",
+     "on": "mum",
+     "size": "medium",
+     "az": 20,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "fx": [
+    [
+     "flash",
+     0,
+     {
+      "color": "#fff0d0",
+      "half": 2,
+      "peak": 0.5,
+      "frames": 6
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Radios don't play themselves.",
+   "set": "kitchen_counter",
+   "life": [
+    0,
+    0
+   ],
+   "look": "room_lonely",
+   "place": {
+    "leo": [
+     1.6,
+     -4.4,
+     50
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0.05,
+     "pose": "arms_crossed",
+     "face": "sus",
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "clock_804",
+     "pos": [
+      -4.7,
+      -7.9,
+      3.65
+     ],
+     "name": "clock"
+    },
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      -1.4,
+      -7.9,
+      3.65
+     ],
+     "name": "radios",
+     "yaw": -6
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.6,
+      -7.2,
+      5.4
+     ],
+     "name": "note0",
+     "path": [
+      [
+       0.0,
+       -1.5500000000000003,
+       -7.2,
+       12,
+       5.4,
+       0,
+       0.55
+      ],
+      [
+       0.425,
+       -2.475,
+       -7.1000000000000005,
+       -12,
+       6.15,
+       0,
+       0.8875000000000001
+      ],
+      [
+       0.85,
+       -2.0,
+       -7.0,
+       12,
+       6.9,
+       0,
+       1.0
+      ],
+      [
+       1.275,
+       -2.9250000000000003,
+       -6.9,
+       -12,
+       7.65,
+       0,
+       1.0
+      ],
+      [
+       1.7,
+       -2.4499999999999997,
+       -6.8,
+       12,
+       8.4,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.0,
+     "hide": 1.7
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.6,
+      -7.2,
+      5.4
+     ],
+     "name": "note1",
+     "path": [
+      [
+       0.45,
+       -2.25,
+       -7.2,
+       12,
+       5.4,
+       0,
+       0.55
+      ],
+      [
+       0.875,
+       -1.775,
+       -7.1000000000000005,
+       -12,
+       6.15,
+       0,
+       0.8875000000000001
+      ],
+      [
+       1.3,
+       -2.7,
+       -7.0,
+       12,
+       6.9,
+       0,
+       1.0
+      ],
+      [
+       1.7249999999999999,
+       -2.225,
+       -6.9,
+       -12,
+       7.65,
+       0,
+       1.0
+      ],
+      [
+       2.15,
+       -3.15,
+       -6.8,
+       12,
+       8.4,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.45,
+     "hide": 2.15
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.6,
+      -7.2,
+      5.4
+     ],
+     "name": "note2",
+     "path": [
+      [
+       0.9,
+       -1.5500000000000003,
+       -7.2,
+       12,
+       5.4,
+       0,
+       0.55
+      ],
+      [
+       1.325,
+       -2.475,
+       -7.1000000000000005,
+       -12,
+       6.15,
+       0,
+       0.8875000000000001
+      ],
+      [
+       1.75,
+       -2.0,
+       -7.0,
+       12,
+       6.9,
+       0,
+       1.0
+      ],
+      [
+       2.175,
+       -2.9250000000000003,
+       -6.9,
+       -12,
+       7.65,
+       0,
+       1.0
+      ],
+      [
+       2.6,
+       -2.4499999999999997,
+       -6.8,
+       12,
+       8.4,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.9,
+     "hide": 2.6
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -1.6,
+      -7.2,
+      5.4
+     ],
+     "name": "note3",
+     "path": [
+      [
+       1.35,
+       -2.25,
+       -7.2,
+       12,
+       5.4,
+       0,
+       0.55
+      ],
+      [
+       1.7750000000000001,
+       -1.775,
+       -7.1000000000000005,
+       -12,
+       6.15,
+       0,
+       0.8875000000000001
+      ],
+      [
+       2.2,
+       -2.7,
+       -7.0,
+       12,
+       6.9,
+       0,
+       1.0
+      ],
+      [
+       2.625,
+       -2.225,
+       -6.9,
+       -12,
+       7.65,
+       0,
+       1.0
+      ],
+      [
+       3.05,
+       -3.15,
+       -6.8,
+       12,
+       8.4,
+       0,
+       1.0
+      ]
+     ],
+     "show": 1.35,
+     "hide": 3.05
+    }
+   ],
+   "frames": [
+    {
+     "name": "pair",
+     "pos": [
+      -0.4,
+      -6,
+      1.0
+     ],
+     "size": [
+      6.8,
+      5,
+      7.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pair",
+     "size": 0.58,
+     "az": 2,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3-0.05",
+     "on": "leo",
+     "size": "close",
+     "az": 26,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Somebody was out there.",
+   "set": "radio_hill",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -52,
+     20,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hide",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "signal_ring",
+     "pos": [
+      30,
+      -14.5,
+      74
+     ],
+     "path": [
+      [
+       0.0,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       0.6
+      ],
+      [
+       1.5,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       26
+      ]
+     ],
+     "show": 0.0,
+     "hide": 1.5,
+     "name": "signal0"
+    },
+    {
+     "prop": "signal_ring",
+     "pos": [
+      30,
+      -14.5,
+      74
+     ],
+     "path": [
+      [
+       0.45,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       0.6
+      ],
+      [
+       1.95,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       26
+      ]
+     ],
+     "show": 0.45,
+     "hide": 1.95,
+     "name": "signal1"
+    },
+    {
+     "prop": "signal_ring",
+     "pos": [
+      30,
+      -14.5,
+      74
+     ],
+     "path": [
+      [
+       0.9,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       0.6
+      ],
+      [
+       2.4,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       26
+      ]
+     ],
+     "show": 0.9,
+     "hide": 2.4,
+     "name": "signal2"
+    },
+    {
+     "prop": "signal_ring",
+     "pos": [
+      30,
+      -14.5,
+      74
+     ],
+     "path": [
+      [
+       1.35,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       0.6
+      ],
+      [
+       2.85,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       26
+      ]
+     ],
+     "show": 1.35,
+     "hide": 2.85,
+     "name": "signal3"
+    },
+    {
+     "prop": "signal_ring",
+     "pos": [
+      30,
+      -14.5,
+      74
+     ],
+     "path": [
+      [
+       1.8,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       0.6
+      ],
+      [
+       3.3,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       26
+      ]
+     ],
+     "show": 1.8,
+     "hide": 3.3,
+     "name": "signal4"
+    }
+   ],
+   "frames": [
+    {
+     "name": "tower",
+     "pos": [
+      25,
+      -14,
+      12
+     ],
+     "size": [
+      34,
+      6,
+      74
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:tower",
+     "size": 0.86,
+     "az": -6,
+     "world_az": true,
+     "height": "ground",
+     "amount": 0.4
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch",
+     0.1,
+     0.4
+    ],
+    [
+     "rise",
+     0.1,
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "So on day 365, I followed the signal.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "look": "lonely",
+   "place": {
+    "leo": [
+     -13,
+     1.0,
+     -90
+    ]
+   },
+   "signs": [
+    {
+     "text": "DAY 365",
+     "pos": [
+      -3.2,
+      -3.4,
+      9.0
+     ],
+     "size": 1.25,
+     "color": "#ffd23f",
+     "sfx": "ui_drop",
+     "show": "w2",
+     "hide": "w4-0.05"
+    }
+   ],
+   "props": [
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      0,
+      0,
+      1.9
+     ],
+     "name": "radio",
+     "scale": 0.9,
+     "yaw": 0,
+     "offset": [
+      1.75,
+      0.25
+     ],
+     "with": "leo"
+    }
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "carry",
+     "at": 0,
+     "to": [
+      17,
+      1.0
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5",
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "wide",
+     "az": -22,
+     "world_az": true,
+     "height": "chest",
+     "follow": 0.5
+    },
+    {
+     "at": "w5-0.05",
+     "on": "leo",
+     "size": 0.46,
+     "az": -40,
+     "world_az": true,
+     "height": "ground",
+     "follow": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Past the empty houses.",
+   "set": "driveway",
+   "life": [
+    0,
+    0
+   ],
+   "look": "lonely",
+   "place": {
+    "leo": [
+     -15,
+     24,
+     -90
+    ]
+   },
+   "props": [
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      0,
+      0,
+      1.9
+     ],
+     "name": "radio",
+     "scale": 0.9,
+     "yaw": 0,
+     "offset": [
+      1.75,
+      0.25
+     ],
+     "with": "leo"
+    }
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "carry",
+     "at": 0,
+     "to": [
+      8,
+      24
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": 0.36,
+     "az": -26,
+     "world_az": true,
+     "height": "chest",
+     "follow": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Up the hill.",
+   "set": "radio_hill",
+   "life": [
+    0,
+    0
+   ],
+   "slope": [
+    -40,
+    0,
+    8,
+    12
+   ],
+   "place": {
+    "leo": [
+     -12.5,
+     0.4,
+     -90
+    ]
+   },
+   "props": [
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      0,
+      0,
+      1.9
+     ],
+     "name": "radio",
+     "scale": 0.9,
+     "yaw": 0,
+     "offset": [
+      1.75,
+      0.25
+     ],
+     "with": "leo"
+    }
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "carry",
+     "at": 0,
+     "to": [
+      2,
+      0.4
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "pain"
+    }
+   ],
+   "frames": [
+    {
+     "name": "climb",
+     "pos": [
+      -8.5,
+      0,
+      7.0
+     ],
+     "size": [
+      15,
+      4,
+      11
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:climb",
+     "size": 0.55,
+     "az": -4,
+     "world_az": true,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "All the way to the radio tower.",
+   "set": "radio_hill",
+   "life": [
+    0,
+    0
+   ],
+   "slope": [
+    -40,
+    0,
+    8,
+    12
+   ],
+   "place": {
+    "leo": [
+     7,
+     1.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "carry",
+     "at": 0,
+     "to": [
+      13.5,
+      1.0
+     ],
+     "stop": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w5",
+     "turn": 20,
+     "nod": -26
+    }
+   ],
+   "props": [
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      0,
+      0,
+      1.9
+     ],
+     "name": "radio",
+     "scale": 0.9,
+     "yaw": 0,
+     "offset": [
+      1.75,
+      0.25
+     ],
+     "with": "leo"
+    },
+    {
+     "prop": "signal_ring",
+     "pos": [
+      30,
+      -14.5,
+      74
+     ],
+     "path": [
+      [
+       0.2,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       0.6
+      ],
+      [
+       1.7,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       26
+      ]
+     ],
+     "show": 0.2,
+     "hide": 1.7,
+     "name": "signal0"
+    },
+    {
+     "prop": "signal_ring",
+     "pos": [
+      30,
+      -14.5,
+      74
+     ],
+     "path": [
+      [
+       0.65,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       0.6
+      ],
+      [
+       2.15,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       26
+      ]
+     ],
+     "show": 0.65,
+     "hide": 2.15,
+     "name": "signal1"
+    },
+    {
+     "prop": "signal_ring",
+     "pos": [
+      30,
+      -14.5,
+      74
+     ],
+     "path": [
+      [
+       1.1,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       0.6
+      ],
+      [
+       2.6,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       26
+      ]
+     ],
+     "show": 1.1,
+     "hide": 2.6,
+     "name": "signal2"
+    },
+    {
+     "prop": "signal_ring",
+     "pos": [
+      30,
+      -14.5,
+      74
+     ],
+     "path": [
+      [
+       1.55,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       0.6
+      ],
+      [
+       3.05,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       26
+      ]
+     ],
+     "show": 1.55,
+     "hide": 3.05,
+     "name": "signal3"
+    },
+    {
+     "prop": "signal_ring",
+     "pos": [
+      30,
+      -14.5,
+      74
+     ],
+     "path": [
+      [
+       2.0,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       0.6
+      ],
+      [
+       3.5,
+       30,
+       -14.5,
+       0,
+       74,
+       0,
+       26
+      ]
+     ],
+     "show": 2.0,
+     "hide": 3.5,
+     "name": "signal4"
+    }
+   ],
+   "frames": [
+    {
+     "name": "the tower",
+     "pos": [
+      22,
+      -8,
+      12
+     ],
+     "size": [
+      36,
+      12,
+      74
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": 0.42,
+     "az": -20,
+     "world_az": true,
+     "height": "ground",
+     "follow": 0.5
+    },
+    {
+     "at": "w2+0.1",
+     "on": "prop:the tower",
+     "size": 0.88,
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "amount": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w2",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "8:04. The song started.",
+   "set": "radio_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -0.6,
+     -0.4,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": 0,
+     "turn": 14
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "joy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "on_air_off",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "air off",
+     "hide": "w1"
+    },
+    {
+     "prop": "on_air",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "on air",
+     "show": "w1"
+    },
+    {
+     "prop": "desk_mic",
+     "pos": [
+      -4.5,
+      1.1,
+      3.0
+     ],
+     "name": "mic",
+     "yaw": -60,
+     "scale": 1.25
+    },
+    {
+     "prop": "clock_804",
+     "pos": [
+      -4.6,
+      -8.3,
+      6.6
+     ],
+     "name": "clock",
+     "yaw": 0,
+     "scale": 1.15
+    },
+    {
+     "prop": "old_radio",
+     "pos": [
+      -5.3,
+      -0.9,
+      3.0
+     ],
+     "name": "off",
+     "yaw": -38,
+     "scale": 1.15,
+     "hide": "w1"
+    },
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      -5.3,
+      -0.9,
+      3.0
+     ],
+     "name": "radio",
+     "yaw": -38,
+     "scale": 1.15,
+     "show": "w1"
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -5.0,
+      -0.4,
+      5.2
+     ],
+     "name": "note0",
+     "path": [
+      [
+       1.2,
+       -4.25,
+       -0.4,
+       12,
+       5.2,
+       0,
+       0.55
+      ],
+      [
+       1.625,
+       -4.6499999999999995,
+       -0.30000000000000004,
+       -12,
+       5.95,
+       0,
+       0.8875000000000001
+      ],
+      [
+       2.05,
+       -3.65,
+       -0.2,
+       12,
+       6.7,
+       0,
+       1.0
+      ],
+      [
+       2.4749999999999996,
+       -4.05,
+       -0.09999999999999998,
+       -12,
+       7.45,
+       0,
+       1.0
+      ],
+      [
+       2.9,
+       -3.05,
+       0.0,
+       12,
+       8.2,
+       0,
+       1.0
+      ]
+     ],
+     "show": 1.2,
+     "hide": 2.9
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -5.0,
+      -0.4,
+      5.2
+     ],
+     "name": "note1",
+     "path": [
+      [
+       1.5,
+       -4.949999999999999,
+       -0.4,
+       12,
+       5.2,
+       0,
+       0.55
+      ],
+      [
+       1.925,
+       -3.9499999999999997,
+       -0.30000000000000004,
+       -12,
+       5.95,
+       0,
+       0.8875000000000001
+      ],
+      [
+       2.35,
+       -4.35,
+       -0.2,
+       12,
+       6.7,
+       0,
+       1.0
+      ],
+      [
+       2.775,
+       -3.35,
+       -0.09999999999999998,
+       -12,
+       7.45,
+       0,
+       1.0
+      ],
+      [
+       3.2,
+       -3.75,
+       0.0,
+       12,
+       8.2,
+       0,
+       1.0
+      ]
+     ],
+     "show": 1.5,
+     "hide": 3.2
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -5.0,
+      -0.4,
+      5.2
+     ],
+     "name": "note2",
+     "path": [
+      [
+       1.7999999999999998,
+       -4.25,
+       -0.4,
+       12,
+       5.2,
+       0,
+       0.55
+      ],
+      [
+       2.2249999999999996,
+       -4.6499999999999995,
+       -0.30000000000000004,
+       -12,
+       5.95,
+       0,
+       0.8875000000000001
+      ],
+      [
+       2.65,
+       -3.65,
+       -0.2,
+       12,
+       6.7,
+       0,
+       1.0
+      ],
+      [
+       3.0749999999999997,
+       -4.05,
+       -0.09999999999999998,
+       -12,
+       7.45,
+       0,
+       1.0
+      ],
+      [
+       3.5,
+       -3.05,
+       0.0,
+       12,
+       8.2,
+       0,
+       1.0
+      ]
+     ],
+     "show": 1.7999999999999998,
+     "hide": 3.5
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -5.0,
+      -0.4,
+      5.2
+     ],
+     "name": "note3",
+     "path": [
+      [
+       2.0999999999999996,
+       -4.949999999999999,
+       -0.4,
+       12,
+       5.2,
+       0,
+       0.55
+      ],
+      [
+       2.5249999999999995,
+       -3.9499999999999997,
+       -0.30000000000000004,
+       -12,
+       5.95,
+       0,
+       0.8875000000000001
+      ],
+      [
+       2.9499999999999997,
+       -4.35,
+       -0.2,
+       12,
+       6.7,
+       0,
+       1.0
+      ],
+      [
+       3.3749999999999996,
+       -3.35,
+       -0.09999999999999998,
+       -12,
+       7.45,
+       0,
+       1.0
+      ],
+      [
+       3.8,
+       -3.75,
+       0.0,
+       12,
+       8.2,
+       0,
+       1.0
+      ]
+     ],
+     "show": 2.0999999999999996,
+     "hide": 3.8
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -5.0,
+      -0.4,
+      5.2
+     ],
+     "name": "note4",
+     "path": [
+      [
+       2.4,
+       -4.25,
+       -0.4,
+       12,
+       5.2,
+       0,
+       0.55
+      ],
+      [
+       2.8249999999999997,
+       -4.6499999999999995,
+       -0.30000000000000004,
+       -12,
+       5.95,
+       0,
+       0.8875000000000001
+      ],
+      [
+       3.25,
+       -3.65,
+       -0.2,
+       12,
+       6.7,
+       0,
+       1.0
+      ],
+      [
+       3.675,
+       -4.05,
+       -0.09999999999999998,
+       -12,
+       7.45,
+       0,
+       1.0
+      ],
+      [
+       4.1,
+       -3.05,
+       0.0,
+       12,
+       8.2,
+       0,
+       1.0
+      ]
+     ],
+     "show": 2.4,
+     "hide": 4.1
+    }
+   ],
+   "frames": [
+    {
+     "name": "desk",
+     "pos": [
+      -2.8,
+      -1,
+      2.4
+     ],
+     "size": [
+      7.2,
+      4,
+      7.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:clock",
+     "size": 0.2,
+     "az": 6,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.5
+    },
+    {
+     "at": "w1-0.05",
+     "on": "prop:desk",
+     "size": 0.56,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w3+0.3",
+     "on": "leo",
+     "size": "medium",
+     "az": 22,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_confirm",
+     0.02,
+     0.6
+    ],
+    [
+     "ui_toggle",
+     "w1",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "But this time, it stopped.",
+   "set": "radio_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -0.6,
+     -0.4,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w4",
+     "turn": 18,
+     "nod": 10
+    }
+   ],
+   "props": [
+    {
+     "prop": "on_air",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "on air"
+    },
+    {
+     "prop": "desk_mic",
+     "pos": [
+      -4.5,
+      1.1,
+      3.0
+     ],
+     "name": "mic",
+     "yaw": -60,
+     "scale": 1.25
+    },
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      -5.3,
+      -0.9,
+      3.0
+     ],
+     "name": "radio",
+     "yaw": -38,
+     "scale": 1.15
+    },
+    {
+     "prop": "clock_804",
+     "pos": [
+      -4.6,
+      -8.3,
+      6.6
+     ],
+     "name": "clock",
+     "yaw": 0,
+     "scale": 1.15
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -5.0,
+      -0.4,
+      5.2
+     ],
+     "name": "note0",
+     "path": [
+      [
+       0.0,
+       -4.25,
+       -0.4,
+       12,
+       5.2,
+       0,
+       0.55
+      ],
+      [
+       0.425,
+       -4.6499999999999995,
+       -0.30000000000000004,
+       -12,
+       5.95,
+       0,
+       0.8875000000000001
+      ],
+      [
+       0.85,
+       -3.65,
+       -0.2,
+       12,
+       6.7,
+       0,
+       1.0
+      ],
+      [
+       1.275,
+       -4.05,
+       -0.09999999999999998,
+       -12,
+       7.45,
+       0,
+       1.0
+      ],
+      [
+       1.7,
+       -3.05,
+       0.0,
+       12,
+       8.2,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.0,
+     "hide": 1.0
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -5.0,
+      -0.4,
+      5.2
+     ],
+     "name": "note1",
+     "path": [
+      [
+       0.25,
+       -4.949999999999999,
+       -0.4,
+       12,
+       5.2,
+       0,
+       0.55
+      ],
+      [
+       0.675,
+       -3.9499999999999997,
+       -0.30000000000000004,
+       -12,
+       5.95,
+       0,
+       0.8875000000000001
+      ],
+      [
+       1.1,
+       -4.35,
+       -0.2,
+       12,
+       6.7,
+       0,
+       1.0
+      ],
+      [
+       1.525,
+       -3.35,
+       -0.09999999999999998,
+       -12,
+       7.45,
+       0,
+       1.0
+      ],
+      [
+       1.95,
+       -3.75,
+       0.0,
+       12,
+       8.2,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.25,
+     "hide": 1.0
+    },
+    {
+     "prop": "music_note",
+     "pos": [
+      -5.0,
+      -0.4,
+      5.2
+     ],
+     "name": "note2",
+     "path": [
+      [
+       0.5,
+       -4.25,
+       -0.4,
+       12,
+       5.2,
+       0,
+       0.55
+      ],
+      [
+       0.925,
+       -4.6499999999999995,
+       -0.30000000000000004,
+       -12,
+       5.95,
+       0,
+       0.8875000000000001
+      ],
+      [
+       1.35,
+       -3.65,
+       -0.2,
+       12,
+       6.7,
+       0,
+       1.0
+      ],
+      [
+       1.775,
+       -4.05,
+       -0.09999999999999998,
+       -12,
+       7.45,
+       0,
+       1.0
+      ],
+      [
+       2.2,
+       -3.05,
+       0.0,
+       12,
+       8.2,
+       0,
+       1.0
+      ]
+     ],
+     "show": 0.5,
+     "hide": 1.0
+    }
+   ],
+   "frames": [
+    {
+     "name": "desk",
+     "pos": [
+      -2.8,
+      -1,
+      2.4
+     ],
+     "size": [
+      7.2,
+      4,
+      7.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:desk",
+     "size": 0.54,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w4-0.05",
+     "on": "leo",
+     "size": "close",
+     "az": 26,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_scratch",
+     "w4",
+     0.9
+    ]
+   ]
+  },
+  {
+   "text": "And I heard a voice.",
+   "set": "radio_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -0.6,
+     -0.4,
+     52
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "walk",
+     "at": 0.05,
+     "to": [
+      -2.4,
+      0.2
+     ],
+     "stop": true
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w4",
+     "turn": 12,
+     "nod": 14
+    }
+   ],
+   "props": [
+    {
+     "prop": "on_air",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "on air"
+    },
+    {
+     "prop": "desk_mic",
+     "pos": [
+      -4.5,
+      1.1,
+      3.0
+     ],
+     "name": "mic",
+     "yaw": -60,
+     "scale": 1.25
+    },
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      -5.3,
+      -0.9,
+      3.0
+     ],
+     "name": "radio",
+     "yaw": -38,
+     "scale": 1.15
+    },
+    {
+     "prop": "clock_804",
+     "pos": [
+      -4.6,
+      -8.3,
+      6.6
+     ],
+     "name": "clock",
+     "yaw": 0,
+     "scale": 1.15
+    }
+   ],
+   "frames": [
+    {
+     "name": "lean",
+     "pos": [
+      -3.4,
+      -0.6,
+      2.2
+     ],
+     "size": [
+      6.2,
+      4,
+      6.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:lean",
+     "size": 0.5,
+     "az": 4,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.6
+    }
+   ]
+  },
+  {
+   "text": "This song is for my son, Leo.",
+   "set": "radio_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.2,
+     0.2,
+     48
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": 0,
+     "turn": 10,
+     "nod": 12
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w1",
+     "face": "teary"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w6",
+     "turn": 0,
+     "nod": -4
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w6+0.1",
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "on_air",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "on air"
+    },
+    {
+     "prop": "desk_mic",
+     "pos": [
+      -4.5,
+      1.1,
+      3.0
+     ],
+     "name": "mic",
+     "yaw": -60,
+     "scale": 1.25
+    },
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      -5.3,
+      -0.9,
+      3.0
+     ],
+     "name": "radio",
+     "yaw": -38,
+     "scale": 1.15
+    },
+    {
+     "prop": "clock_804",
+     "pos": [
+      -4.6,
+      -8.3,
+      6.6
+     ],
+     "name": "clock",
+     "yaw": 0,
+     "scale": 1.15
+    },
+    {
+     "prop": "signal_ring",
+     "pos": [
+      -5.0,
+      0.0,
+      4.1
+     ],
+     "path": [
+      [
+       0.05,
+       -5.0,
+       0.0,
+       0,
+       4.1,
+       0,
+       0.3
+      ],
+      [
+       0.9500000000000001,
+       -5.0,
+       0.0,
+       0,
+       4.1,
+       0,
+       2.4
+      ]
+     ],
+     "show": 0.05,
+     "hide": 0.9500000000000001,
+     "name": "wave0"
+    },
+    {
+     "prop": "signal_ring",
+     "pos": [
+      -5.0,
+      0.0,
+      4.1
+     ],
+     "path": [
+      [
+       0.55,
+       -5.0,
+       0.0,
+       0,
+       4.1,
+       0,
+       0.3
+      ],
+      [
+       1.4500000000000002,
+       -5.0,
+       0.0,
+       0,
+       4.1,
+       0,
+       2.4
+      ]
+     ],
+     "show": 0.55,
+     "hide": 1.4500000000000002,
+     "name": "wave1"
+    }
+   ],
+   "frames": [
+    {
+     "name": "speaker",
+     "pos": [
+      -5.2,
+      -0.6,
+      2.8
+     ],
+     "size": [
+      4.4,
+      2,
+      3.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:speaker",
+     "size": 0.4,
+     "az": -14,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.4
+    },
+    {
+     "at": "w4-0.05",
+     "on": "leo",
+     "size": "close",
+     "az": 26,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.5
+    }
+   ]
+  },
+  {
+   "text": "One year ago today, there was a red flash,",
+   "set": "radio_room",
+   "life": [
+    0,
+    0
+   ],
+   "look": "studio_day",
+   "place": {
+    "mum": [
+     -1.2,
+     0.2,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "mum",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward",
+     "face": "sad",
+     "keep": true
+    },
+    {
+     "who": "mum",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mum",
+     "do": "face",
+     "at": "w7",
+     "face": "teary"
+    },
+    {
+     "who": "mum",
+     "do": "look",
+     "at": "w3",
+     "nod": 8
+    }
+   ],
+   "props": [
+    {
+     "prop": "on_air",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "on air"
+    },
+    {
+     "prop": "desk_mic",
+     "pos": [
+      -4.5,
+      1.1,
+      3.0
+     ],
+     "name": "mic",
+     "yaw": -60,
+     "scale": 1.25
+    },
+    {
+     "prop": "missing_poster",
+     "pos": [
+      -2.0,
+      2.0,
+      1.5
+     ],
+     "name": "poster",
+     "yaw": 14,
+     "scale": 0.85
+    }
+   ],
+   "frames": [
+    {
+     "name": "mum on air",
+     "pos": [
+      -2.4,
+      0,
+      1.6
+     ],
+     "size": [
+      6.6,
+      3,
+      6.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mum on air",
+     "size": 0.52,
+     "az": 2,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.4
+    },
+    {
+     "at": "w5-0.05",
+     "on": "mum",
+     "size": "close",
+     "az": 24,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "fx": [
+    [
+     "flash",
+     0,
+     {
+      "color": "#fff0d0",
+      "half": 2,
+      "peak": 0.45,
+      "frames": 6
+     }
+    ]
+   ]
+  },
+  {
+   "text": "and he disappeared.",
+   "set": "radio_room",
+   "life": [
+    0,
+    0
+   ],
+   "look": "studio_day",
+   "place": {
+    "mum": [
+     -1.2,
+     0.2,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "mum",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward",
+     "face": "cry",
+     "keep": true
+    },
+    {
+     "who": "mum",
+     "do": "look",
+     "at": 0.1,
+     "nod": 18
+    }
+   ],
+   "props": [
+    {
+     "prop": "on_air",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "on air"
+    },
+    {
+     "prop": "desk_mic",
+     "pos": [
+      -4.5,
+      1.1,
+      3.0
+     ],
+     "name": "mic",
+     "yaw": -60,
+     "scale": 1.25
+    },
+    {
+     "prop": "missing_poster",
+     "pos": [
+      -1.7,
+      2.2,
+      2.2
+     ],
+     "name": "poster",
+     "yaw": 6,
+     "scale": 1.25
+    }
+   ],
+   "frames": [
+    {
+     "name": "sheet",
+     "pos": [
+      -1.7,
+      2.0,
+      2.0
+     ],
+     "size": [
+      3.2,
+      1,
+      3.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:sheet",
+     "size": 0.48,
+     "az": 6,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.5
+    }
+   ],
+   "caption_y": 0.8
+  },
+  {
+   "text": "That's when I realised.",
+   "set": "radio_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -2.2,
+     0.2,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 0
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "terror"
+    }
+   ],
+   "props": [
+    {
+     "prop": "on_air",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "on air"
+    },
+    {
+     "prop": "desk_mic",
+     "pos": [
+      -4.5,
+      1.1,
+      3.0
+     ],
+     "name": "mic",
+     "yaw": -60,
+     "scale": 1.25
+    },
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      -5.3,
+      -0.9,
+      3.0
+     ],
+     "name": "radio",
+     "yaw": -38,
+     "scale": 1.15
+    },
+    {
+     "prop": "clock_804",
+     "pos": [
+      -4.6,
+      -8.3,
+      6.6
+     ],
+     "name": "clock",
+     "yaw": 0,
+     "scale": 1.15
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "close",
+     "az": 8,
+     "world_az": true,
+     "height": "chest",
+     "amount": 1.0
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "The world never ended.",
+   "set": "school_front",
+   "life": [
+    3,
+    1
+   ],
+   "look": "day",
+   "place": {
+    "leo": [
+     0,
+     1.6,
+     0
+    ],
+    "jax": [
+     -4.8,
+     0.6,
+     -20
+    ],
+    "tess": [
+     -2.7,
+     -4.6,
+     0
+    ],
+    "ben": [
+     4.8,
+     0.6,
+     20
+    ],
+    "kai": [
+     2.7,
+     -4.6,
+     0
+    ],
+    "nora": [
+     -8.2,
+     -4.8,
+     -10
+    ],
+    "teacher": [
+     8.2,
+     -4.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "hide",
+     "at": "w2-0.1"
+    },
+    {
+     "who": "jax",
+     "do": "wave",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "tess",
+     "do": "laugh",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "hop",
+     "at": 0.3
+    },
+    {
+     "who": "kai",
+     "do": "wave",
+     "at": 0.3,
+     "face": "joy"
+    },
+    {
+     "who": "nora",
+     "do": "hop",
+     "at": 0.7
+    },
+    {
+     "who": "teacher",
+     "do": "wave",
+     "at": 0.5
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "pos": [
+      4.2,
+      2.4,
+      0
+     ],
+     "name": "ball",
+     "path": [
+      [
+       0,
+       4.2,
+       2.4,
+       0,
+       0
+      ],
+      [
+       0.5,
+       1.0,
+       2.6,
+       0,
+       2.2
+      ],
+      [
+       1.0,
+       -2.4,
+       2.4,
+       0,
+       0
+      ],
+      [
+       1.6,
+       -5.4,
+       2.0,
+       0,
+       1.5
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "row",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      13.5,
+      5,
+      9
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:row",
+     "size": 0.5,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "move": "pull",
+     "amount": 0.6
+    }
+   ],
+   "fx": [
+    [
+     "flash",
+     0,
+     {
+      "color": "#ffffff",
+      "half": 3,
+      "peak": 0.8,
+      "frames": 9
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "thud",
+     0,
+     0.7
+    ],
+    [
+     "whoosh",
+     0,
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "Everyone was still there.",
+   "set": "park",
+   "life": [
+    4,
+    2
+   ],
+   "look": "day",
+   "place": {
+    "ben": [
+     -4.4,
+     -2.4,
+     -20
+    ],
+    "zoe": [
+     4.6,
+     -2.4,
+     20
+    ],
+    "mum": [
+     0.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "ben",
+     "do": "wave",
+     "at": 0.1,
+     "face": "joy"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "zoe",
+     "do": "hop",
+     "at": 0.2
+    },
+    {
+     "who": "zoe",
+     "do": "hop",
+     "at": 0.7
+    },
+    {
+     "who": "mum",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mum",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward",
+     "face": "sad",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "missing_poster",
+     "pos": [
+      0.2,
+      3.5,
+      1.25
+     ],
+     "name": "poster",
+     "yaw": 0,
+     "scale": 0.95
+    }
+   ],
+   "frames": [
+    {
+     "name": "day out",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      10.2,
+      4,
+      8.6
+     ]
+    },
+    {
+     "name": "her",
+     "pos": [
+      0.2,
+      2.4,
+      1.6
+     ],
+     "size": [
+      4.0,
+      2,
+      5.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:day out",
+     "size": 0.52,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w2+0.1",
+     "on": "prop:her",
+     "size": 0.52,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.5
+    }
+   ],
+   "caption_y": 0.8
+  },
+  {
+   "text": "I was the one",
+   "set": "driveway",
+   "life": [
+    0,
+    0
+   ],
+   "look": "red_sky",
+   "place": {
+    "mum": [
+     2.6,
+     -1.6,
+     14
+    ],
+    "leo": [
+     -2.8,
+     0.4,
+     -14
+    ]
+   },
+   "do": [
+    {
+     "who": "mum",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mum",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "vanish",
+     "at": "w3+0.12"
+    }
+   ],
+   "props": [
+    {
+     "prop": "red_ring",
+     "pos": [
+      0,
+      -40,
+      0.2
+     ],
+     "path": [
+      [
+       0,
+       0,
+       -40,
+       0,
+       0.2,
+       0,
+       3
+      ],
+      [
+       "w3+0.3",
+       0,
+       -40,
+       0,
+       0.2,
+       0,
+       60
+      ]
+     ],
+     "show": 0,
+     "hide": "w3+0.3",
+     "name": "ring"
+    }
+   ],
+   "frames": [
+    {
+     "name": "both",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      9.0,
+      4,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:both",
+     "size": 0.48,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "kick": "w3"
+    }
+   ],
+   "fx": [
+    [
+     "flash",
+     "w3+0.08",
+     {
+      "color": "#ff2a18",
+      "half": 3,
+      "peak": 1.0,
+      "frames": 10
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.7
+    ],
+    [
+     "thud",
+     "w3+0.05",
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "who disappeared.",
+   "set": "driveway",
+   "life": [
+    0,
+    0
+   ],
+   "look": "day",
+   "place": {
+    "mum": [
+     2.6,
+     -1.6,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "mum",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mum",
+     "do": "turn",
+     "at": 0.1,
+     "yaw": 60
+    },
+    {
+     "who": "mum",
+     "do": "run",
+     "at": 0.35,
+     "to": [
+      -1.6,
+      0.6
+     ],
+     "stop": true
+    },
+    {
+     "who": "mum",
+     "do": "turn",
+     "at": "w1+0.7",
+     "yaw": 0
+    },
+    {
+     "who": "mum",
+     "do": "pose",
+     "at": "w1+0.8",
+     "pose": "hands_on_face",
+     "face": "cry",
+     "keep": true
+    }
+   ],
+   "frames": [
+    {
+     "name": "both",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      9.0,
+      4,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:both",
+     "size": 0.48,
+     "az": 0,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w1+0.72",
+     "on": "mum",
+     "size": "medium",
+     "az": 8,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "fx": [
+    [
+     "sparkle",
+     0.02,
+     {
+      "pos": [
+       -2.8,
+       0.4,
+       2.6
+      ],
+      "n": 5,
+      "area": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "text": "I grabbed the microphone. \"Mum?\"",
+   "set": "radio_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     0.0,
+     0.8,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -2.2,
+      0.8
+     ],
+     "stop": true
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": "w3-0.1",
+     "item": "hand_mic"
+    },
+    {
+     "who": "leo",
+     "do": "turn",
+     "at": "w3",
+     "yaw": 16
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w3+0.1",
+     "pose": {
+      "rarm.swing": 96,
+      "rarm.twist": 30,
+      "larm.swing": 6,
+      "head.nod": 6
+     },
+     "face": "teary",
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w4",
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w4+0.5",
+     "face": "teary"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "teary"
+    }
+   ],
+   "props": [
+    {
+     "prop": "on_air",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "on air"
+    },
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      -5.3,
+      -0.9,
+      3.0
+     ],
+     "name": "radio",
+     "yaw": -38,
+     "scale": 1.15
+    },
+    {
+     "prop": "clock_804",
+     "pos": [
+      -4.6,
+      -8.3,
+      6.6
+     ],
+     "name": "clock",
+     "yaw": 0,
+     "scale": 1.15
+    },
+    {
+     "prop": "desk_mic",
+     "pos": [
+      -4.5,
+      1.1,
+      3.0
+     ],
+     "name": "microphone",
+     "yaw": -60,
+     "scale": 1.25,
+     "hide": "w3-0.1"
+    }
+   ],
+   "frames": [
+    {
+     "name": "reach",
+     "pos": [
+      -2.6,
+      0.2,
+      1.4
+     ],
+     "size": [
+      6.8,
+      3,
+      6.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:reach",
+     "size": 0.52,
+     "az": 2,
+     "world_az": true,
+     "height": "chest",
+     "kick": "w3-0.1"
+    },
+    {
+     "at": "w4-0.12",
+     "on": "leo",
+     "size": "close",
+     "az": 12,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.6
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     "w3-0.1",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "The radio went quiet.",
+   "set": "radio_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -0.3,
+     0.4,
+     34
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "hand_mic"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0.03,
+     "pose": {
+      "rarm.swing": 96,
+      "rarm.twist": 30,
+      "larm.swing": 6,
+      "head.nod": 6
+     },
+     "face": "teary",
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "worried"
+    }
+   ],
+   "props": [
+    {
+     "prop": "on_air_off",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "on air"
+    },
+    {
+     "prop": "clock_804",
+     "pos": [
+      -4.6,
+      -8.3,
+      6.6
+     ],
+     "name": "clock",
+     "yaw": 0,
+     "scale": 1.15
+    },
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      -5.3,
+      -0.9,
+      3.0
+     ],
+     "name": "radio",
+     "yaw": -38,
+     "scale": 1.15,
+     "hide": "w3"
+    },
+    {
+     "prop": "old_radio",
+     "pos": [
+      -5.3,
+      -0.9,
+      3.0
+     ],
+     "name": "off",
+     "yaw": -38,
+     "scale": 1.15,
+     "show": "w3"
+    }
+   ],
+   "frames": [
+    {
+     "name": "silence",
+     "pos": [
+      -2.6,
+      -0.4,
+      1.6
+     ],
+     "size": [
+      7.4,
+      4,
+      6.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:radio",
+     "size": 0.3,
+     "az": -20,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.3
+    },
+    {
+     "at": "w3+0.15",
+     "on": "prop:silence",
+     "size": 0.5,
+     "az": 4,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_toggle",
+     "w3",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "And then...",
+   "set": "radio_room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     0.2,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": 0.1,
+     "nod": 20
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": 1.55,
+     "nod": -4,
+     "turn": 20
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 1.55,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "on_air_off",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "air off",
+     "hide": 1.5
+    },
+    {
+     "prop": "on_air",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "on air",
+     "show": 1.5
+    },
+    {
+     "prop": "old_radio",
+     "pos": [
+      -5.3,
+      -0.9,
+      3.0
+     ],
+     "name": "off",
+     "yaw": -38,
+     "scale": 1.15,
+     "hide": 1.5
+    },
+    {
+     "prop": "old_radio_on",
+     "pos": [
+      -5.3,
+      -0.9,
+      3.0
+     ],
+     "name": "radio",
+     "yaw": -38,
+     "scale": 1.15,
+     "show": 1.5
+    }
+   ],
+   "frames": [
+    {
+     "name": "alone",
+     "pos": [
+      -1.6,
+      -2,
+      0
+     ],
+     "size": [
+      13,
+      6,
+      11.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:alone",
+     "size": 0.6,
+     "az": 0,
+     "world_az": true,
+     "height": "chest",
+     "move": "push",
+     "amount": 0.8
+    },
+    {
+     "at": 1.45,
+     "on": "prop:radio",
+     "size": 0.32,
+     "az": -20,
+     "world_az": true,
+     "height": "chest"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch",
+     1.5,
+     0.7
+    ],
+    [
+     "ui_toggle",
+     1.5,
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "\"Leo?\"",
+   "set": "radio_room",
+   "life": [
+    0,
+    0
+   ],
+   "look": "studio_day",
+   "place": {
+    "mum": [
+     -2.0,
+     0.6,
+     16
+    ]
+   },
+   "do": [
+    {
+     "who": "mum",
+     "do": "look",
+     "at": 0,
+     "nod": 16
+    },
+    {
+     "who": "mum",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mum",
+     "do": "look",
+     "at": 0.08,
+     "nod": -4
+    },
+    {
+     "who": "mum",
+     "do": "shock",
+     "at": 0.08
+    },
+    {
+     "who": "mum",
+     "do": "face",
+     "at": 0.75,
+     "face": "teary"
+    }
+   ],
+   "props": [
+    {
+     "prop": "on_air",
+     "pos": [
+      3.0,
+      -8.4,
+      9.3
+     ],
+     "name": "on air"
+    },
+    {
+     "prop": "desk_mic",
+     "pos": [
+      -4.5,
+      1.1,
+      3.0
+     ],
+     "name": "mic",
+     "yaw": -60,
+     "scale": 1.25
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mum",
+     "size": "close",
+     "az": 14,
+     "world_az": true,
+     "height": "chest",
+     "amount": 0.9
+    }
+   ],
+   "caption_y": 0.8
+  }
+ ]
+}

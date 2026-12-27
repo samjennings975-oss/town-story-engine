@@ -1120,7 +1120,139 @@ def power_aura(k):                                    # golden rays standing rou
     S.point((0, 3.2, 3.0), "#ffe08a", 260.0, 1.5).parent = k.root
 
 
+# ------------------------------------------------------------------ 8:04 (the end of the world)
+
+def _radio(k, on):
+    wood, dark, cream = "#8a4b2a", "#2b1c16", "#f0dfb8"
+    k.box((2.6, 1.0, 1.7), (0, 0, 0.95), wood, bevel=0.22, rough=0.4)
+    k.box((1.25, 0.1, 1.2), (-0.55, 0.5, 0.95), cream, bevel=0.05, rough=0.8)
+    for i in range(6):
+        k.box((1.1, 0.06, 0.07), (-0.55, 0.57, 0.5 + 0.18 * i), "#b89a68", bevel=0.01)
+    d = k.box((0.95, 0.1, 0.55), (0.68, 0.5, 1.25), "#ffd27a" if on else "#5b4a35", bevel=0.04)
+    if on:
+        _glow(k, d, "#ffcf6e", 3.0)
+        S.point((0.4, 1.6, 1.4), "#ffbe5c", 90.0, 0.4).parent = k.root
+    k.box((0.05, 0.05, 0.5), (0.8, 0.57, 1.25), "#d7263d", bevel=0.0)
+    for x in (0.42, 0.94):
+        k.cyl(0.19, 0.2, (x, 0.57, 0.6), dark, rot=(90, 0, 0), sides=16)
+    k.cyl(0.035, 2.0, (1.45, -0.2, 2.6), "#cfd6df", rot=(0, 22, 0), sides=8, rough=0.2)
+    k.sphere(0.08, (1.83, -0.2, 3.52), "#cfd6df")
+    for x in (-1.0, 1.0):
+        k.box((0.3, 0.8, 0.12), (x, 0, 0.06), dark, bevel=0.02)
+
+
+def old_radio(k):
+    _radio(k, False)
+
+
+def old_radio_on(k):
+    _radio(k, True)
+
+
+def _clock(k, txt):
+    k.box((3.0, 0.9, 1.4), (0, 0, 0.75), "#23262f", bevel=0.18)
+    k.box((2.7, 0.08, 1.1), (0, 0.45, 0.77), "#140506", bevel=0.03)
+    t = S_text(txt, (0, 0.52, 0.77), 1.12, "#ff3b30")
+    t.parent = k.root
+    _glow(k, t, "#ff3b30", 3.5)
+
+
+def clock_803(k):
+    _clock(k, "8:03")
+
+
+def clock_804(k):
+    _clock(k, "8:04")
+
+
+def cake(k):
+    k.cyl(1.3, 0.1, (0, 0, 0.05), "#f7f7f4", sides=32, rough=0.2)
+    k.cyl(1.1, 0.8, (0, 0, 0.5), "#7a4326", sides=32, rough=0.7, bevel=0.08)
+    k.cyl(1.14, 0.2, (0, 0, 0.95), "#ff8fc0", sides=32, rough=0.4, bevel=0.08)
+    k.cyl(0.72, 0.65, (0, 0, 1.35), "#7a4326", sides=28, rough=0.7, bevel=0.06)
+    k.cyl(0.76, 0.18, (0, 0, 1.72), "#fff4e6", sides=28, rough=0.4, bevel=0.06)
+    for i in range(10):
+        a = i * math.pi / 5
+        k.sphere(0.13, (0.98 * math.cos(a), 0.98 * math.sin(a), 1.1), "#fff4e6")
+    for i in range(6):
+        a = i * math.pi / 3
+        k.sphere(0.12, (0.6 * math.cos(a), 0.6 * math.sin(a), 1.86), "#e02437", rough=0.2)
+    k.sphere(0.2, (0, 0, 1.95), "#e02437", rough=0.2)
+
+
+def place_setting(k):
+    k.cyl(0.75, 0.08, (0, 0, 0.04), "#fbfbf8", sides=24, rough=0.25)
+    k.cyl(0.5, 0.03, (0, 0, 0.09), "#dfe8f2", sides=24, rough=0.25)
+    k.box((0.1, 0.9, 0.05), (-0.95, 0, 0.03), "#cfd6df", rough=0.2, bevel=0.01)
+    k.box((0.1, 0.9, 0.05), (0.95, 0, 0.03), "#cfd6df", rough=0.2, bevel=0.01)
+
+
+def missing_poster(k):
+    k.box((2.0, 0.06, 2.7), (0, 0, 1.35), "#fffdf5", bevel=0.01, rough=0.9)
+    k.box((2.0, 0.02, 0.62), (0, 0.04, 2.37), "#d7263d", bevel=0.0)
+    S_text("MISSING", (0, 0.07, 2.37), 0.42, "#ffffff").parent = k.root
+    k.box((1.24, 0.03, 1.24), (0, 0.04, 1.36), "#bcd9f2", bevel=0.0)
+    k.box((0.66, 0.05, 0.62), (0, 0.06, 1.4), "#f3c6a5", bevel=0.05)
+    k.box((0.76, 0.07, 0.24), (0, 0.06, 1.72), "#4a2c1a", bevel=0.05)
+    k.box((0.9, 0.05, 0.3), (0, 0.06, 0.9), "#e0322f", bevel=0.03)
+    for x in (-0.15, 0.15):
+        k.box((0.07, 0.03, 0.14), (x, 0.1, 1.44), "#111111", bevel=0.0)
+    k.box((0.24, 0.03, 0.05), (0, 0.1, 1.24), "#111111", bevel=0.0)
+    S_text("LEO", (0, 0.07, 0.42), 0.56, "#111111").parent = k.root
+
+
+def desk_mic(k):
+    k.cyl(0.38, 0.12, (0, 0, 0.06), "#1f2430", sides=20)
+    k.cyl(0.06, 1.0, (0, 0, 0.6), "#cfd6df", sides=10, rough=0.2)
+    k.cyl(0.27, 0.75, (0, 0.05, 1.45), "#cfd6df", sides=18, rough=0.25, bevel=0.12)
+    for i in range(4):
+        k.torus(0.275, 0.022, (0, 0.05, 1.22 + i * 0.15), "#3b4252", seg=18, ring=6)
+
+
+def hand_mic(k):
+    k.cyl(0.13, 0.9, (0, 0, 0.45), "#1f2430", sides=14)
+    k.sphere(0.28, (0, 0, 1.1), "#cfd6df", rough=0.3)
+    k.cyl(0.2, 0.08, (0, 0, 0.9), "#d7263d", sides=14)
+
+
+def signal_ring(k):                                   # upright circle facing +y: grow it along a path's scale
+    _glow(k, k.torus(1.0, 0.035, (0, 0, 0), "#7fe3ff", rot=(90, 0, 0), seg=48, ring=6), "#7fe3ff", 3.5)
+
+
+def red_ring(k):                                      # flat on the ground: the flash racing across the town
+    _glow(k, k.torus(1.0, 0.05, (0, 0, 0.1), "#ff3a1e", seg=64, ring=8), "#ff3a1e", 6.0)
+    _glow(k, k.torus(0.93, 0.03, (0, 0, 0.16), "#ffd0a0", seg=64, ring=8), "#ffd0a0", 6.0)
+
+
+def music_note(k):
+    c = "#ffb81f"
+    for x in (-0.3, 0.3):
+        _glow(k, k.sphere(0.2, (x, 0, 0.2), c, scale=(1.2, 0.6, 0.85)), c, 1.15)
+        _glow(k, k.box((0.08, 0.1, 0.95), (x + 0.17, 0, 0.65), c, bevel=0.01), c, 1.15)
+    _glow(k, k.box((0.68, 0.1, 0.18), (0.17, 0, 1.12), c, bevel=0.01), c, 1.15)
+
+
+def _air(k, on):
+    k.box((4.2, 0.3, 1.5), (0, 0, 0.75), "#1b1d25", bevel=0.08)
+    p = k.box((3.9, 0.08, 1.2), (0, 0.16, 0.75), "#ff2b2b" if on else "#4b1a1c", bevel=0.03)
+    t = S_text("ON AIR", (0, 0.24, 0.75), 0.86, "#ffffff" if on else "#8a5a5a")
+    t.parent = k.root
+    if on:
+        _glow(k, p, "#ff2b2b", 1.8)
+        _glow(k, t, "#ffffff", 3.0)
+        S.point((0, 1.8, 0.4), "#ff4a3c", 160.0, 0.6).parent = k.root
+
+
+def on_air(k):
+    _air(k, True)
+
+
+def on_air_off(k):
+    _air(k, False)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
+    "old_radio old_radio_on clock_803 clock_804 cake place_setting missing_poster desk_mic hand_mic signal_ring red_ring music_note on_air on_air_off "
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "

@@ -3,7 +3,7 @@ rule: at 8:04 the sky turned red and everyone on Earth disappeared, except me
 twist: they never disappeared. I did. (The opening flash is shown again from Mum's side.)
 cast: I (Leo = red), Mum (mom), a teacher and kids for the world before and after
 music: an original slow, sad 1960s-style ballad, no words. It is Mum's song and comes out of the radio in the story.
-status: waiting for sam's OK
+status: approved by sam 2026-12-27
 
 ## Script
 At 8:04, the sky turned red, and everyone on Earth disappeared.

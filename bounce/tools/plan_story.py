@@ -33,7 +33,7 @@ drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (ou
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
 lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
-skate (path, until, style pro|wobbly), laugh (until), props "with": actor + "offset", beat "fx", soar (path [[time, x, y, z]], style super|stand|push|tumble, yaw). Beat "wear": {"man": ["scarf", "skates"]} (also plan-wide),
+skate (path, until, style pro|wobbly), laugh (until), props "with": actor + "offset", beat "fx", soar (path [[time, x, y, z]], style super|stand|push|tumble, yaw). Beat "slope": [x0, z0, x1, z1] = walking up a ramp along x. Beat "wear": {"man": ["scarf", "skates"]} (also plan-wide),
 "lying": {"man": [x, y, yaw]} opens on the back, "turkeys" with style "donkey" take "acts" (moves/donkey_moves.py).
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
@@ -679,6 +679,11 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].fly_start = float(h)
             fly_to(actors[name], 0.0, float(h), 0.0)
+    if b.get("slope"):                                  # "slope": [x0, z0, x1, z1]: everyone walks up a ramp along x (radio_hill)
+        x0_, z0_, x1_, z1_ = b["slope"]
+        for a_ in actors.values():
+            a_.soars = True
+            a_.layer(lambda q, t: {"root.z": z0_ + (z1_ - z0_) * min(1.0, max(0.0, (q._raw("root.x", t) - x0_) / (x1_ - x0_)))})
     at = lambda v: _at(b, v, T0)  # noqa: E731
     dur = S.duration
     busy, falls, walkers, reactions = set(), [], [], []
@@ -1051,7 +1056,8 @@ def build_beat(plan, i):
                         lp["path"][k_] = lp["path"][k_] + (pz,)
             if pr.get("with"):          # goes along with an actor: "with": "doc", "offset": [dx, dy(, dz)]
                 o, off = actors[pr["with"]], list(pr.get("offset", [0, 0])) + [0.0]
-                lp["path"] = [(k / FPS, o.value("root.x", k / FPS) + off[0], o.value("root.y", k / FPS) + off[1], pr.get("yaw", 0), pz + off[2])
+                up = (lambda t: z0_ + (z1_ - z0_) * min(1.0, max(0.0, (o.value("root.x", t) - x0_) / (x1_ - x0_)))) if b.get("slope") else (lambda t: 0.0)
+                lp["path"] = [(k / FPS, o.value("root.x", k / FPS) + off[0], o.value("root.y", k / FPS) + off[1], pr.get("yaw", 0), pz + off[2] + up(k / FPS))
                               for k in range(int(dur * FPS) + 1)]
             if pr.get("show") is not None or pr.get("hide") is not None:      # {"show": "w3", "hide": "w9"}
                 sh = at(pr["show"]) if pr.get("show") is not None else 0.0
