@@ -189,7 +189,7 @@ def check(S, fps=12):
     for k, (t0, cam) in enumerate(cuts):
         t1 = cuts[k + 1][0] if k + 1 < len(cuts) else S.duration
         info = getattr(cam, "info", None) or {}
-        subs = [a for a in info.get("subjects", []) if a.visible_at(t0 + 0.05)]
+        subs = [a for a in info.get("subjects", []) if a.visible_at(t0 + 0.05) or getattr(a, "donkey", False)]
         if not subs:
             continue
         seen = set()

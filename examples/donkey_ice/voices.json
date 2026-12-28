@@ -1,0 +1,109 @@
+{
+ "voices": {
+  "n": {
+   "voice": "lively"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "One winter morning, a donkey and an old man came to a frozen lake.",
+   "gap": 0.45
+  },
+  {
+   "who": "n",
+   "text": "The village lay on the far side, its chimneys smoking.",
+   "gap": 0.6
+  },
+  {
+   "who": "n",
+   "text": "The donkey stepped out first.",
+   "gap": 0.5
+  },
+  {
+   "who": "n",
+   "text": "His legs went four ways at once and he landed hard on his belly.",
+   "gap": 0.7
+  },
+  {
+   "who": "n",
+   "text": "He crawled back to the bank, shook off the snow and said, \"Never again. Ice is the enemy.\"",
+   "gap": 0.8
+  },
+  {
+   "who": "n",
+   "text": "The old man stepped out next. He fell just as hard.",
+   "gap": 0.6
+  },
+  {
+   "who": "n",
+   "text": "He lay there a moment, looking at the sky, then began to laugh.",
+   "gap": 0.7
+  },
+  {
+   "who": "n",
+   "text": "\"What's funny?\" said the donkey. \"You fell, same as me.\"",
+   "gap": 0.5
+  },
+  {
+   "who": "n",
+   "text": "\"I did,\" said the old man.",
+   "gap": 0.35
+  },
+  {
+   "who": "n",
+   "text": "\"But I learned three things on the way down. I leaned too far back, my boots are wrong, and the ice held.\"",
+   "gap": 0.8
+  },
+  {
+   "who": "n",
+   "text": "The donkey took the long road round the lake.",
+   "gap": 0.5
+  },
+  {
+   "who": "n",
+   "text": "The old man went home, rubbed his hip, and spent the evening by the fire fixing two old blades to his boots.",
+   "gap": 0.8
+  },
+  {
+   "who": "n",
+   "text": "The next day he fell four times. The day after, twice.",
+   "gap": 0.6
+  },
+  {
+   "who": "n",
+   "text": "By the end of the week he was crossing the lake in long, easy curves, while the donkey was still plodding along the shore.",
+   "gap": 0.7
+  },
+  {
+   "who": "n",
+   "text": "\"Weren't you afraid of falling again?\" the donkey called.",
+   "gap": 0.5
+  },
+  {
+   "who": "n",
+   "text": "\"Of course,\" the old man called back. \"But you remembered the fall, and I remembered the ice.\"",
+   "gap": 1.0
+  },
+  {
+   "who": "n",
+   "text": "Every winter after that, the donkey told everyone how dangerous the lake was.",
+   "gap": 0.5
+  },
+  {
+   "who": "n",
+   "text": "He was right, too.",
+   "gap": 0.5
+  },
+  {
+   "who": "n",
+   "text": "He just never found out it was also the shortest way home, and the most beautiful.",
+   "gap": 1.0
+  },
+  {
+   "who": "n",
+   "text": "The donkey learns to avoid the ice. The wise man learns to skate.",
+   "gap": 1.6
+  }
+ ]
+}
