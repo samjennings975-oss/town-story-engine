@@ -295,8 +295,8 @@ class Film(K.Serious):
         mid = MIDDLE * (1 - close) + self.limit * (1 - H.S ** max(0, depth)) if not full else self.limit * (1 - H.S ** depth)
         if far > 0:
             px = math.exp(lerp(math.log(px), math.log(WHOLE), far))
-            k = min(1, (WHOLE / px) ** 1.0)
-            mid = lerp(self.limit, MIDDLE, k)
+            k = min(1, max(0, math.log(px / WHOLE) / math.log(330 / WHOLE)))
+            mid = self.limit * (1 - 330 / px) if px > 330 else MIDDLE * (1 - k)      # the same way back as it came in
         az = knots(t, 0.0, (SPLIT - 0.2, 2.4, AZ), (OUT + 0.4, 2.0, 0.15)) + (-0.42 + 0.115 * t) * (1 - ease(t, BALL, 3.2)) + 0.12 * max(0, t - OUT - 1.0)
         el = knots(t, 0.16, (SPLIT, 2.0, EL), (OUT + 0.3, 1.8, 0.16))
         px *= 1 + 0.09 * ease(t, -1.5, 5) * (1 - ease(t, BACK, 1.6))
