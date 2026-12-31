@@ -56,7 +56,7 @@ HITS = [(w(0, "brother"), "hit", .6, None), (w(1, "bell"), "ring", .5, None), (w
         (w(7, "late", .24), "land", .9, (14, -4, 1)), (w(7, "single", .2), "bite", .6, None), (w(7, "day", .25), "land", 1, (14, -5, 1)),
         (w(8, "made"), "stamp", .8, None), (w(8, "one"), "stamp", .8, None), (w(9, "window", -.05), "stamp", 1.2, None), (w(10, "rang"), "ring", 1.2, None),
         *[(t, "boom", .8 + .15 * q, None) for q, t in enumerate(BOOMS)], (w(12, "locked", .06), "land", .8, None), (GLASS, "glass", .8, None), (w(13, "window", .22), "land", .7, (-15, 2, .3)),
-        (w(14, "threw"), "hit", .3, None), (w(14, "ate"), "bite", .8, "giant:mouth"), (w(15, "threw"), "hit", .3, None), (w(15, "ate"), "bite", 1, "giant:mouth"),
+        (w(14, "threw"), "hit", .3, None), (w(14, "ate"), "bite", .8, "giant:mouth"), (w(15, "threw"), "hit", .3, None), (w(15, "ate"), "bite", .45, "giant:mouth"),
         (w(16, "picked", .14), "hit", .7, None), (w(17, "rule"), "stamp", 1, None), (w(17, "outside", .1), "hit", .5, None), (w(19, "rang"), "ring", 1, None), (w(19, "again", .02), "ring", 1.2, None),
         (w(20, "stopped"), "stamp", .8, None), (w(20, "foot", .02), "stamp", .8, None), (BITE, "big", 1.4, "giant:mouth"), *[(t, "gulp", .9, None) for t in GULPS],
         (VAN, "land", 1.3, (0, 40, .4)), (w(24, "because"), "stamp", .5, None), (w(24, "ring"), "ring", .9, None)]
@@ -178,7 +178,7 @@ def text(c, s, x, y, size, col, edge=0x08040F, tilt=0.0, k=1.0, a=1.0, face=None
 
 
 # captions that would cover a face go somewhere else: (scene, from this word number, height)
-PLACES = [(8, 7, 1560), (9, 3, 1600), (9, 7, 1420), (17, 2, 1620), (17, 4, 1420), (7, 0, 1560), (7, 3, 1420), (16, 4, 1560), (16, 7, 1420)]
+PLACES = [(8, 7, 1560), (9, 3, 1600), (9, 7, 1420), (17, 2, 1620), (17, 4, 1420), (7, 0, 1560), (7, 3, 1420), (16, 4, 1560), (16, 7, 1420), (19, 10, 1580)]
 
 
 def caption(c, t):

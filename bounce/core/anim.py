@@ -372,6 +372,8 @@ class Actor:
         for tt, n in self.face_keys:
             if tt <= t:
                 cur = n
+        if cur is None and self.face_keys and self.face_keys[0][0] < 0.04:      # a face set at the very start counts from the first picture
+            cur = self.face_keys[0][1]
         return cur
 
     def visible_at(self, t):
