@@ -242,7 +242,7 @@ def caption(c, t):
         text(c, word.lower() if i < 40 or j != 4 else word, 540, y, 124, WHITE, face=SOFT)
         return
     col = LOUD.get(word.lower(), WHITE)
-    if i in (39, 26) and word.lower() == "three" or i == 7:
+    if i == 10:
         col = WHITE
     big = col != WHITE
     pop = 1 + (.7 if big else .35) * (1 - clamp(u / .11)) ** 2 + (.02 * math.sin(t * 60) if big and u < .3 else 0)
