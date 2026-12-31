@@ -61,7 +61,7 @@ HITS = [(OFF, "off", 1, (0, 0, 4)), (w(4, "two"), "stamp", .8, None), (w(5, "tre
         (w(20, "birds"), "puff", .8, "ben"), (GRAB, "big", 1.4, TIP), (w(22, "forward", .02), "clunk", 1.3, (0, -34, 60)), (BACK, "big", 1.3, (-1.4, -33.5, 58)), (w(26, "mile"), "off", 1, None),
         (w(27, "falling"), "boom", .7, None), (w(28, "hand", .06), "clunk", 1.2, TIP), (w(29, "stopped", .04), "stop", 1, None), (w(30, "forward", .05), "clunk", 1.2, TIP), (w(31, "dropped"), "yank", 1, None),
         (w(32, "back", .05), "clunk", 1.2, TIP), (w(33, "stopped", .04), "stop", 1, None), (w(34, "drop", .05), "clunk", 1.2, TIP), (w(35, "stop", .06), "stop", 1, None), (w(36, "drop", .05), "clunk", 1.2, TIP),
-        (w(37, "stop", .06), "stop", 1, None), (w(38, "ground"), "land", .5, (0.2, 1.2, .3)), (w(39, "hero", -.03), "big", 1, (0, 1.4, 5)), (END - .02, "glass", 1.3, None)]
+        (w(37, "stop", .06), "stop", 1, None), (w(38, "ground"), "land", .9, (0.2, 1.2, .3)), (w(39, "hero", -.03), "big", 1, (0, 1.4, 5)), (END - .02, "glass", 1.3, None)]
 SHAKE = dict(off=50, hit=26, glass=80, boom=54, stamp=12, land=40, big=66, rip=50, yank=26, clunk=30, stop=14, puff=10)
 BLOOM = ("big", "glass", "boom", "off")
 INK = [GRAB]                                            # one black, white and red picture, at the catch
@@ -126,7 +126,7 @@ def spot(i, k, where):
 CUTS = sorted({(START[i] + math.ceil(c[0] * FPS - 1e-6), i) for i in range(len(BEATS)) for c in story.build(i).cuts})
 SHOTS = [(a, b, i) for (a, i), (b, _) in zip(CUTS, CUTS[1:] + [(N, 0)])]
 CLOCKS = {4, 11, 12, 23}
-PLACES = {}                                              # {first frame of a shot: caption height}, when the choice below is not good
+PLACES = {START[23]: 1500}                                              # {first frame of a shot: caption height}, when the choice below is not good
 
 
 @lru_cache(None)
@@ -160,7 +160,7 @@ GRADE = {}
 
 def grade(kind):
     if kind not in GRADE:
-        s = 1.2 if kind else 1.24
+        s = 1.04 if kind else 1.24
         lr, lg, lb = .3 * (1 - s), .59 * (1 - s), .11 * (1 - s)
         m = [lr + s, lg, lb, 0, 0, lr, lg + s, lb, 0, 0, lr, lg, lb + s, 0, 0, 0, 0, 0, 1, 0]
         x = np.linspace(0, 1, 256)
@@ -206,6 +206,7 @@ def text(c, s, x, y, size, col, edge=0x08040F, tilt=0.0, k=1.0, a=1.0, face=None
     c.save()
     c.translate(x, y)
     c.rotate(tilt)
+    k = min(k, 1010 / n) if k > 1 else k                  # never wider than the screen
     c.scale(k, k)
     b = skia.TextBlob.MakeFromString(s, f)
     q = f.getSize()
@@ -238,7 +239,7 @@ def caption(c, t):
         return
     y = height(min(int(t * FPS + .5), N - 1))
     if i == 7 or i == 8 and j == 0 or i == 40 and t >= w(40, "where's") - .03:      # the quiet jokes: small and plain
-        text(c, word.lower() if i < 40 or j != 4 else word, 540, y, 96, WHITE, face=SOFT)
+        text(c, word.lower() if i < 40 or j != 4 else word, 540, y, 124, WHITE, face=SOFT)
         return
     col = LOUD.get(word.lower(), WHITE)
     if i in (39, 26) and word.lower() == "three" or i == 7:
@@ -470,11 +471,12 @@ def picture(n):
             shock(c, x, y, v, WHITE, 900 * g, .35, 0, .4)
         elif kind == "land":
             hit(c, x, y, v, 0xFFE0B0, 150 * g, int(a * 10))
-            dust(c, x, y + 20, v, 9, int(a * 9), 800, 85, SAND, .5, 40)
+            dust(c, x, y + 30, v, 6, int(a * 9), 700 * g, 48, SAND, .45, 20)
             shock(c, x, y, v, WHITE, 1000 * g, .35, 0, .4)
         elif kind == "yank":
             shock(c, x, y, v, WHITE, 760 * g, 1, 0, .4)
-            sparks(c, x, y, v, 18, WHITE, 1500, int(a * 11))
+            if where:
+                sparks(c, x, y, v, 18, WHITE, 1500, int(a * 11))
             if where and not isinstance(where, str):
                 dust(c, x, y, v, 8, int(a * 9), 500 * g, 100, SAND, .6, 120)
         elif kind == "puff":
