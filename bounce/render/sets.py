@@ -146,6 +146,8 @@ LOOKS["night_fire"] = dict(LOOKS["night"], bloom=0.5, night=True,        # a bri
     sun=dict(energy=3.6, elev=42.0, az=-24.0, color="#ffe3cf", angle=2.0),
     ambient=dict(color="#8480cc", strength=0.85),
     night_sky=[(0.0, "#7a3b5e"), (0.08, "#4a2a63"), (0.3, "#241c4e"), (1.0, "#0c0d2b")])
+LOOKS["giant_day"] = dict(LOOKS["day"], sat=1.16, haze=dict(color="#bfe0f7", start=170.0, scale=420.0, max=0.6),   # giants over a town: seen from far away
+                          dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -1361,7 +1363,7 @@ def prop(p, fps=24):
             r.keyframe_insert("location", frame=f)
             r.keyframe_insert("rotation_euler", frame=f)
             if len(key) > 6:                  # 7th value: scale (creatures that grow / shrink)
-                r.scale = (key[6],) * 3
+                r.scale = (key[6], key[6], key[6] * (key[7] if len(key) > 7 else 1.0))     # 8th: squashed flat (stamped on)
                 r.keyframe_insert("scale", frame=f)
         wings = [o for o in _all_children(r) if o.name.startswith("bugwing")]
         if wings and p.get("path"):           # buzzing wings: flap on every frame of the path

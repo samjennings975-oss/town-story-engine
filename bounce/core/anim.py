@@ -596,6 +596,20 @@ def shake(t0, dur=0.3, amp=0.25, freq=22.0, roll=1.5):
 
 # ------------------------------------------------------------------ scene + bake
 
+def size_at(a, t):
+    """How big an actor is at t (1 = normal), from a.size_keys [(t, size, seconds it takes)]: each change swells past
+    its mark and settles."""
+    s = getattr(a, "size_start", 1.0)
+    for t0, to, dur in sorted(getattr(a, "size_keys", [])):
+        if t >= t0 + dur:
+            s = to
+        elif t > t0:
+            u = (t - t0) / dur
+            s = s + (to - s) * (1 - (1 - u) ** 3 + 0.16 * math.sin(math.pi * u) * (1 - u))
+            break
+    return s
+
+
 class Scene:
     def __init__(self, name="scene", duration=4.0, set_name="baseplate"):
         self.name = name
@@ -654,6 +668,12 @@ class Scene:
                     loc=(x, y, z), yaw=w["yaw"],
                     joints={k: [round(x, 5) for x in v] for k, v in eul.items()},
                     face=a.face_at(t), vis=a.visible_at(t))
+                sz = size_at(a, t)
+                if sz != 1.0:                                         # giants and tiny people (plan "sizes", verb "grow")
+                    st = fr["actors"][a.name]
+                    st["size"] = round(sz, 4)
+                    if not getattr(a, "soars", False):
+                        st["loc"] = (x, y, z * sz)
                 if getattr(a, "girth_keys", None):                    # belly size 0..1 (plan_story sink/girth)
                     g = 0.0
                     for (t0, val, dur) in sorted(a.girth_keys):

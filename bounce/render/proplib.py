@@ -911,6 +911,13 @@ def wear(kind, arg, parts):
         for x in (-0.72, 0.72):
             k.box((0.34, 1.3, 0.2), (x, 0, 1.03), c, bevel=0.06, rough=0.9)
         out.append(("Torso", k.root))
+    elif kind == "nose":                              # a button nose, big enough to dance on (Roblox faces have none)
+        c, k = arg or "#ffcc99", Kit("wear_nose")
+        k.sphere(0.115, (0, 0.66, -0.07), c, scale=(1.0, 1.7, 0.95), rough=0.62, segs=32)
+        for x in (-0.085, 0.085):
+            k.sphere(0.062, (x, 0.66, -0.1), c, scale=(1.0, 1.4, 0.9), rough=0.62, segs=24)
+            k.sphere(0.03, (x * 0.8, 0.72, -0.148), "#7a3b32", scale=(1, 1.3, 0.6), rough=0.9, segs=16)
+        out.append(("Head", k.root))
     else:
         raise ValueError("unknown thing to wear %r" % kind)
     return out
@@ -1251,7 +1258,151 @@ def on_air_off(k):
     _air(k, False)
 
 
+# ------------------------------------------------------------------ "My Giant Little Sister"
+
+def _town(k, fn, *a, **kw):
+    def add(c, s, col, rot=(0, 0, 0)):
+        k.box(s, c, col, rot=rot, rough=0.7, bevel=0.12)
+    fn(add, *a, **kw)
+
+
+def town_house(k):
+    import town_kit as T
+    _town(k, T.house, "#ffd166")
+
+
+def town_roof(k):                                     # base at z 0: put it at z 14 on a town_house
+    import town_kit as T
+    _town(k, T.stepped_roof, "#d6453d")
+
+
+def _shop(k, wall, awn, sign, h=15.0):
+    import town_kit as T
+    _town(k, T.shop, wall, awn, h=h)
+    S_text(sign, (0, 0.95, 11.9), 3.0, "#ffffff").parent = k.root
+
+
+def town_shop_toys(k):
+    _shop(k, "#8fd3ff", "#d6453d", "TOYS")
+
+
+def town_shop_burger(k):
+    _shop(k, "#fff1d0", "#ef8a17", "BURGERS")
+
+
+def town_shop_sweets(k):
+    _shop(k, "#f7b2d9", "#7a4b9e", "SWEETS")
+
+
+def town_school(k):
+    import town_kit as T
+    _town(k, T.school)
+    S_text("SCHOOL", (0, 2.1, 19.0), 3.4, "#d0352c").parent = k.root
+    k.cyl(2.6, 0.5, (0, 2.0, 25.0), "#ffffff", rot=(90, 0, 0), sides=28)
+    k.box((0.35, 0.3, 1.9), (0, 2.4, 25.8), "#1d2433")
+    k.box((1.4, 0.3, 0.35), (0.6, 2.4, 25.0), "#1d2433")
+
+
+def town_rubble(k):
+    import town_kit as T
+    _town(k, T.rubble, random.Random(8))
+
+
+def roof_bits(k):                                     # flying lumps of roof: grow the scale along the path to spread them
+    r = random.Random(3)
+    for i in range(26):
+        a, q = r.uniform(0, 6.283), r.uniform(0.5, 1.0) * 11
+        s = r.uniform(1.0, 3.4)
+        k.box((s, s * 0.8, s * 0.5), (math.cos(a) * q, math.sin(a) * q, r.uniform(-4, 7)), r.choice(("#d6453d", "#d6453d", "#b5563f", "#ffd166", "#ffffff")),
+              rot=(r.uniform(0, 180), r.uniform(0, 180), 0), rough=0.7)
+
+
+def toy_brick(k):                                     # the one Dad stands on
+    k.box((1.5, 0.76, 0.44), (0, 0, 0.22), "#e0261f", rough=0.25, bevel=0.03)
+    for x in (-0.56, -0.19, 0.19, 0.56):
+        for y in (-0.19, 0.19):
+            k.cyl(0.12, 0.12, (x, y, 0.49), "#e0261f", sides=18, rough=0.25, bevel=0.02)
+
+
+def _plate(k, z=0.0):
+    k.cyl(1.15, 0.1, (0, 0, z + 0.05), "#ffffff", sides=32, rough=0.2)
+    k.torus(1.1, 0.06, (0, 0, z + 0.1), "#7fc4ff", seg=36, ring=8, rough=0.2)
+
+
+def cake_slice(k):
+    _plate(k)
+    for z, h, c in ((0.36, 0.5, "#7a4326"), (0.66, 0.12, "#ff8fc0"), (0.92, 0.42, "#7a4326"), (1.2, 0.18, "#ff8fc0")):
+        k.cyl(0.95, h, (0, -0.1, z), c, sides=3, rough=0.6, bevel=0.03)
+    k.sphere(0.2, (0, 0.05, 1.42), "#e02437", rough=0.2)
+    k.cyl(0.05, 0.6, (0.25, -0.3, 1.5), "#7fd3ff", sides=10)
+
+
+def cake_crumbs(k):                                   # all that is left of it
+    _plate(k)
+    r = random.Random(2)
+    for i in range(15):
+        a, q = r.uniform(0, 6.283), r.uniform(0.1, 0.9)
+        s = r.uniform(0.06, 0.17)
+        k.box((s, s, s * 0.8), (q * math.cos(a), q * math.sin(a), 0.14), r.choice(("#7a4326", "#7a4326", "#ff8fc0")), rot=(0, 0, r.uniform(0, 90)), bevel=0.02)
+    k.box((0.1, 1.1, 0.05), (0.75, 0.1, 0.16), "#cfd6df", rot=(0, 0, 24), rough=0.2, bevel=0.01)
+
+
+def fridge_shell(k):                                  # seen from its own back wall, looking out along +y; no back
+    c = "#eef4fa"
+    k.box((0.3, 3.4, 8.0), (-2.35, 0, 4.0), c)
+    k.box((0.3, 3.4, 8.0), (2.35, 0, 4.0), c)
+    k.box((5.0, 3.4, 0.3), (0, 0, 8.0), c)
+    k.box((5.0, 3.4, 0.4), (0, 0, 0.2), c)
+    k.box((4.5, 3.0, 0.14), (0, 0, 2.2), "#cfe6f7", rough=0.1)
+    k.box((4.5, 3.0, 0.14), (0, 0, 5.4), "#cfe6f7", rough=0.1)
+    k.box((0.7, 0.7, 1.7), (-1.35, 1.0, 3.15), "#ffffff")                       # milk
+    k.box((0.72, 0.72, 0.55), (-1.35, 1.0, 3.1), "#3f8fe0")
+    k.box((0.3, 0.3, 0.2), (-1.35, 1.0, 4.08), "#e0442f")
+    k.cyl(0.36, 1.1, (1.3, 0.9, 2.85), "#e0442f", sides=16, rough=0.2)          # jam
+    k.cyl(0.38, 0.2, (1.3, 0.9, 3.5), "#ffffff", sides=16)
+    for i in range(5):                                                          # eggs
+        k.sphere(0.24, (-1.1 + i * 0.55, 0.9, 5.76), "#f3d3b0", scale=(1, 1, 1.25))
+    S.point((0, -0.6, 4.9), "#eaf6ff", 10.0, 0.4).parent = k.root
+
+
+def fridge_door(k):                                   # hinged at x = 0, 4.7 wide
+    k.box((4.8, 0.4, 7.9), (2.4, 0, 4.0), "#eef4fa", bevel=0.1)
+    k.box((0.3, 0.4, 2.2), (4.3, 0.35, 4.4), "#ccd4dd", rough=0.25)
+
+
+def test_paper(k):                                    # lies flat, reads from +y
+    k.box((3.0, 4.0, 0.05), (0, 0, 0.03), "#fffdf5", bevel=0.0)
+    for i in range(6):
+        k.box((2.3, 0.07, 0.02), (0, 1.2 - i * 0.5, 0.065), "#8fa3c4", bevel=0.0)
+    t = S_text("F-", (0.1, -0.3, 0.09), 2.4, "#e01f1f")
+    t.rotation_euler = (0, 0, math.radians(180))
+    t.parent = k.root
+
+
+def cloud(k):
+    for x, y, z, s in ((0, 0, 0, 9), (-8, 1, -1.5, 6.5), (8, -1, -1.2, 7), (-14, 0, -2.6, 4), (14.5, 0, -2.4, 4.4), (3, 2, 4, 6), (-4, -1, 3.4, 5.4)):
+        k.sphere(s, (x, y, z), "#ffffff", scale=(1.1, 0.8, 0.72), rough=1.0, emit=0.35, segs=20)
+
+
+def giant_bogey(k):                                   # hangs from its top (z 0), 4 studs of green
+    g = "#86d419"
+    for x, y, z, r, sc in ((0, 0, -0.4, 0.8, (1, 1, 1.5)), (0.1, 0.1, -1.7, 1.15, (1, 1, 1.2)), (0, 0.2, -3.0, 1.7, (1.1, 1, 0.95)), (-0.9, 0.5, -2.7, 0.8, (1, 1, 1)),
+                           (1.0, 0.3, -3.3, 0.8, (1, 1, 1.1)), (0.2, 0.3, -4.7, 0.45, (1, 1, 1.9))):
+        k.sphere(r, (x, y, z), g, scale=sc, rough=0.08, segs=28)
+    for x, z, r in ((-0.5, -2.2, 0.16), (0.7, -2.6, 0.12), (0.1, -1.4, 0.1)):
+        k.sphere(r, (x, 1.55, z), "#d6ff8a", rough=0.05)
+
+
+def bogey_splat(k):                                   # slime flung out by the landing: grow the scale along the path
+    r = random.Random(6)
+    for i in range(22):
+        a = r.uniform(0, 6.283)
+        q = r.uniform(1.2, 3.0)
+        k.sphere(r.uniform(0.12, 0.38), (q * math.cos(a), r.uniform(-0.4, 1.2), q * math.sin(a)), "#86d419", rough=0.08, segs=12)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
+    "town_house town_roof town_shop_toys town_shop_burger town_shop_sweets town_school town_rubble roof_bits toy_brick cake_slice cake_crumbs fridge_shell fridge_door test_paper cloud giant_bogey bogey_splat "
     "old_radio old_radio_on clock_803 clock_804 cake place_setting missing_poster desk_mic hand_mic signal_ring red_ring music_note on_air on_air_off "
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "

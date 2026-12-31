@@ -33,6 +33,7 @@ drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (ou
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
 lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
+grow (to, dur), tramp (to, until, step), climb, dance, kick, tremble (until); beat "sizes": {"sis": 18}.
 skate (path, until, style pro|wobbly), laugh (until), props "with": actor + "offset", beat "fx", soar (path [[time, x, y, z]], style super|stand|push|tumble, yaw). Beat "slope": [x0, z0, x1, z1] = walking up a ramp along x. Beat "wear": {"man": ["scarf", "skates"]} (also plan-wide),
 "lying": {"man": [x, y, yaw]} opens on the back, "turkeys" with style "donkey" take "acts" (moves/donkey_moves.py).
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
@@ -120,6 +121,12 @@ def frames_of(t0, t1):
 
 
 def _at(b, v, T0):
+    """A moment inside the beat's first frame counts as its very start: otherwise frame 1 shows default faces."""
+    t = _at_raw(b, v, T0)
+    return 0.0 if t < 0.6 / FPS else t
+
+
+def _at_raw(b, v, T0):
     """'wN[+-x]' or seconds-from-beat-start -> segment-local seconds."""
     if isinstance(v, (int, float)):
         return max(0.0, b["_t0"] - T0 + v)
@@ -486,6 +493,89 @@ def laugh(S, a, t0, t1, big=1.0):
                 "larm.swing": 12 * k * h, "rarm.swing": 12 * k * h}
 
 
+# ------------------------------------------------------------------ giants (the "My Giant Little Sister" story)
+
+def tramp(S, a, t0, t1, d, at):
+    """A giant's heavy walk to d["to"]: slow stiff legs, the body rolling over each foot, dust and an event per step."""
+    x0, y0 = a.value("root.x", t0), a.value("root.y", t0)
+    x1, y1 = d["to"]
+    step = d.get("step", 0.55)
+    ph = d.get("phase", 0.0)
+    a.hold(max(0.0, t0 - 0.01), ["root.x", "root.y"])
+    a.nospring(["root.x", "root.y"], t0, t1)
+    a.key(t1, {"root.x": x1, "root.y": y1}, "linear")
+
+    @a.layer
+    def fn(actor, t):
+        if t < t0 or t > t1:
+            return {}
+        s = math.sin(math.pi * ((t - t0) / step + ph))
+        c = abs(math.cos(math.pi * ((t - t0) / step + ph)))
+        return {"lleg.swing": 34 * s, "rleg.swing": -34 * s, "larm.swing": -30 * s, "rarm.swing": 30 * s, "larm.raise": 12, "rarm.raise": 12,
+                "torso.roll": 5 * s, "torso.pitch": 7, "root.z": 0.10 * c}
+    q = t0 + step * (0.5 - ph % 1.0) % step
+    while q < t1:
+        S.effect(q, "stomp", actor=a.name)
+        q += step
+
+
+def climb(S, a, t0, t1, d, at):
+    """Hand over hand up something (move the actor with "soar", style "stand")."""
+    r = d.get("rate", 3.4)
+
+    @a.layer
+    def fn(actor, t):
+        if t < t0 or t > t1:
+            return {}
+        s = math.sin(2 * math.pi * r * (t - t0))
+        return {"larm.swing": 128 + 42 * s, "rarm.swing": 128 - 42 * s, "lleg.swing": 36 - 34 * s, "rleg.swing": 36 + 34 * s, "torso.roll": 6 * s, "head.nod": -18}
+
+
+def dance(S, a, t0, t1, d, at):
+    """The worst dance ever: hips one way, arms the other, knees everywhere."""
+    r = d.get("rate", 2.6)
+
+    @a.layer
+    def fn(actor, t):
+        if t < t0 or t > t1:
+            return {}
+        p = 2 * math.pi * r * (t - t0)
+        s, c = math.sin(p), math.cos(p)
+        k = math.sin(p / 4)
+        return {"torso.roll": 20 * s, "torso.twist": 26 * c, "torso.pitch": 10 * k, "head.tilt": -22 * s, "head.nod": 12 * c, "root.yaw": 24 * s,
+                "larm.swing": 90 + 85 * s, "rarm.swing": 90 - 85 * s, "larm.raise": 40 + 40 * c, "rarm.raise": 40 - 40 * c,
+                "lleg.raise": max(0, 34 * s), "rleg.raise": max(0, -34 * s), "lleg.swing": max(0, 40 * c), "rleg.swing": max(0, -40 * c), "root.z": 0.35 * abs(s)}
+
+
+def kick(S, a, t0, t1, d, at):
+    """Right leg back, then through hard: the foot is at the front at t0."""
+    @a.layer
+    def fn(actor, t):
+        ks = [(-0.42, 0), (-0.14, -52), (0.0, 62), (0.10, 96), (0.45, 80), (0.9, 0)]
+        u = t - t0
+        if u <= ks[0][0] or u >= ks[-1][0]:
+            return {}
+        for (p, v), (q, w) in zip(ks, ks[1:]):
+            if u <= q:
+                k = v + (w - v) * (u - p) / (q - p)
+                return {"rleg.swing": k, "torso.pitch": -0.18 * k, "larm.swing": 0.7 * k, "rarm.swing": -0.7 * k, "larm.raise": 20, "rarm.raise": 20}
+        return {}
+
+
+def tremble(S, a, t0, t1, d, at):
+    """Shaking with rage, more and more."""
+    @a.layer
+    def fn(actor, t):
+        if t < t0 or t > t1:
+            return {}
+        k = d.get("amount", 1.0) * (0.4 + 0.6 * (t - t0) / max(0.1, t1 - t0))
+        return {"torso.roll": 3 * k * math.sin(t * 71), "head.tilt": 5 * k * math.sin(t * 83 + 1), "head.turn": 4 * k * math.sin(t * 67), "root.x": 0.05 * k * math.sin(t * 77),
+                "larm.raise": 5 * k * math.sin(t * 73), "rarm.raise": 5 * k * math.sin(t * 79)}
+
+
+GIANT = dict(tramp=tramp, climb=climb, dance=dance, kick=kick, tremble=tremble)
+
+
 # ------------------------------------------------------------------ follower crowds
 
 def add_followers(S, b, at, actors, cast, seed):
@@ -675,6 +765,9 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].bug_start = float(st)
             bug_to(actors[name], 0.0, float(st), 0.0)
+    for name, s_ in (b.get("sizes") or {}).items():     # "sizes": {"sis": 18} = starts the beat that big (1 = normal)
+        if name in actors:
+            actors[name].size_start = float(s_)
     for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
         if name in actors:
             actors[name].fly_start = float(h)
@@ -967,6 +1060,11 @@ def build_beat(plan, i):
                 a.face(q, d.get("face", "pain"))
                 S.effect(q, "sfx", name="thud", gain=0.9)
                 S.effect(q, "dust", pos=(a.value("root.x", q), a.value("root.y", q), 0.1), n=9, spread=2.6)
+        elif verb == "grow":                         # {"to": 18, "dur": 0.4}: swells (or shrinks) to that size
+            a.size_keys = getattr(a, "size_keys", []) + [(t, float(d["to"]), d.get("dur", 0.35))]
+            S.effect(t, "sfx", name="whoosh", gain=0.5)
+        elif verb in ("tramp", "climb", "dance", "kick", "tremble"):
+            GIANT[verb](S, a, t, at(d["until"]) if "until" in d else dur, d, at)
         elif verb == "land":
             fly_to(a, t, 0.0, d.get("dur", 0.45))
         elif verb == "erase":                        # {"part": "Left Arm"}: the end of that limb is rubbed out
@@ -994,6 +1092,8 @@ def build_beat(plan, i):
                 if tk["id"] == d.get("id"):
                     tk.setdefault("hide", d.get("at", 0.0))
     for name, a in actors.items():
+        if name in b.get("still", ()):               # "still": ["sis"]: no breathing (someone is standing on them)
+            continue
         if name not in busy:
             SI.hold(a, 0.0, dur, kind="alive")
         else:

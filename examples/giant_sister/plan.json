@@ -1,0 +1,7080 @@
+{
+ "cast": {
+  "sis": "zoe",
+  "me": "ben",
+  "ben2": "remy",
+  "dad": "dad",
+  "mom": "mom",
+  "teacher": "teacher",
+  "mayor": "mayor",
+  "jax": "jax",
+  "kai": "kai",
+  "tess": "tess",
+  "fogg": "fogg",
+  "nora": "nora",
+  "theo": "theo",
+  "rosa": "rosa",
+  "dex": "dex"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "My little sister is two hundred feet tall, and it's all my fault.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "sizes": {
+    "sis": 18,
+    "me": 0.62
+   },
+   "place": {
+    "sis": [
+     0,
+     -44,
+     0
+    ],
+    "me": [
+     5,
+     12,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "tramp",
+     "at": 0,
+     "to": [
+      0,
+      -8
+     ],
+     "step": 0.62,
+     "phase": 0.3
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "torso.pitch": 6,
+      "head.nod": 14
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "run",
+     "at": 0,
+     "to": [
+      4,
+      52
+     ]
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w8",
+     "face": "sorry"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w9+0.05",
+     "turn": 34,
+     "nod": -10
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w11",
+     "turn": 0,
+     "nod": 4
+    }
+   ],
+   "props": [
+    {
+     "prop": "car",
+     "pos": [
+      -13,
+      30,
+      0.1
+     ],
+     "yaw": 20
+    },
+    {
+     "prop": "bus",
+     "pos": [
+      -19,
+      14,
+      0.1
+     ],
+     "yaw": 82
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": "me",
+     "keys": [
+      [
+       0,
+       1.2,
+       8.4,
+       0.9,
+       0,
+       -9,
+       7.0,
+       10,
+       86
+      ],
+      [
+       0.75,
+       -0.4,
+       7.0,
+       0.8,
+       0,
+       -9,
+       9.0,
+       -6,
+       92,
+       "out"
+      ]
+     ]
+    },
+    {
+     "at": "w3",
+     "on": null,
+     "keys": [
+      [
+       0,
+       14,
+       60,
+       1.6,
+       0,
+       -24,
+       24,
+       -10,
+       80
+      ],
+      [
+       "w5",
+       12,
+       58,
+       1.4,
+       0,
+       -20,
+       50,
+       4,
+       88,
+       "slam"
+      ],
+      [
+       "w6",
+       11,
+       56,
+       1.4,
+       0,
+       -18,
+       54,
+       8,
+       90,
+       "lin"
+      ]
+     ]
+    },
+    {
+     "at": "w6",
+     "on": "sis",
+     "keys": [
+      [
+       0,
+       -19,
+       50,
+       74,
+       0,
+       4,
+       80,
+       8,
+       70
+      ],
+      [
+       "w7+0.25",
+       -9,
+       42,
+       77,
+       0,
+       4,
+       80,
+       -5,
+       62,
+       "slam"
+      ]
+     ]
+    },
+    {
+     "at": "w8",
+     "on": "me",
+     "keys": [
+      [
+       0,
+       0.5,
+       4.6,
+       0.8,
+       0,
+       0,
+       3.3,
+       9,
+       88
+      ],
+      [
+       "w12+0.4",
+       0.2,
+       3.5,
+       1.0,
+       0,
+       0,
+       3.0,
+       -5,
+       84,
+       "smooth"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "In this town, the angrier you get, the bigger you grow.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "jax": [
+     0,
+     0,
+     0
+    ],
+    "kai": [
+     3.4,
+     4,
+     115
+    ],
+    "tess": [
+     -3.2,
+     -5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "frown"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w4",
+     "face": "mad"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w8",
+     "face": "rage"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "w8",
+     "face": "scream"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": "w6",
+     "face": "terror"
+    },
+    {
+     "who": "kai",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "who": "kai",
+     "do": "laugh",
+     "at": 0,
+     "until": "w5"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       8,
+       8
+      ],
+      "arms.raise": [
+       10,
+       10
+      ],
+      "head.nod": 6
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "tremble",
+     "at": 0,
+     "amount": 1.5
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "arms.swing": [
+       -20,
+       -20
+      ],
+      "arms.raise": [
+       38,
+       38
+      ],
+      "torso.pitch": 10,
+      "head.nod": 4
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "grow",
+     "at": "w4",
+     "to": 2.0,
+     "dur": 0.25
+    },
+    {
+     "who": "jax",
+     "do": "grow",
+     "at": "w6",
+     "to": 3.6,
+     "dur": 0.25
+    },
+    {
+     "who": "jax",
+     "do": "grow",
+     "at": "w8",
+     "to": 8,
+     "dur": 0.3
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w10",
+     "pose": {
+      "arms.swing": [
+       120,
+       120
+      ],
+      "arms.raise": [
+       22,
+       22
+      ],
+      "torso.pitch": 8
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "grow",
+     "at": "w10-0.05",
+     "to": 15,
+     "dur": 0.35
+    },
+    {
+     "who": "kai",
+     "do": "run",
+     "at": "w9",
+     "to": [
+      4,
+      70
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       -1.5,
+       13,
+       2.2,
+       0.8,
+       0,
+       3.8,
+       -9,
+       58
+      ],
+      [
+       "w4-0.05",
+       -1.0,
+       10.5,
+       2.0,
+       0.6,
+       0,
+       4.0,
+       4,
+       56,
+       "out"
+      ],
+      [
+       "w4+0.2",
+       -1,
+       15,
+       1.8,
+       0.4,
+       0,
+       6.4,
+       -5,
+       66,
+       "slam"
+      ],
+      [
+       "w6+0.25",
+       0,
+       22,
+       1.6,
+       0,
+       0,
+       11,
+       7,
+       72,
+       "slam"
+      ]
+     ]
+    },
+    {
+     "at": "w8-0.05",
+     "on": null,
+     "keys": [
+      [
+       0,
+       6,
+       30,
+       1.0,
+       0,
+       0,
+       18,
+       -11,
+       82
+      ],
+      [
+       "w9",
+       5,
+       38,
+       1.0,
+       0,
+       0,
+       23,
+       -5,
+       84,
+       "out"
+      ],
+      [
+       "w10+0.35",
+       2,
+       56,
+       1.4,
+       1,
+       0,
+       42,
+       7,
+       90,
+       "slam"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My dad stood on a toy brick.",
+   "set": "kitchen_counter",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "dad": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "flying": {
+    "dad": 0.02
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rleg.swing": 48,
+      "torso.pitch": -4
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": "w2-0.08",
+     "pose": {
+      "rleg.swing": 0,
+      "torso.pitch": 0
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "dad",
+     "do": "fly",
+     "at": "w2",
+     "h": 0.5,
+     "dur": 0.04
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w4",
+     "face": "blank"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w6",
+     "face": "rage"
+    },
+    {
+     "who": "dad",
+     "do": "tremble",
+     "at": "w5",
+     "amount": 1.6
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": "w6",
+     "pose": {
+      "arms.swing": [
+       120,
+       120
+      ],
+      "arms.raise": [
+       22,
+       22
+      ],
+      "torso.pitch": 8
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "dad",
+     "do": "grow",
+     "at": "w6+0.05",
+     "to": 1.55,
+     "dur": 0.3
+    },
+    {
+     "who": "dad",
+     "do": "grow",
+     "at": "w6+0.36",
+     "to": 2.1,
+     "dur": 0.3
+    }
+   ],
+   "props": [
+    {
+     "prop": "toy_brick",
+     "pos": [
+      0.55,
+      1.15,
+      0
+     ],
+     "yaw": 86,
+     "name": "toy brick"
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       2.6,
+       5.4,
+       0.5,
+       0.4,
+       1.1,
+       1.0,
+       12,
+       52
+      ],
+      [
+       "w3",
+       2.0,
+       4.0,
+       0.45,
+       0.5,
+       1.1,
+       0.5,
+       -6,
+       46,
+       "slam"
+      ]
+     ]
+    },
+    {
+     "at": "w3+0.1",
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       6.4,
+       5.0,
+       0,
+       1,
+       5.2,
+       0,
+       44
+      ],
+      [
+       "w6-0.05",
+       0,
+       5.2,
+       5.0,
+       0,
+       1,
+       5.2,
+       0,
+       38,
+       "lin"
+      ]
+     ]
+    },
+    {
+     "at": "w6-0.02",
+     "on": null,
+     "keys": [
+      [
+       0,
+       0.8,
+       7.8,
+       0.9,
+       0,
+       1,
+       5.6,
+       12,
+       80
+      ],
+      [
+       "w6+0.6",
+       0,
+       8.4,
+       0.7,
+       0,
+       1,
+       7.0,
+       -9,
+       92,
+       "out"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He went straight through the roof.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "dad": [
+     0,
+     -9,
+     0
+    ],
+    "mom": [
+     15,
+     9,
+     150
+    ]
+   },
+   "sizes": {
+    "dad": 1.6
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       168,
+       168
+      ],
+      "arms.raise": [
+       -20,
+       -20
+      ],
+      "head.nod": -16
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "dad",
+     "do": "grow",
+     "at": "w2-0.1",
+     "to": 6.4,
+     "dur": 0.5
+    },
+    {
+     "who": "mom",
+     "do": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w3",
+     "face": "scream"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": 0,
+     "nod": -20
+    }
+   ],
+   "props": [
+    {
+     "prop": "town_house",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "name": "house"
+    },
+    {
+     "prop": "town_roof",
+     "pos": [
+      0,
+      0,
+      14
+     ],
+     "name": "roof",
+     "path": [
+      [
+       0,
+       0,
+       0,
+       0,
+       14
+      ],
+      [
+       "w2",
+       0,
+       0,
+       0,
+       14.0
+      ],
+      [
+       "w2+0.1",
+       0,
+       -1,
+       2,
+       19,
+       4
+      ],
+      [
+       "w2+0.55",
+       -5,
+       -8,
+       30,
+       52,
+       60
+      ],
+      [
+       "w5+0.5",
+       -14,
+       -26,
+       70,
+       78,
+       170
+      ]
+     ]
+    },
+    {
+     "prop": "roof_bits",
+     "pos": [
+      0,
+      -9,
+      15
+     ],
+     "show": "w2",
+     "hide": "w2+1.10",
+     "path": [
+      [
+       "w2",
+       0,
+       -9,
+       0,
+       15,
+       0,
+       0.25
+      ],
+      [
+       "w2+0.12",
+       0,
+       -9,
+       40,
+       23.4,
+       20,
+       1.0499999999999998
+      ],
+      [
+       "w2+0.61",
+       0,
+       -9,
+       80,
+       29,
+       60,
+       1.7249999999999999
+      ],
+      [
+       "w2+1.10",
+       0,
+       -9,
+       120,
+       17.8,
+       110,
+       2.55
+      ]
+     ]
+    },
+    {
+     "prop": "car",
+     "pos": [
+      -17,
+      10,
+      0.1
+     ],
+     "yaw": 70
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       13,
+       27,
+       2.0,
+       0,
+       -6,
+       8,
+       -8,
+       72
+      ],
+      [
+       "w2",
+       12,
+       25,
+       2.0,
+       0,
+       -6,
+       11,
+       -4,
+       68,
+       "smooth"
+      ],
+      [
+       "w2+0.35",
+       11,
+       33,
+       1.6,
+       0,
+       -8,
+       25,
+       9,
+       90,
+       "slam"
+      ]
+     ]
+    },
+    {
+     "at": "w4",
+     "on": null,
+     "keys": [
+      [
+       0,
+       -7,
+       9,
+       45,
+       0,
+       -9,
+       27,
+       14,
+       78
+      ],
+      [
+       "w5+0.4",
+       -4,
+       11,
+       42,
+       0,
+       -9,
+       29,
+       -4,
+       72,
+       "out"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My teacher marked our homework.",
+   "set": "classroom",
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {},
+   "place": {
+    "teacher": [
+     0,
+     -8.2,
+     0
+    ],
+    "me": [
+     2.5,
+     1,
+     180
+    ],
+    "nora": [
+     -2.5,
+     1,
+     180
+    ],
+    "theo": [
+     7.5,
+     1,
+     180
+    ],
+    "rosa": [
+     -7.5,
+     1,
+     180
+    ]
+   },
+   "sizes": {
+    "me": 0.62,
+    "nora": 0.85,
+    "theo": 0.85,
+    "rosa": 0.85
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "frown"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": "w4",
+     "face": "rage"
+    },
+    {
+     "who": "teacher",
+     "do": "look",
+     "at": 0,
+     "nod": 22
+    },
+    {
+     "who": "teacher",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 62,
+      "rarm.twist": -10,
+      "torso.pitch": 12,
+      "head.nod": 16
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "teacher",
+     "do": "pose",
+     "at": "w2",
+     "pose": {
+      "rarm.swing": 48,
+      "rarm.twist": 12,
+      "torso.pitch": 14,
+      "head.nod": 16
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "teacher",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "arms.swing": [
+       120,
+       120
+      ],
+      "arms.raise": [
+       22,
+       22
+      ],
+      "torso.pitch": 8
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "teacher",
+     "do": "tremble",
+     "at": "w3",
+     "amount": 1.6
+    },
+    {
+     "who": "teacher",
+     "do": "grow",
+     "at": "w4+0.05",
+     "to": 1.7,
+     "dur": 0.3
+    }
+   ],
+   "props": [
+    {
+     "prop": "test_paper",
+     "pos": [
+      0.2,
+      -4.9,
+      2.87
+     ],
+     "yaw": 8,
+     "name": "homework"
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       2.2,
+       -1.6,
+       6.6,
+       0.2,
+       -5.0,
+       2.9,
+       16,
+       56
+      ],
+      [
+       "w2+0.2",
+       1.0,
+       -2.2,
+       6.0,
+       0.2,
+       -5.0,
+       2.9,
+       4,
+       48,
+       "out"
+      ]
+     ]
+    },
+    {
+     "at": "w3",
+     "on": null,
+     "keys": [
+      [
+       0,
+       1.4,
+       -1.8,
+       3.5,
+       0,
+       -8.2,
+       5.0,
+       -8,
+       62
+      ],
+      [
+       "w4+0.4",
+       0.4,
+       -1.4,
+       3.3,
+       0,
+       -8.2,
+       6.4,
+       7,
+       82,
+       "slam"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "We don't have a classroom any more.",
+   "set": "classroom_ruin",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "teacher": [
+     -3,
+     -44,
+     0
+    ],
+    "me": [
+     2.5,
+     1,
+     0
+    ],
+    "nora": [
+     -2.5,
+     1,
+     0
+    ],
+    "theo": [
+     7.5,
+     1,
+     0
+    ],
+    "rosa": [
+     -7.5,
+     1,
+     0
+    ]
+   },
+   "sizes": {
+    "teacher": 10,
+    "me": 0.62,
+    "nora": 0.85,
+    "theo": 0.85,
+    "rosa": 0.85
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "tramp",
+     "at": 0,
+     "to": [
+      8,
+      -58
+     ],
+     "step": 0.7
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "rage"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w2",
+     "turn": 30,
+     "nod": -14
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w5",
+     "turn": 0,
+     "nod": 0
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       2.4,
+       8.6,
+       2.4,
+       2.0,
+       1,
+       2.2,
+       0,
+       44
+      ],
+      [
+       "w2",
+       2.2,
+       9.4,
+       2.6,
+       1.8,
+       1,
+       2.6,
+       0,
+       44,
+       "lin"
+      ]
+     ]
+    },
+    {
+     "at": "w3",
+     "on": null,
+     "keys": [
+      [
+       0,
+       1.2,
+       15,
+       3.4,
+       0.5,
+       -4,
+       6,
+       0,
+       60
+      ],
+      [
+       "w5",
+       0.6,
+       24,
+       5.0,
+       -1,
+       -20,
+       20,
+       -4,
+       76,
+       "slam"
+      ],
+      [
+       "w6+0.6",
+       0.4,
+       26,
+       5.6,
+       -1,
+       -20,
+       21,
+       -5,
+       78,
+       "lin"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And there's only one way to shrink. You have to laugh.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "dad": [
+     0,
+     -20,
+     0
+    ],
+    "dex": [
+     -9,
+     16,
+     -90
+    ]
+   },
+   "sizes": {
+    "dad": 10
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       120,
+       120
+      ],
+      "arms.raise": [
+       22,
+       22
+      ],
+      "torso.pitch": 8
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "dad",
+     "do": "tremble",
+     "at": 0,
+     "until": "w5",
+     "amount": 1.0
+    },
+    {
+     "who": "dex",
+     "do": "run",
+     "at": "w2",
+     "to": [
+      -1,
+      16
+     ]
+    },
+    {
+     "who": "dex",
+     "do": "fall",
+     "at": "w6",
+     "face": "dizzy"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": "w6",
+     "face": "dizzy"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w6+0.1",
+     "face": "blank"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w8",
+     "face": "grin"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w10",
+     "face": "joy"
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": "w3",
+     "nod": 26
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": "w9",
+     "pose": {
+      "arms.swing": [
+       40,
+       40
+      ],
+      "arms.raise": [
+       16,
+       16
+      ],
+      "torso.pitch": -6
+     },
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "dad",
+     "do": "laugh",
+     "at": "w9"
+    },
+    {
+     "who": "dad",
+     "do": "grow",
+     "at": "w10",
+     "to": 5,
+     "dur": 0.28
+    },
+    {
+     "who": "dad",
+     "do": "grow",
+     "at": "w10+0.32",
+     "to": 1.0,
+     "dur": 0.4
+    }
+   ],
+   "props": [
+    {
+     "prop": "cookie",
+     "pos": [
+      1.2,
+      16.2,
+      0.1
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       9,
+       25,
+       1.4,
+       0,
+       -20,
+       27,
+       8,
+       88
+      ],
+      [
+       "w3",
+       8,
+       23,
+       1.4,
+       0,
+       -20,
+       30,
+       -4,
+       88,
+       "out"
+      ]
+     ]
+    },
+    {
+     "at": "w3",
+     "on": null,
+     "keys": [
+      [
+       0,
+       1,
+       26,
+       1.6,
+       -5,
+       16,
+       2.6,
+       -8,
+       62
+      ],
+      [
+       "w6",
+       2,
+       25,
+       1.3,
+       1.5,
+       16,
+       1.6,
+       6,
+       58,
+       "out"
+      ]
+     ]
+    },
+    {
+     "at": "w7",
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       34,
+       24,
+       0,
+       -20,
+       43,
+       0,
+       64
+      ],
+      [
+       "w10",
+       0,
+       26,
+       30,
+       0,
+       -20,
+       44,
+       6,
+       60,
+       "smooth"
+      ],
+      [
+       "w10+0.4",
+       0,
+       8,
+       12,
+       0,
+       -20,
+       16,
+       -8,
+       70,
+       "smooth"
+      ],
+      [
+       "w10+0.85",
+       0,
+       -10.5,
+       4.0,
+       0,
+       -20,
+       3.7,
+       0,
+       52,
+       "out"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Me? I never get angry. So I'm the smallest kid in school.",
+   "set": "school_hall",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "me": [
+     0,
+     2,
+     0
+    ],
+    "theo": [
+     -3.0,
+     -0.6,
+     -18
+    ],
+    "nora": [
+     3.0,
+     -0.6,
+     18
+    ],
+    "kai": [
+     -5.8,
+     1.0,
+     -40
+    ],
+    "tess": [
+     5.8,
+     1.0,
+     40
+    ],
+    "rosa": [
+     0,
+     -2.4,
+     0
+    ]
+   },
+   "sizes": {
+    "me": 0.45,
+    "theo": 1.12,
+    "nora": 1.06,
+    "kai": 1.15,
+    "tess": 1.05,
+    "rosa": 1.1
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w8",
+     "face": "neutral"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w11",
+     "face": "smug"
+    },
+    {
+     "who": "me",
+     "do": "wave",
+     "at": "w2"
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "at": "w5",
+     "nod": 30
+    },
+    {
+     "who": "nora",
+     "do": "look",
+     "at": "w5",
+     "nod": 30
+    },
+    {
+     "who": "kai",
+     "do": "look",
+     "at": "w5",
+     "nod": 30
+    },
+    {
+     "who": "tess",
+     "do": "look",
+     "at": "w5",
+     "nod": 30
+    },
+    {
+     "who": "rosa",
+     "do": "look",
+     "at": 0,
+     "nod": 30
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       0.3,
+       6.6,
+       1.9,
+       0,
+       2,
+       1.75,
+       0,
+       42
+      ],
+      [
+       "w4+0.3",
+       0.2,
+       5.6,
+       1.9,
+       0,
+       2,
+       1.8,
+       0,
+       40,
+       "lin"
+      ]
+     ]
+    },
+    {
+     "at": "w5",
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       6.4,
+       1.2,
+       0,
+       1,
+       1.9,
+       0,
+       50
+      ],
+      [
+       "w8+0.2",
+       0,
+       12.4,
+       1.2,
+       0,
+       0,
+       3.5,
+       0,
+       58,
+       "slam"
+      ],
+      [
+       "w11+0.6",
+       0,
+       12.0,
+       1.2,
+       0,
+       0,
+       3.5,
+       0,
+       57,
+       "lin"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "But last night, I ate the last slice of my sister's birthday cake.",
+   "set": "kitchen",
+   "life": [
+    0,
+    0
+   ],
+   "look": "studio_dark",
+   "place": {
+    "me": [
+     0,
+     -1.4,
+     0
+    ]
+   },
+   "sizes": {
+    "me": 0.62
+   },
+   "flying": {
+    "me": 4.84
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w4",
+     "face": "grin"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w8",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w11",
+     "face": "smug"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": 0,
+     "turn": 16
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w2",
+     "turn": -16
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w4-0.1",
+     "turn": 0,
+     "nod": 12
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w4-0.1",
+     "pose": {
+      "arms.swing": [
+       84,
+       84
+      ],
+      "torso.pitch": 14
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w7",
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "torso.pitch": -8,
+      "head.nod": -22
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w10",
+     "pose": "hips",
+     "face": null,
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake_slice",
+     "pos": [
+      0,
+      0.1,
+      3.0
+     ],
+     "name": "last slice",
+     "yaw": 180,
+     "scale": 0.8,
+     "path": [
+      [
+       0,
+       0,
+       0.1,
+       180,
+       3.0,
+       0,
+       0.8
+      ],
+      [
+       "w5",
+       0,
+       0.1,
+       180,
+       3.0,
+       0,
+       0.8
+      ],
+      [
+       "w7",
+       0,
+       -0.35,
+       180,
+       4.6,
+       16,
+       0.7
+      ],
+      [
+       "w7+0.18",
+       0,
+       -0.9,
+       180,
+       5.3,
+       30,
+       0.32
+      ],
+      [
+       "w8+0.1",
+       0,
+       -1.1,
+       180,
+       5.4,
+       30,
+       0.02
+      ]
+     ],
+     "hide": "w8+0.12"
+    },
+    {
+     "prop": "cake_crumbs",
+     "pos": [
+      0,
+      0.1,
+      3.0
+     ],
+     "show": "w8+0.12",
+     "scale": 0.8,
+     "name": "cake"
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       -4.6,
+       5.6,
+       5.2,
+       0,
+       -1,
+       4.2,
+       9,
+       58
+      ],
+      [
+       "w2+0.2",
+       -3.4,
+       4.8,
+       4.9,
+       0,
+       -1,
+       4.3,
+       3,
+       54,
+       "out"
+      ]
+     ]
+    },
+    {
+     "at": "w3",
+     "on": null,
+     "keys": [
+      [
+       0,
+       1.4,
+       3.6,
+       3.5,
+       0,
+       -0.9,
+       4.7,
+       -9,
+       62
+      ],
+      [
+       "w7+0.15",
+       0.5,
+       2.6,
+       3.7,
+       0,
+       -1,
+       5.0,
+       4,
+       60,
+       "smooth"
+      ]
+     ]
+    },
+    {
+     "at": "w9",
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       5.6,
+       6.6,
+       0,
+       -0.8,
+       4.9,
+       0,
+       52
+      ],
+      [
+       "w12+0.4",
+       0,
+       4.6,
+       6.4,
+       0,
+       -0.9,
+       5.1,
+       0,
+       50,
+       "lin"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "This morning, she opened the fridge.",
+   "set": "kitchen_counter",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     0,
+     4.6,
+     180
+    ]
+   },
+   "sizes": {
+    "sis": 0.8
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w5+0.35",
+     "face": "blank"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w5+1.05",
+     "face": "mad"
+    },
+    {
+     "who": "sis",
+     "do": "look",
+     "at": "w5+0.3",
+     "nod": 20
+    },
+    {
+     "who": "sis",
+     "do": "look",
+     "at": "w5+1.0",
+     "nod": 0
+    },
+    {
+     "who": "sis",
+     "do": "tremble",
+     "at": "w5+1.0",
+     "amount": 1.5
+    }
+   ],
+   "props": [
+    {
+     "prop": "fridge_shell",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "name": "fridge"
+    },
+    {
+     "prop": "cake_crumbs",
+     "pos": [
+      0.1,
+      0.5,
+      2.28
+     ],
+     "name": "plate"
+    },
+    {
+     "prop": "fridge_door",
+     "pos": [
+      -2.45,
+      1.95,
+      0
+     ],
+     "name": "door",
+     "path": [
+      [
+       0,
+       -2.45,
+       1.95,
+       0
+      ],
+      [
+       "w3",
+       -2.45,
+       1.95,
+       0
+      ],
+      [
+       "w3+0.3",
+       -2.45,
+       1.95,
+       100
+      ],
+      [
+       "w3+0.5",
+       -2.45,
+       1.95,
+       112
+      ]
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       -5.2,
+       4.1,
+       0,
+       3,
+       3.75,
+       0,
+       66
+      ],
+      [
+       "w5+0.5",
+       0,
+       -4.7,
+       4.1,
+       0,
+       3,
+       3.7,
+       0,
+       64,
+       "lin"
+      ]
+     ]
+    },
+    {
+     "at": "w5+0.52",
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       1.9,
+       3.9,
+       0,
+       4.6,
+       3.65,
+       0,
+       44
+      ],
+      [
+       "w5+1.05",
+       0,
+       2.3,
+       3.8,
+       0,
+       4.6,
+       3.65,
+       0,
+       40,
+       "lin"
+      ],
+      [
+       "w5+1.6",
+       0,
+       2.9,
+       3.75,
+       0,
+       4.6,
+       3.72,
+       6,
+       48,
+       "in"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "She went through",
+   "set": "kitchen_counter",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sizes": {
+    "sis": 0.8
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       168,
+       168
+      ],
+      "arms.raise": [
+       -20,
+       -20
+      ],
+      "head.nod": -16
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "grow",
+     "at": 0,
+     "to": 1.7,
+     "dur": 0.25
+    },
+    {
+     "who": "sis",
+     "do": "grow",
+     "at": "w2-0.08",
+     "to": 3.0,
+     "dur": 0.3
+    },
+    {
+     "who": "sis",
+     "do": "tremble",
+     "at": 0
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       1.6,
+       8.6,
+       0.8,
+       0,
+       0,
+       4.0,
+       -12,
+       84
+      ],
+      [
+       "w2",
+       0.8,
+       8.8,
+       0.7,
+       0,
+       0,
+       7.4,
+       8,
+       96,
+       "out"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "the ceiling.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     0,
+     -9,
+     0
+    ]
+   },
+   "sizes": {
+    "sis": 2.2
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       168,
+       168
+      ],
+      "arms.raise": [
+       -20,
+       -20
+      ],
+      "head.nod": -16
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "grow",
+     "at": 0,
+     "to": 6,
+     "dur": 0.4
+    }
+   ],
+   "props": [
+    {
+     "prop": "town_house",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "name": "house"
+    },
+    {
+     "prop": "town_roof",
+     "pos": [
+      0,
+      0,
+      15
+     ],
+     "name": "ceiling",
+     "path": [
+      [
+       0,
+       0,
+       0,
+       0,
+       15
+      ],
+      [
+       0.12,
+       0,
+       0,
+       4,
+       22,
+       8
+      ],
+      [
+       0.5,
+       6,
+       -4,
+       50,
+       48,
+       90
+      ],
+      [
+       1.0,
+       16,
+       -12,
+       90,
+       62,
+       200
+      ]
+     ]
+    },
+    {
+     "prop": "roof_bits",
+     "pos": [
+      0,
+      -9,
+      15
+     ],
+     "show": "w0",
+     "hide": "w0+0.90",
+     "path": [
+      [
+       "w0",
+       0,
+       -9,
+       0,
+       15,
+       0,
+       0.25
+      ],
+      [
+       "w0+0.12",
+       0,
+       -9,
+       40,
+       24.6,
+       20,
+       1.1199999999999999
+      ],
+      [
+       "w0+0.50",
+       0,
+       -9,
+       80,
+       31,
+       60,
+       1.8399999999999999
+      ],
+      [
+       "w0+0.90",
+       0,
+       -9,
+       120,
+       18.2,
+       110,
+       2.72
+      ]
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       -8,
+       22,
+       1.8,
+       0,
+       -8,
+       16,
+       -12,
+       88
+      ],
+      [
+       0.5,
+       -10,
+       28,
+       1.6,
+       0,
+       -8,
+       24,
+       6,
+       94,
+       "slam"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "She went through the clouds.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     0,
+     -9,
+     0
+    ]
+   },
+   "sizes": {
+    "sis": 6
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       120,
+       120
+      ],
+      "arms.raise": [
+       22,
+       22
+      ],
+      "torso.pitch": 8
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "grow",
+     "at": 0,
+     "to": 11,
+     "dur": 0.3
+    },
+    {
+     "who": "sis",
+     "do": "grow",
+     "at": "w2",
+     "to": 18,
+     "dur": 0.5
+    },
+    {
+     "who": "sis",
+     "do": "tremble",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "town_house",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "name": "house"
+    },
+    {
+     "prop": "cloud",
+     "pos": [
+      -23,
+      9,
+      72
+     ],
+     "name": "clouds",
+     "path": [
+      [
+       0,
+       -23,
+       9,
+       0,
+       72
+      ],
+      [
+       "w3",
+       -23,
+       9,
+       0,
+       72
+      ],
+      [
+       "w4+0.3",
+       -28.75,
+       12,
+       6,
+       71
+      ],
+      [
+       9,
+       -29.900000000000002,
+       13,
+       8,
+       71
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "pos": [
+      24,
+      11,
+      77
+     ],
+     "name": "clouds",
+     "path": [
+      [
+       0,
+       24,
+       11,
+       0,
+       77
+      ],
+      [
+       "w3",
+       24,
+       11,
+       0,
+       77
+      ],
+      [
+       "w4+0.3",
+       30.0,
+       14,
+       6,
+       76
+      ],
+      [
+       9,
+       31.200000000000003,
+       15,
+       8,
+       76
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "pos": [
+      -6,
+      17,
+      62
+     ],
+     "name": "clouds",
+     "path": [
+      [
+       0,
+       -6,
+       17,
+       0,
+       62
+      ],
+      [
+       "w3",
+       -6,
+       17,
+       0,
+       62
+      ],
+      [
+       "w4+0.3",
+       -7.5,
+       20,
+       6,
+       61
+      ],
+      [
+       9,
+       -7.800000000000001,
+       21,
+       8,
+       61
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "pos": [
+      0,
+      -34,
+      70
+     ],
+     "name": "clouds",
+     "path": [
+      [
+       0,
+       0,
+       -34,
+       0,
+       70
+      ],
+      [
+       "w3",
+       0,
+       -34,
+       0,
+       70
+      ],
+      [
+       "w4+0.3",
+       0.0,
+       -31,
+       6,
+       69
+      ],
+      [
+       9,
+       0.0,
+       -30,
+       8,
+       69
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "pos": [
+      -52,
+      -20,
+      82
+     ],
+     "name": "clouds",
+     "path": [
+      [
+       0,
+       -52,
+       -20,
+       0,
+       82
+      ],
+      [
+       "w3",
+       -52,
+       -20,
+       0,
+       82
+      ],
+      [
+       "w4+0.3",
+       -65.0,
+       -17,
+       6,
+       81
+      ],
+      [
+       9,
+       -67.60000000000001,
+       -16,
+       8,
+       81
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "pos": [
+      54,
+      -24,
+      78
+     ],
+     "name": "clouds",
+     "path": [
+      [
+       0,
+       54,
+       -24,
+       0,
+       78
+      ],
+      [
+       "w3",
+       54,
+       -24,
+       0,
+       78
+      ],
+      [
+       "w4+0.3",
+       67.5,
+       -21,
+       6,
+       77
+      ],
+      [
+       9,
+       70.2,
+       -20,
+       8,
+       77
+      ]
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       16,
+       58,
+       16,
+       0,
+       -9,
+       30,
+       8,
+       76
+      ],
+      [
+       "w2",
+       14,
+       60,
+       34,
+       0,
+       -9,
+       44,
+       -4,
+       80,
+       "out"
+      ],
+      [
+       "w3+0.05",
+       9,
+       58,
+       76,
+       0,
+       -9,
+       72,
+       -9,
+       80,
+       "slam"
+      ]
+     ]
+    },
+    {
+     "at": "w4-0.05",
+     "on": null,
+     "keys": [
+      [
+       0,
+       -16,
+       52,
+       66,
+       0,
+       -4,
+       77,
+       12,
+       74
+      ],
+      [
+       "w4+0.5",
+       -9,
+       40,
+       70,
+       0,
+       -4,
+       79,
+       -4,
+       70,
+       "slam"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then she kicked a bus into the next town.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     -9,
+     0,
+     0
+    ]
+   },
+   "sizes": {
+    "sis": 18
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "face",
+     "at": 0,
+     "face": "mad"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w2",
+     "face": "rage"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w7",
+     "face": "smug"
+    },
+    {
+     "who": "sis",
+     "do": "kick",
+     "at": "w2+0.10"
+    },
+    {
+     "who": "sis",
+     "do": "look",
+     "at": 0,
+     "nod": 16
+    }
+   ],
+   "props": [
+    {
+     "prop": "bus",
+     "pos": [
+      0,
+      20,
+      0.1
+     ],
+     "yaw": 0,
+     "name": "bus",
+     "path": [
+      [
+       0,
+       0,
+       20,
+       0,
+       0.1
+      ],
+      [
+       "w2+0.08",
+       0,
+       20,
+       0,
+       0.1
+      ],
+      [
+       "w2+0.2",
+       0,
+       34,
+       14,
+       14,
+       -20
+      ],
+      [
+       "w4",
+       2,
+       62,
+       50,
+       34,
+       -110
+      ],
+      [
+       "w4+0.05",
+       2,
+       66,
+       54,
+       36,
+       -120
+      ],
+      [
+       "w5+0.2",
+       8,
+       170,
+       160,
+       104,
+       -420
+      ],
+      [
+       "w7",
+       12,
+       330,
+       250,
+       124,
+       -640
+      ],
+      [
+       "w8+0.15",
+       14,
+       560,
+       330,
+       62,
+       -1000
+      ],
+      [
+       9,
+       14,
+       570,
+       330,
+       40,
+       -1000
+      ]
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       13,
+       47,
+       1.6,
+       -2,
+       6,
+       12,
+       10,
+       84
+      ],
+      [
+       "w2",
+       11,
+       44,
+       1.4,
+       -2,
+       6,
+       14,
+       -4,
+       80,
+       "out"
+      ],
+      [
+       "w4+0.02",
+       10,
+       50,
+       1.4,
+       2,
+       40,
+       20,
+       -14,
+       96,
+       "in"
+      ]
+     ]
+    },
+    {
+     "at": "w4+0.06",
+     "on": null,
+     "keys": [
+      [
+       0,
+       13,
+       -62,
+       101,
+       5,
+       130,
+       78,
+       -10,
+       66
+      ],
+      [
+       "w8+0.3",
+       14,
+       -52,
+       103,
+       10,
+       300,
+       74,
+       4,
+       52,
+       "smooth"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The mayor shouted at her to stop.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     0,
+     0,
+     0
+    ],
+    "mayor": [
+     9,
+     28,
+     148
+    ]
+   },
+   "sizes": {
+    "sis": 18
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "face",
+     "at": 0,
+     "face": "mad"
+    },
+    {
+     "who": "sis",
+     "do": "look",
+     "at": 0,
+     "nod": 30,
+     "turn": -6
+    },
+    {
+     "who": "mayor",
+     "do": "hold",
+     "at": 0,
+     "item": "hand_mic"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "mayor",
+     "do": "look",
+     "at": 0,
+     "nod": -10
+    },
+    {
+     "who": "mayor",
+     "do": "tremble",
+     "at": 0,
+     "amount": 1.4
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w6",
+     "pose": {
+      "larm.swing": 150,
+      "larm.raise": 30
+     },
+     "face": null,
+     "keep": true
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       4.5,
+       20.5,
+       2.4,
+       9,
+       28,
+       4.4,
+       9,
+       66
+      ],
+      [
+       "w2+0.2",
+       5.6,
+       22.2,
+       3.0,
+       9,
+       28,
+       5.0,
+       -5,
+       60,
+       "out"
+      ]
+     ]
+    },
+    {
+     "at": "w3",
+     "on": null,
+     "keys": [
+      [
+       0,
+       22,
+       58,
+       2.0,
+       4,
+       6,
+       40,
+       -10,
+       88
+      ],
+      [
+       "w5",
+       20,
+       55,
+       2.0,
+       4,
+       6,
+       44,
+       -4,
+       86,
+       "out"
+      ]
+     ]
+    },
+    {
+     "at": "w6-0.05",
+     "on": null,
+     "keys": [
+      [
+       0,
+       -5,
+       22,
+       74,
+       7,
+       28,
+       0,
+       14,
+       58
+      ],
+      [
+       "w6+0.35",
+       0,
+       25,
+       40,
+       8.6,
+       28,
+       1,
+       -4,
+       25,
+       "slam"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "But shouting made him angry.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mayor": [
+     0,
+     4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w2",
+     "face": "frown"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w3",
+     "face": "mad"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w4",
+     "face": "rage"
+    },
+    {
+     "who": "mayor",
+     "do": "tremble",
+     "at": "w2",
+     "amount": 1.8
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "arms.swing": [
+       -20,
+       -20
+      ],
+      "arms.raise": [
+       38,
+       38
+      ],
+      "torso.pitch": 10,
+      "head.nod": 4
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "arms.swing": [
+       120,
+       120
+      ],
+      "arms.raise": [
+       22,
+       22
+      ],
+      "torso.pitch": 8
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "grow",
+     "at": "w3",
+     "to": 2.4,
+     "dur": 0.25
+    },
+    {
+     "who": "mayor",
+     "do": "grow",
+     "at": "w4",
+     "to": 9,
+     "dur": 0.4
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       1.6,
+       9.0,
+       4.2,
+       0,
+       4,
+       4.8,
+       -8,
+       56
+      ],
+      [
+       "w2+0.1",
+       0.4,
+       8.2,
+       4.6,
+       0,
+       4,
+       4.9,
+       3,
+       48,
+       "out"
+      ],
+      [
+       "w3+0.2",
+       0.3,
+       13,
+       2.0,
+       0,
+       4,
+       9,
+       6,
+       72,
+       "slam"
+      ]
+     ]
+    },
+    {
+     "at": "w4-0.04",
+     "on": null,
+     "keys": [
+      [
+       0,
+       -5,
+       22,
+       1.2,
+       0,
+       4,
+       12,
+       14,
+       84
+      ],
+      [
+       "w4+0.5",
+       -3,
+       30,
+       1.0,
+       0,
+       4,
+       30,
+       -7,
+       96,
+       "slam"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So now there were two of them.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     -21,
+     -8,
+     -14
+    ],
+    "mayor": [
+     21,
+     -8,
+     14
+    ],
+    "tess": [
+     -3,
+     74,
+     0
+    ],
+    "ben2": [
+     4,
+     78,
+     0
+    ]
+   },
+   "sizes": {
+    "sis": 18,
+    "mayor": 16.5
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       -20,
+       -20
+      ],
+      "arms.raise": [
+       38,
+       38
+      ],
+      "torso.pitch": 10,
+      "head.nod": 4
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       -20,
+       -20
+      ],
+      "arms.raise": [
+       38,
+       38
+      ],
+      "torso.pitch": 10,
+      "head.nod": 4
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "tremble",
+     "at": 0,
+     "amount": 0.6
+    },
+    {
+     "who": "mayor",
+     "do": "tremble",
+     "at": 0,
+     "amount": 0.6
+    },
+    {
+     "who": "tess",
+     "do": "run",
+     "at": "w2",
+     "to": [
+      -4,
+      120
+     ]
+    },
+    {
+     "who": "ben2",
+     "do": "run",
+     "at": "w3",
+     "to": [
+      4,
+      120
+     ]
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "ben2",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       6,
+       100,
+       1.4,
+       0,
+       0,
+       40,
+       -8,
+       74
+      ],
+      [
+       "w4",
+       1,
+       94,
+       1.4,
+       0,
+       0,
+       46,
+       2,
+       78,
+       "smooth"
+      ]
+     ]
+    },
+    {
+     "at": "w4-0.03",
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       108,
+       84,
+       0,
+       -4,
+       74,
+       0,
+       58
+      ],
+      [
+       "w6+0.4",
+       0,
+       84,
+       84,
+       0,
+       -4,
+       74,
+       5,
+       60,
+       "slam"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "They smashed the shops.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     -15,
+     6,
+     0
+    ],
+    "mayor": [
+     15,
+     -2,
+     0
+    ]
+   },
+   "sizes": {
+    "sis": 16,
+    "mayor": 15
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       168,
+       168
+      ],
+      "arms.raise": [
+       -20,
+       -20
+      ],
+      "head.nod": -16
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       168,
+       168
+      ],
+      "arms.raise": [
+       -20,
+       -20
+      ],
+      "head.nod": -16
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       -15,
+       -10,
+       46
+      ],
+      [
+       "w1-0.12",
+       -15,
+       5,
+       40
+      ],
+      [
+       "w1+0.06",
+       -15,
+       6,
+       0
+      ]
+     ],
+     "style": "stand"
+    },
+    {
+     "who": "mayor",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       15,
+       -14,
+       60
+      ],
+      [
+       "w3-0.16",
+       15,
+       -3,
+       42
+      ],
+      [
+       "w3+0.04",
+       15,
+       -2,
+       0
+      ]
+     ],
+     "style": "stand"
+    }
+   ],
+   "props": [
+    {
+     "prop": "town_shop_toys",
+     "pos": [
+      -15,
+      16,
+      0
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       -15,
+       16,
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "w1+0.05",
+       -15,
+       16,
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "w1+0.10",
+       -15,
+       16,
+       0,
+       0,
+       0,
+       1.12,
+       0.35
+      ],
+      [
+       "w1+0.17",
+       -15,
+       16,
+       0,
+       0,
+       0,
+       1.2,
+       0.07
+      ]
+     ],
+     "name": "shops"
+    },
+    {
+     "prop": "town_shop_burger",
+     "pos": [
+      15,
+      8,
+      0
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       15,
+       8,
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "w3+0.03",
+       15,
+       8,
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "w3+0.08",
+       15,
+       8,
+       0,
+       0,
+       0,
+       1.12,
+       0.35
+      ],
+      [
+       "w3+0.15",
+       15,
+       8,
+       0,
+       0,
+       0,
+       1.2,
+       0.07
+      ]
+     ],
+     "name": "shop"
+    },
+    {
+     "prop": "roof_bits",
+     "pos": [
+      -15,
+      8,
+      4
+     ],
+     "show": "w1+0.05",
+     "hide": "w1+0.95",
+     "path": [
+      [
+       "w1+0.05",
+       -15,
+       8,
+       0,
+       4,
+       0,
+       0.25
+      ],
+      [
+       "w1+0.17",
+       -15,
+       8,
+       40,
+       16.0,
+       20,
+       1.19
+      ],
+      [
+       "w1+0.55",
+       -15,
+       8,
+       80,
+       24,
+       60,
+       1.9549999999999998
+      ],
+      [
+       "w1+0.95",
+       -15,
+       8,
+       120,
+       8.0,
+       110,
+       2.8899999999999997
+      ]
+     ]
+    },
+    {
+     "prop": "roof_bits",
+     "pos": [
+      15,
+      0,
+      4
+     ],
+     "show": "w3+0.03",
+     "hide": "w3+0.93",
+     "path": [
+      [
+       "w3+0.03",
+       15,
+       0,
+       0,
+       4,
+       0,
+       0.25
+      ],
+      [
+       "w3+0.15",
+       15,
+       0,
+       40,
+       17.2,
+       20,
+       1.26
+      ],
+      [
+       "w3+0.53",
+       15,
+       0,
+       80,
+       26,
+       60,
+       2.07
+      ],
+      [
+       "w3+0.93",
+       15,
+       0,
+       120,
+       8.4,
+       110,
+       3.06
+      ]
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       -4,
+       50,
+       2.0,
+       -13,
+       8,
+       24,
+       10,
+       86
+      ],
+      [
+       "w1",
+       -6,
+       48,
+       1.8,
+       -14,
+       8,
+       24,
+       4,
+       84
+      ],
+      [
+       "w1+0.35",
+       -8,
+       45,
+       1.8,
+       -14,
+       8,
+       28,
+       -7,
+       90,
+       "slam"
+      ]
+     ]
+    },
+    {
+     "at": "w3-0.12",
+     "on": null,
+     "keys": [
+      [
+       0,
+       6,
+       50,
+       2.0,
+       12,
+       0,
+       30,
+       -10,
+       88
+      ],
+      [
+       "w3+0.4",
+       9,
+       40,
+       1.8,
+       14,
+       0,
+       30,
+       8,
+       92,
+       "slam"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "They smashed the school.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     -14,
+     -12,
+     0
+    ],
+    "mayor": [
+     14,
+     -14,
+     0
+    ]
+   },
+   "sizes": {
+    "sis": 15,
+    "mayor": 14
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       168,
+       168
+      ],
+      "arms.raise": [
+       -20,
+       -20
+      ],
+      "head.nod": -16
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       168,
+       168
+      ],
+      "arms.raise": [
+       -20,
+       -20
+      ],
+      "head.nod": -16
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       -14,
+       -22,
+       60
+      ],
+      [
+       "w3-0.18",
+       -14,
+       -13,
+       48
+      ],
+      [
+       "w3+0.02",
+       -14,
+       -12,
+       0
+      ]
+     ],
+     "style": "stand"
+    },
+    {
+     "who": "mayor",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       14,
+       -24,
+       72
+      ],
+      [
+       "w3-0.12",
+       14,
+       -15,
+       56
+      ],
+      [
+       "w3+0.10",
+       14,
+       -14,
+       0
+      ]
+     ],
+     "style": "stand"
+    }
+   ],
+   "props": [
+    {
+     "prop": "town_school",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "w3+0.02",
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "w3+0.07",
+       0,
+       0,
+       0,
+       0,
+       0,
+       1.12,
+       0.35
+      ],
+      [
+       "w3+0.14",
+       0,
+       0,
+       0,
+       0,
+       0,
+       1.2,
+       0.07
+      ]
+     ],
+     "name": "school"
+    },
+    {
+     "prop": "roof_bits",
+     "pos": [
+      -14,
+      -10,
+      6
+     ],
+     "show": "w3+0.02",
+     "hide": "w3+1.02",
+     "path": [
+      [
+       "w3+0.02",
+       -14,
+       -10,
+       0,
+       6,
+       0,
+       0.25
+      ],
+      [
+       "w3+0.14",
+       -14,
+       -10,
+       40,
+       21.6,
+       20,
+       1.54
+      ],
+      [
+       "w3+0.57",
+       -14,
+       -10,
+       80,
+       32,
+       60,
+       2.53
+      ],
+      [
+       "w3+1.02",
+       -14,
+       -10,
+       120,
+       11.2,
+       110,
+       3.74
+      ]
+     ]
+    },
+    {
+     "prop": "roof_bits",
+     "pos": [
+      14,
+      -10,
+      6
+     ],
+     "show": "w3+0.1",
+     "hide": "w3+1.10",
+     "path": [
+      [
+       "w3+0.1",
+       14,
+       -10,
+       0,
+       6,
+       0,
+       0.25
+      ],
+      [
+       "w3+0.22",
+       14,
+       -10,
+       40,
+       21.6,
+       20,
+       1.54
+      ],
+      [
+       "w3+0.65",
+       14,
+       -10,
+       80,
+       32,
+       60,
+       2.53
+      ],
+      [
+       "w3+1.10",
+       14,
+       -10,
+       120,
+       11.2,
+       110,
+       3.74
+      ]
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       20,
+       56,
+       2.0,
+       0,
+       -6,
+       17,
+       -9,
+       80
+      ],
+      [
+       "w3-0.06",
+       10,
+       58,
+       2.0,
+       0,
+       -6,
+       24,
+       4,
+       82,
+       "out"
+      ],
+      [
+       "w3+0.45",
+       2,
+       54,
+       2.0,
+       0,
+       -8,
+       32,
+       -6,
+       92,
+       "slam"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "All the kids cheered.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     -22,
+     -22,
+     -8
+    ],
+    "mayor": [
+     22,
+     -24,
+     8
+    ],
+    "nora": [
+     -3.6,
+     40,
+     8
+    ],
+    "theo": [
+     3.6,
+     40,
+     -8
+    ],
+    "kai": [
+     -6.6,
+     36,
+     14
+    ],
+    "rosa": [
+     6.6,
+     36,
+     -14
+    ],
+    "jax": [
+     0,
+     37,
+     0
+    ],
+    "tess": [
+     -9.6,
+     34,
+     12
+    ]
+   },
+   "sizes": {
+    "sis": 15,
+    "mayor": 14,
+    "nora": 0.85,
+    "theo": 0.85,
+    "kai": 0.85,
+    "rosa": 0.85,
+    "jax": 0.9,
+    "tess": 0.75
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       120,
+       120
+      ],
+      "arms.raise": [
+       22,
+       22
+      ],
+      "torso.pitch": 8
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       120,
+       120
+      ],
+      "arms.raise": [
+       22,
+       22
+      ],
+      "torso.pitch": 8
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "tremble",
+     "at": 0,
+     "amount": 0.6
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0.0,
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0.03,
+     "pose": "both_arms_up",
+     "face": "grin",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0.06,
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "rosa",
+     "do": "pose",
+     "at": 0.09,
+     "pose": "both_arms_up",
+     "face": "grin",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0.12,
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": 0.15,
+     "pose": "both_arms_up",
+     "face": "grin",
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "hop",
+     "at": 0.05
+    },
+    {
+     "who": "nora",
+     "do": "hop",
+     "at": 0.47
+    },
+    {
+     "who": "theo",
+     "do": "hop",
+     "at": 0.11
+    },
+    {
+     "who": "theo",
+     "do": "hop",
+     "at": 0.53
+    },
+    {
+     "who": "kai",
+     "do": "hop",
+     "at": 0.16999999999999998
+    },
+    {
+     "who": "kai",
+     "do": "hop",
+     "at": 0.59
+    },
+    {
+     "who": "rosa",
+     "do": "hop",
+     "at": 0.22999999999999998
+    },
+    {
+     "who": "rosa",
+     "do": "hop",
+     "at": 0.6499999999999999
+    },
+    {
+     "who": "jax",
+     "do": "hop",
+     "at": 0.29
+    },
+    {
+     "who": "jax",
+     "do": "hop",
+     "at": 0.71
+    },
+    {
+     "who": "tess",
+     "do": "hop",
+     "at": 0.35
+    },
+    {
+     "who": "tess",
+     "do": "hop",
+     "at": 0.77
+    }
+   ],
+   "props": [
+    {
+     "prop": "town_rubble",
+     "pos": [
+      0,
+      4,
+      0
+     ],
+     "name": "rubble",
+     "scale": 1.8
+    },
+    {
+     "prop": "homework",
+     "pos": [
+      -3,
+      38,
+      7
+     ],
+     "path": [
+      [
+       0,
+       -3,
+       38,
+       0,
+       5,
+       0
+      ],
+      [
+       1.4,
+       -5,
+       39,
+       200,
+       9,
+       300
+      ]
+     ]
+    },
+    {
+     "prop": "homework",
+     "pos": [
+      3,
+      38,
+      7
+     ],
+     "path": [
+      [
+       0,
+       3,
+       38,
+       0,
+       4,
+       0
+      ],
+      [
+       1.4,
+       6,
+       40,
+       260,
+       10,
+       200
+      ]
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       -3,
+       51,
+       1.2,
+       0,
+       36,
+       5.4,
+       -10,
+       78
+      ],
+      [
+       "w3",
+       1.5,
+       49.4,
+       1.3,
+       0,
+       36,
+       5.6,
+       6,
+       74,
+       "out"
+      ],
+      [
+       "w3+0.6",
+       2.4,
+       50,
+       1.4,
+       0,
+       36,
+       6.4,
+       9,
+       78,
+       "lin"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I yelled, \"I'm sorry!\" But she couldn't hear me. I was the size of a crumb.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     0,
+     0,
+     0
+    ],
+    "me": [
+     7,
+     24,
+     0
+    ]
+   },
+   "sizes": {
+    "sis": 18,
+    "me": 0.62
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       -20,
+       -20
+      ],
+      "arms.raise": [
+       38,
+       38
+      ],
+      "torso.pitch": 10,
+      "head.nod": 4
+     },
+     "face": "rage",
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "look",
+     "at": "w5",
+     "turn": -14,
+     "nod": 0
+    },
+    {
+     "who": "sis",
+     "do": "look",
+     "at": "w7",
+     "turn": 14
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w5",
+     "face": "mad"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       140,
+       140
+      ],
+      "arms.twist": [
+       30,
+       30
+      ],
+      "head.nod": -24
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "tremble",
+     "at": 0,
+     "until": "w3+0.3",
+     "amount": 1.6
+    },
+    {
+     "who": "me",
+     "do": "turn",
+     "at": "w8+0.1",
+     "yaw": 180
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w0",
+     "pose": {
+      "arms.raise": [
+       44,
+       44
+      ],
+      "arms.swing": [
+       0,
+       0
+      ],
+      "head.nod": -20
+     },
+     "face": "sorry",
+     "keep": true
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       6.2,
+       29.4,
+       1.0,
+       7,
+       22,
+       3.8,
+       10,
+       72
+      ],
+      [
+       "w2",
+       6.6,
+       28.6,
+       1.2,
+       7,
+       22,
+       3.6,
+       -5,
+       66,
+       "out"
+      ],
+      [
+       "w3+0.2",
+       8.4,
+       33,
+       0.7,
+       5,
+       12,
+       17,
+       4,
+       92,
+       "slam"
+      ]
+     ]
+    },
+    {
+     "at": "w4",
+     "on": null,
+     "keys": [
+      [
+       0,
+       27,
+       36,
+       84,
+       0,
+       2,
+       80,
+       6,
+       62
+      ],
+      [
+       "w8+0.2",
+       10,
+       42,
+       84,
+       0,
+       2,
+       80,
+       -4,
+       60,
+       "smooth"
+      ]
+     ]
+    },
+    {
+     "at": "w9",
+     "on": null,
+     "keys": [
+      [
+       0,
+       11,
+       30,
+       8,
+       7,
+       24,
+       1,
+       0,
+       50
+      ],
+      [
+       "w12",
+       11,
+       36,
+       46,
+       7,
+       19,
+       4,
+       5,
+       56,
+       "slam"
+      ],
+      [
+       "w15+0.4",
+       10,
+       38,
+       66,
+       6,
+       17,
+       4,
+       9,
+       56,
+       "out"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So I climbed. Up her shoe.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "sis": [
+     0,
+     0,
+     0
+    ],
+    "me": [
+     9,
+     10.2,
+     180
+    ]
+   },
+   "sizes": {
+    "sis": 18,
+    "me": 0.8
+   },
+   "still": [
+    "sis"
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "face",
+     "at": 0,
+     "face": "mad"
+    },
+    {
+     "who": "me",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       9,
+       17,
+       0.1
+      ],
+      [
+       "w1",
+       9,
+       11,
+       0.1
+      ],
+      [
+       "w2",
+       9,
+       9.9,
+       1.2
+      ],
+      [
+       "w3",
+       9,
+       9.7,
+       5
+      ],
+      [
+       "w5+0.35",
+       9,
+       9.7,
+       13.5
+      ]
+     ],
+     "style": "stand",
+     "yaw": 180
+    },
+    {
+     "who": "me",
+     "do": "climb",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "mad"
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       22,
+       19,
+       1.4,
+       8,
+       9,
+       5,
+       9,
+       72
+      ],
+      [
+       "w2+0.3",
+       20,
+       17,
+       2.4,
+       8,
+       9,
+       5,
+       -3,
+       66,
+       "out"
+      ]
+     ]
+    },
+    {
+     "at": "w3",
+     "on": null,
+     "keys": [
+      [
+       0,
+       13.5,
+       21,
+       1.0,
+       8,
+       9.5,
+       11,
+       -10,
+       78
+      ],
+      [
+       "w5+0.35",
+       12.5,
+       18,
+       2.0,
+       8,
+       9.5,
+       15,
+       6,
+       76,
+       "smooth"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Up her sleeve.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "sis": [
+     0,
+     0,
+     0
+    ],
+    "me": [
+     27,
+     9.8,
+     180
+    ]
+   },
+   "sizes": {
+    "sis": 18,
+    "me": 0.8
+   },
+   "still": [
+    "sis"
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "face",
+     "at": 0,
+     "face": "mad"
+    },
+    {
+     "who": "me",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       27,
+       9.7,
+       50
+      ],
+      [
+       1.0,
+       27,
+       9.7,
+       62
+      ]
+     ],
+     "style": "stand",
+     "yaw": 180
+    },
+    {
+     "who": "me",
+     "do": "climb",
+     "at": 0
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       42,
+       20,
+       64,
+       25,
+       9,
+       55,
+       10,
+       70
+      ],
+      [
+       0.95,
+       40,
+       19,
+       70,
+       25,
+       9,
+       61,
+       -6,
+       64,
+       "out"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "All the way to the end of her nose.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "sis": [
+     0,
+     0,
+     0
+    ],
+    "me": [
+     0,
+     13.6,
+     180
+    ]
+   },
+   "sizes": {
+    "sis": 18,
+    "me": 0.8
+   },
+   "still": [
+    "sis"
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "face",
+     "at": 0,
+     "face": "mad"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w8",
+     "face": "crosseyed"
+    },
+    {
+     "who": "me",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       6.5,
+       11.4,
+       72
+      ],
+      [
+       "w5-0.05",
+       5.0,
+       11.4,
+       80.5
+      ],
+      [
+       "w5+0.08",
+       3.4,
+       12.6,
+       83.6
+      ],
+      [
+       "w7",
+       0,
+       13.6,
+       81.3
+      ]
+     ],
+     "style": "stand",
+     "yaw": 180
+    },
+    {
+     "who": "me",
+     "do": "climb",
+     "at": 0,
+     "until": "w5"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w7",
+     "pose": "hips",
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "turn",
+     "at": "w8",
+     "yaw": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "mad"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w8",
+     "face": "smug"
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       20,
+       30,
+       74,
+       3,
+       10,
+       78,
+       -9,
+       62
+      ],
+      [
+       "w3",
+       15,
+       32,
+       78,
+       3,
+       10,
+       80,
+       4,
+       58,
+       "out"
+      ]
+     ]
+    },
+    {
+     "at": "w5-0.05",
+     "on": null,
+     "keys": [
+      [
+       0,
+       -8,
+       30,
+       88,
+       1,
+       11,
+       81,
+       8,
+       52
+      ],
+      [
+       "w8+0.4",
+       -2.5,
+       36,
+       84,
+       0,
+       11,
+       81.4,
+       -3,
+       50,
+       "out"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "She looked at me. She took a huge breath.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "sis": [
+     0,
+     0,
+     0
+    ],
+    "me": [
+     0,
+     13.6,
+     0
+    ]
+   },
+   "sizes": {
+    "sis": 18,
+    "me": 0.8
+   },
+   "flying": {
+    "me": 101.62499999999999
+   },
+   "still": [
+    "sis"
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "face",
+     "at": 0,
+     "face": "crosseyed"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w5",
+     "face": "crossmad"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w8",
+     "face": "crosseyed"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w3",
+     "face": "worried"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w7",
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "turn",
+     "at": "w1",
+     "yaw": 118
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w7",
+     "pose": {
+      "arms.swing": [
+       70,
+       110
+      ],
+      "arms.raise": [
+       50,
+       50
+      ],
+      "torso.pitch": 24
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "tremble",
+     "at": "w7",
+     "amount": 2.4
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       44,
+       83,
+       0,
+       10,
+       82,
+       0,
+       46
+      ],
+      [
+       "w2",
+       0,
+       40,
+       83,
+       0,
+       10,
+       82,
+       0,
+       44,
+       "lin"
+      ]
+     ]
+    },
+    {
+     "at": "w3-0.04",
+     "on": null,
+     "keys": [
+      [
+       0,
+       -9.5,
+       16.5,
+       83.6,
+       1.5,
+       12.6,
+       83.0,
+       -6,
+       48
+      ],
+      [
+       "w4-0.1",
+       -8.6,
+       16.2,
+       83.6,
+       1.5,
+       12.6,
+       83.0,
+       2,
+       46,
+       "lin"
+      ]
+     ]
+    },
+    {
+     "at": "w4",
+     "on": null,
+     "keys": [
+      [
+       0,
+       -15,
+       27,
+       79,
+       0,
+       11,
+       81,
+       8,
+       58
+      ],
+      [
+       "w7",
+       -12,
+       27,
+       79,
+       0,
+       11,
+       81,
+       3,
+       54,
+       "out"
+      ],
+      [
+       "w8+0.7",
+       -9,
+       23,
+       79.6,
+       0,
+       11,
+       81,
+       -8,
+       58,
+       "in"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And I did my worst dance ever.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "sis": [
+     0,
+     0,
+     0
+    ],
+    "me": [
+     0,
+     13.6,
+     0
+    ]
+   },
+   "sizes": {
+    "sis": 18,
+    "me": 0.8
+   },
+   "flying": {
+    "me": 101.62499999999999
+   },
+   "still": [
+    "sis"
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "face",
+     "at": 0,
+     "face": "crossmad"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w5+0.2",
+     "face": "crosseyed"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "sorry"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w2",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w6+0.7",
+     "face": "grin"
+    },
+    {
+     "who": "me",
+     "do": "dance",
+     "at": "w2"
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       1.4,
+       22,
+       84.6,
+       0,
+       13.6,
+       83.6,
+       10,
+       46
+      ],
+      [
+       "w4",
+       0.4,
+       21,
+       84.2,
+       0,
+       13.6,
+       83.4,
+       -4,
+       44,
+       "out"
+      ]
+     ]
+    },
+    {
+     "at": "w5",
+     "on": null,
+     "keys": [
+      [
+       0,
+       -6,
+       25,
+       81,
+       0,
+       12,
+       83.0,
+       -12,
+       58
+      ],
+      [
+       "w6",
+       -4,
+       27,
+       80.5,
+       0,
+       12,
+       82.6,
+       4,
+       60,
+       "out"
+      ]
+     ]
+    },
+    {
+     "at": "w6+0.35",
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       39,
+       84,
+       0,
+       10,
+       82,
+       0,
+       46
+      ],
+      [
+       "w6+1.0",
+       0,
+       37,
+       84,
+       0,
+       10,
+       82,
+       0,
+       45,
+       "lin"
+      ]
+     ]
+    },
+    {
+     "at": "w6+1.05",
+     "on": null,
+     "keys": [
+      [
+       0,
+       5,
+       21,
+       86,
+       0,
+       13.6,
+       83.2,
+       12,
+       52
+      ],
+      [
+       "w6+1.8",
+       2,
+       20,
+       85,
+       0,
+       13.6,
+       83.2,
+       -9,
+       48,
+       "smooth"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then I slipped, and landed in a giant bogey.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "sis": [
+     0,
+     0,
+     0
+    ],
+    "me": [
+     0,
+     13.6,
+     0
+    ]
+   },
+   "sizes": {
+    "sis": 18,
+    "me": 0.8
+   },
+   "still": [
+    "sis"
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "face",
+     "at": 0,
+     "face": "crosseyed"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w4",
+     "face": "blank"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w8+0.3",
+     "face": "crosseyed"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w2",
+     "face": "scream"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w4",
+     "face": "dizzy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w8",
+     "face": "sorry"
+    },
+    {
+     "who": "me",
+     "do": "soar",
+     "at": 0,
+     "path": [
+      [
+       0,
+       0,
+       13.6,
+       81.3
+      ],
+      [
+       "w2",
+       0,
+       13.6,
+       81.3
+      ],
+      [
+       "w2+0.18",
+       1.2,
+       16.2,
+       82.89999999999999
+      ],
+      [
+       "w3",
+       1.4,
+       17.0,
+       80.3
+      ],
+      [
+       "w4",
+       1.5,
+       15.8,
+       72.39999999999999
+      ],
+      [
+       "w4+0.15",
+       1.5,
+       15.700000000000001,
+       71.6
+      ],
+      [
+       "w4+0.35",
+       1.5,
+       15.700000000000001,
+       72.5
+      ],
+      [
+       "w7",
+       1.5,
+       15.700000000000001,
+       72.19999999999999
+      ]
+     ],
+     "style": "stand",
+     "yaw": 0
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w2",
+     "pose": {
+      "arms.swing": [
+       150,
+       40
+      ],
+      "arms.raise": [
+       50,
+       60
+      ],
+      "lleg.swing": 60,
+      "rleg.swing": -20,
+      "torso.roll": 34
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "arms.swing": [
+       20,
+       20
+      ],
+      "arms.raise": [
+       78,
+       78
+      ],
+      "lleg.raise": 26,
+      "rleg.raise": 26,
+      "torso.roll": 10
+     },
+     "face": null,
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "giant_bogey",
+     "pos": [
+      1.5,
+      13.3,
+      77.6
+     ],
+     "name": "bogey",
+     "path": [
+      [
+       0,
+       1.5,
+       13.3,
+       0,
+       77.6,
+       0,
+       1
+      ],
+      [
+       "w4",
+       1.5,
+       13.3,
+       0,
+       77.6,
+       0,
+       1
+      ],
+      [
+       "w4+0.12",
+       1.5,
+       13.3,
+       0,
+       77.6,
+       0,
+       1,
+       1.35
+      ],
+      [
+       "w4+0.3",
+       1.5,
+       13.3,
+       0,
+       77.6,
+       0,
+       1,
+       0.9
+      ],
+      [
+       "w4+0.45",
+       1.5,
+       13.3,
+       0,
+       77.6,
+       0,
+       1,
+       1.1
+      ],
+      [
+       9,
+       1.5,
+       13.3,
+       0,
+       77.6,
+       0,
+       1,
+       1.05
+      ]
+     ]
+    },
+    {
+     "prop": "bogey_splat",
+     "pos": [
+      1.5,
+      15.3,
+      74.6
+     ],
+     "show": "w4",
+     "hide": "w4+0.6",
+     "path": [
+      [
+       "w4",
+       1.5,
+       15.3,
+       0,
+       74.6,
+       0,
+       0.5
+      ],
+      [
+       "w4+0.25",
+       1.5,
+       16.3,
+       0,
+       74.6,
+       0,
+       2.2
+      ],
+      [
+       "w4+0.6",
+       1.5,
+       17.3,
+       0,
+       70.6,
+       0,
+       3.2
+      ]
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       -3,
+       23,
+       85,
+       0.4,
+       13.6,
+       83,
+       8,
+       52
+      ],
+      [
+       "w2+0.1",
+       -3,
+       22,
+       83,
+       0.6,
+       14.6,
+       83,
+       -9,
+       56,
+       "out"
+      ],
+      [
+       "w3",
+       -4,
+       24,
+       77,
+       1,
+       15.6,
+       80,
+       -14,
+       66,
+       "smooth"
+      ]
+     ]
+    },
+    {
+     "at": "w4-0.1",
+     "on": null,
+     "keys": [
+      [
+       0,
+       5,
+       27,
+       71,
+       1.5,
+       14,
+       74.5,
+       12,
+       62
+      ],
+      [
+       "w4+0.25",
+       3,
+       25,
+       72.6,
+       1.5,
+       14,
+       74.6,
+       -5,
+       54,
+       "slam"
+      ],
+      [
+       "w8",
+       2.4,
+       24,
+       73,
+       1.5,
+       14,
+       74.8,
+       -3,
+       50,
+       "lin"
+      ]
+     ]
+    },
+    {
+     "at": "w8-0.04",
+     "on": null,
+     "keys": [
+      [
+       0,
+       1.4,
+       21,
+       74,
+       1.5,
+       14,
+       74.6,
+       6,
+       44
+      ],
+      [
+       "w8+0.35",
+       1.4,
+       22,
+       74.4,
+       1.5,
+       13,
+       75.6,
+       0,
+       46,
+       "out"
+      ],
+      [
+       "w8+1.2",
+       0.8,
+       37,
+       80,
+       0.6,
+       10,
+       79.6,
+       0,
+       48,
+       "smooth"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "She laughed so hard, she shrank all the way back down.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     0,
+     0,
+     0
+    ],
+    "me": [
+     3.1,
+     0.4,
+     12
+    ]
+   },
+   "sizes": {
+    "sis": 18,
+    "me": 0.62
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       50,
+       50
+      ],
+      "arms.raise": [
+       22,
+       22
+      ],
+      "torso.pitch": -8,
+      "head.nod": -10
+     },
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "laugh",
+     "at": 0,
+     "until": "w9"
+    },
+    {
+     "who": "me",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "show",
+     "at": "w5"
+    },
+    {
+     "who": "sis",
+     "do": "grow",
+     "at": "w5",
+     "to": 12,
+     "dur": 0.22
+    },
+    {
+     "who": "sis",
+     "do": "grow",
+     "at": "w6",
+     "to": 6,
+     "dur": 0.22
+    },
+    {
+     "who": "sis",
+     "do": "grow",
+     "at": "w8",
+     "to": 2.4,
+     "dur": 0.2
+    },
+    {
+     "who": "sis",
+     "do": "grow",
+     "at": "w10-0.05",
+     "to": 0.8,
+     "dur": 0.25
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": "w9",
+     "pose": {
+      "arms.swing": [
+       66,
+       66
+      ],
+      "arms.twist": [
+       40,
+       40
+      ],
+      "torso.pitch": 12
+     },
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "laugh",
+     "at": "w10"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "dizzy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w10+0.45",
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       30,
+       30
+      ]
+     },
+     "face": null,
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "bogey_splat",
+     "pos": [
+      3.1,
+      0.7,
+      1.9
+     ],
+     "scale": 0.36,
+     "show": "w5",
+     "name": "slime"
+    },
+    {
+     "prop": "town_rubble",
+     "pos": [
+      -30,
+      -26,
+      0
+     ]
+    },
+    {
+     "prop": "town_rubble",
+     "pos": [
+      26,
+      -34,
+      0
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       10,
+       40,
+       72,
+       0,
+       4,
+       80,
+       -9,
+       64
+      ],
+      [
+       "w3",
+       -8,
+       38,
+       74,
+       0,
+       4,
+       80,
+       8,
+       60,
+       "smooth"
+      ]
+     ]
+    },
+    {
+     "at": "w4",
+     "on": null,
+     "keys": [
+      [
+       0,
+       16,
+       116,
+       46,
+       0,
+       0,
+       50,
+       8,
+       60
+      ],
+      [
+       "w6",
+       10,
+       72,
+       26,
+       0,
+       0,
+       32,
+       -4,
+       62,
+       "smooth"
+      ],
+      [
+       "w9",
+       4,
+       24,
+       4,
+       1,
+       0,
+       6,
+       4,
+       62,
+       "smooth"
+      ],
+      [
+       "w10+0.3",
+       1.5,
+       11.6,
+       2.8,
+       1.5,
+       0,
+       2.7,
+       0,
+       50,
+       "out"
+      ],
+      [
+       "w10+1",
+       1.5,
+       11,
+       2.8,
+       1.5,
+       0,
+       2.7,
+       0,
+       49,
+       "lin"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I even bought her a new cake. Everything was perfect.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "sis": [
+     -1.75,
+     -1.2,
+     -8
+    ],
+    "me": [
+     1.6,
+     -1.0,
+     8
+    ]
+   },
+   "sizes": {
+    "sis": 0.8,
+    "me": 0.62
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w5",
+     "face": "love"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w9",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w7",
+     "face": "joy"
+    },
+    {
+     "who": "sis",
+     "do": "hop",
+     "at": "w6"
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": "w5",
+     "pose": "both_arms_up",
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 60,
+      "larm.swing": 60
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w7",
+     "pose": "both_arms_up",
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "hop",
+     "at": "w9"
+    },
+    {
+     "who": "me",
+     "do": "hop",
+     "at": "w9+0.1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "workbench",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "scale": 0.5,
+     "name": "table"
+    },
+    {
+     "prop": "cake",
+     "pos": [
+      0,
+      1.2,
+      1.2
+     ],
+     "name": "cake",
+     "path": [
+      [
+       0,
+       0,
+       1.2,
+       0,
+       1.2,
+       0,
+       0.1
+      ],
+      [
+       "w2",
+       0,
+       1.2,
+       0,
+       1.2,
+       0,
+       0.1
+      ],
+      [
+       "w2+0.12",
+       0,
+       1.2,
+       30,
+       1.2,
+       0,
+       0.72
+      ],
+      [
+       "w2+0.25",
+       0,
+       1.2,
+       50,
+       1.2,
+       0,
+       0.56
+      ],
+      [
+       9,
+       0,
+       1.2,
+       120,
+       1.2,
+       0,
+       0.56
+      ]
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       1.0,
+       12.4,
+       2.2,
+       0,
+       0,
+       2.6,
+       -7,
+       52
+      ],
+      [
+       "w6+0.3",
+       -0.4,
+       10.6,
+       2.4,
+       0,
+       0,
+       2.5,
+       4,
+       48,
+       "out"
+      ]
+     ]
+    },
+    {
+     "at": "w7",
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       13,
+       3.0,
+       0,
+       0,
+       3.0,
+       0,
+       46
+      ],
+      [
+       "w9+0.6",
+       0,
+       11,
+       3.0,
+       0,
+       0,
+       2.9,
+       0,
+       46,
+       "lin"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then Mum came home,",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mom": [
+     0,
+     30,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0,
+      24
+     ]
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w3+0.15",
+     "face": "blank"
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       -1.8,
+       17.4,
+       4.6,
+       0,
+       27,
+       4.4,
+       5,
+       50
+      ],
+      [
+       "w3+0.4",
+       -0.4,
+       18.4,
+       4.8,
+       0,
+       26,
+       4.8,
+       0,
+       46,
+       "lin"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "and saw the house.",
+   "set": "giant_town",
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "sis": [
+     "nose:#f3c3a2",
+     "short_fringe"
+    ]
+   },
+   "place": {
+    "mom": [
+     0,
+     38,
+     180
+    ],
+    "sis": [
+     -2.0,
+     12,
+     0
+    ],
+    "me": [
+     1.9,
+     12.4,
+     0
+    ]
+   },
+   "sizes": {
+    "sis": 0.8,
+    "me": 0.62
+   },
+   "do": [
+    {
+     "who": "sis",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "at": "w3+0.6",
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w3+0.6",
+     "face": "terror"
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": 0,
+     "pose": "wave",
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "at": "w3+0.6",
+     "pose": {
+      "arms.raise": [
+       12,
+       12
+      ],
+      "head.nod": -24
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ]
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w3+0.62",
+     "nod": -30
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w3+0.55",
+     "face": "mad"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w3+1.0",
+     "face": "rage"
+    },
+    {
+     "who": "mom",
+     "do": "tremble",
+     "at": "w3+0.45",
+     "amount": 1.6
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w3+1.0",
+     "pose": {
+      "arms.swing": [
+       120,
+       120
+      ],
+      "arms.raise": [
+       22,
+       22
+      ],
+      "torso.pitch": 8
+     },
+     "face": null,
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "grow",
+     "at": "w3+0.95",
+     "to": 3,
+     "dur": 0.25
+    },
+    {
+     "who": "mom",
+     "do": "grow",
+     "at": "w3+1.25",
+     "to": 11,
+     "dur": 0.5
+    }
+   ],
+   "props": [
+    {
+     "prop": "town_house",
+     "pos": [
+      0,
+      -2,
+      0
+     ],
+     "name": "house",
+     "path": [
+      [
+       0,
+       0,
+       -2,
+       0,
+       -2.0,
+       7,
+       1,
+       0.62
+      ],
+      [
+       9,
+       0,
+       -2,
+       0,
+       -2.0,
+       7,
+       1,
+       0.62
+      ]
+     ]
+    },
+    {
+     "prop": "town_rubble",
+     "pos": [
+      -11,
+      3,
+      0
+     ],
+     "scale": 0.7
+    },
+    {
+     "prop": "town_rubble",
+     "pos": [
+      12,
+      2,
+      0
+     ],
+     "scale": 0.7
+    },
+    {
+     "prop": "town_roof",
+     "pos": [
+      15,
+      10,
+      2
+     ],
+     "name": "roof",
+     "path": [
+      [
+       0,
+       17,
+       8,
+       40,
+       5,
+       72
+      ],
+      [
+       9,
+       17,
+       8,
+       40,
+       5,
+       72
+      ]
+     ]
+    },
+    {
+     "prop": "cake",
+     "pos": [
+      1.9,
+      13.6,
+      1.9
+     ],
+     "scale": 0.6
+    }
+   ],
+   "cams": [
+    {
+     "at": 0,
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       22,
+       4.0,
+       0,
+       6,
+       3.6,
+       0,
+       50
+      ],
+      [
+       "w3",
+       0,
+       44,
+       9.6,
+       0,
+       6,
+       4.6,
+       0,
+       44,
+       "slam"
+      ],
+      [
+       "w3+0.45",
+       0,
+       45,
+       9.8,
+       0,
+       6,
+       4.6,
+       0,
+       44,
+       "lin"
+      ]
+     ]
+    },
+    {
+     "at": "w3+0.47",
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       32.4,
+       4.4,
+       0,
+       38,
+       4.9,
+       0,
+       44
+      ],
+      [
+       "w3+0.95",
+       0,
+       33,
+       4.6,
+       0,
+       38,
+       4.8,
+       0,
+       38,
+       "lin"
+      ]
+     ]
+    },
+    {
+     "at": "w3+0.97",
+     "on": null,
+     "keys": [
+      [
+       0,
+       0,
+       6.6,
+       2.2,
+       0,
+       38,
+       14,
+       12,
+       80
+      ],
+      [
+       "w3+1.7",
+       0,
+       5.0,
+       1.6,
+       0,
+       38,
+       32,
+       -6,
+       84,
+       "slam"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

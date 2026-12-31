@@ -176,6 +176,21 @@ for aname, items in (data.get("worn") or {}).items():
     import proplib
     for it in items:
         kind, _, arg = it.partition(":")
+        if kind == "short_fringe":                   # cut the hair off the face, so the eyes show
+            import bmesh
+            for ob in [o for o in rigs[aname]["parts"]["Head"].children if o.type == "MESH"]:
+                bm = bmesh.new()
+                bm.from_mesh(ob.data)
+                top = float(arg or 0.4)
+                bm_f = []
+                for f_ in bm.faces:
+                    c_ = f_.calc_center_median()
+                    if c_.y > 0.25 and abs(c_.x) < 0.5 and c_.z < top - 0.5 * c_.x ** 2:
+                        bm_f.append(f_)
+                bmesh.ops.delete(bm, geom=bm_f, context="FACES")
+                bm.to_mesh(ob.data)
+                bm.free()
+            continue
         for part, root in proplib.wear(kind, arg, rigs[aname]["parts"]):
             root.parent = rigs[aname]["parts"][part]
             for o in [root] + list(root.children_recursive):
@@ -550,6 +565,7 @@ if DOF > 0:
 
 # ------------------------------------------------------------------ keyframes (one per frame for everything)
 dof_log = []
+SIZED = {n for fr in frames for n, st in fr["actors"].items() if "size" in st}
 for i, fr in enumerate(frames):
     f = i + 1
     c = fr["cam"]
@@ -580,6 +596,9 @@ for i, fr in enumerate(frames):
         r.rotation_euler = (0, 0, st["yaw"])
         r.keyframe_insert("location", frame=f)
         r.keyframe_insert("rotation_euler", frame=f)
+        if name in SIZED:
+            r.scale = (st.get("size", 1.0),) * 3
+            r.keyframe_insert("scale", frame=f)
         r.hide_render = not st.get("vis", True)
         r.keyframe_insert("hide_render", frame=f)
         for part, e in st["joints"].items():
@@ -668,6 +687,13 @@ os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
 print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
+# the first picture after Blender starts has the wrong faces: draw a tiny one of the next frame and throw it away
+scene.frame_set(scene.frame_start + 1)
+scene.render.resolution_percentage, _path = 10, scene.render.filepath
+scene.render.filepath = os.path.join(outdir, "_warmup")
+bpy.ops.render.render(write_still=True)
+os.remove(os.path.join(outdir, "_warmup.png"))
+scene.render.resolution_percentage, scene.render.filepath = 100, _path
 STILLS = opt("--stills", None)                       # "--stills 3,40,77": only these frames (bounce/tools/stills.py)
 if STILLS:
     for f_ in (int(v) for v in STILLS.split(",")):
