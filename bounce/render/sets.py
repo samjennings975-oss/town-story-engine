@@ -89,6 +89,28 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
     ambient=dict(color="#b48ad8", strength=0.55),
     sky=[(0.0, "#ffcf8a"), (0.05, "#ff9a62"), (0.2, "#e2607a"), (0.55, "#6a4aa8"), (1.0, "#2d2a6e")],
     clouds=[(0.5, "#d9879a"), (0.75, "#ffd2a8")])
+LOOKS["red_sky"] = dict(LOOKS["dusk"], exposure=0.05, sat=1.0, contrast=0.1, bloom=0.7, bloom_threshold=0.8,   # the end of the world
+    haze=dict(color="#d6281c", start=45.0, scale=120.0, max=0.8),
+    sun=dict(energy=2.8, elev=30.0, az=-30.0, color="#ffa588", angle=2.5),
+    ambient=dict(color="#9a6aa8", strength=0.7),
+    sky=[(0.0, "#ffb03a"), (0.06, "#ff5a24"), (0.25, "#d01c1c"), (0.6, "#6e0b1e"), (1.0, "#2a0612")],
+    clouds=[(0.5, "#7a1020"), (0.75, "#ff7a3a")])
+LOOKS["lonely"] = dict(LOOKS["day"], exposure=-0.12, sat=0.62, contrast=0.07, bloom=0.2,          # the same places with nobody left
+    haze=dict(color="#b9c6d2", start=45.0, scale=130.0, max=0.8),
+    sun=dict(energy=1.7, elev=34.0, az=-40.0, color="#dfe8f5", angle=6.0),
+    ambient=dict(color="#8fa4c8", strength=0.66),
+    sky=[(0.0, "#c9d3dc"), (0.1, "#aebccb"), (0.5, "#8799b0"), (1.0, "#66799a")],
+    clouds=[(0.5, "#9aa7b8"), (0.75, "#cdd6df")])
+LOOKS["dawn"] = dict(LOOKS["dusk"], exposure=0.05, sat=1.05, bloom=0.5,                           # sunrise after a long night
+    haze=dict(color="#f4b98c", start=70.0, scale=190.0, max=0.62),
+    sun=dict(energy=3.0, elev=16.0, az=-48.0, color="#ffc98c", angle=2.5),
+    ambient=dict(color="#93a0e0", strength=0.6),
+    sky=[(0.0, "#ffe3a6"), (0.05, "#ffb878"), (0.18, "#ee8f8c"), (0.5, "#7f86c8"), (1.0, "#3f529a")],
+    clouds=[(0.5, "#c98fa6"), (0.75, "#ffdcb4")])
+LOOKS["hall_lonely"] = dict(LOOKS["hall"], exposure=-0.05, sat=0.62, contrast=0.08, ambient=dict(color="#93a8d4", strength=0.6), lights=0.55)
+LOOKS["room_lonely"] = dict(LOOKS["room"], exposure=0.1, sat=0.68, ambient=dict(color="#a8b8dc", strength=0.62), lights=0.6)
+LOOKS["studio_day"] = dict(LOOKS["room"], exposure=0.1, bloom=0.4, window="#8fcaf5")
+LOOKS["studio_dark"] = dict(LOOKS["room"], exposure=0.0, sat=0.95, contrast=0.08, bloom=0.7, bloom_threshold=0.8, ambient=dict(color="#6f7cc4", strength=0.62), lights=0.4)
 LOOKS["underwater"] = dict(    # the river bed: everything sinks into blue, soft light from above
     exposure=0.15, sat=1.1, contrast=0.04, lift=(0.0, 0.01, 0.03),
     bloom=0.5, bloom_threshold=0.85, bloom_size=0.6,

@@ -12,7 +12,8 @@ Reads <clip_dir>/voices.json:
   wobble  pitch shake, in semitones
   gap     quiet time after the line (room for the action on screen)
   A line may override any of these, "say" (what is spoken, when it differs from the caption in "text"), "db"
-  (louder / quieter), "scream": seconds (a wobbling shriek instead of speech), "hold": seconds (stretch a one-word "Ah!") and "far": true (far away, echoing).
+  (louder / quieter), "scream": seconds (a wobbling shriek instead of speech), "hold": seconds (stretch a one-word "Ah!") "far": true (far away, echoing)
+          and "radio": true (out of a small old radio).
 
 Writes audio/vo.wav (48 kHz), script.txt and timings.json. Every line is timed on its own, before its voice is
 changed, so the captions stay exact however silly the voice is. Recordings are kept in audio/takes, so changing a
@@ -182,6 +183,15 @@ def far(s):
     return out.astype(np.float32)
 
 
+def radio(s):
+    """Out of a small old radio: no bass, no top, a little rough, on a bed of soft crackle."""
+    from scipy.signal import butter, sosfilt
+    rng = np.random.default_rng(len(s))
+    y = np.tanh(sosfilt(butter(3, [330, 3400], "band", fs=SR, output="sos"), s) * 4) * 0.3
+    hiss = sosfilt(butter(2, [900, 5000], "band", fs=SR, output="sos"), rng.normal(size=len(s))) * 0.006
+    return (y + hiss).astype(np.float32)
+
+
 def level(s, db):
     """Same loudness for every voice (speech parts only), then db louder or quieter."""
     w = int(0.05 * SR)
@@ -216,6 +226,8 @@ def main(clip, redo=()):
             T = [[0.0, dur]] if c.get("hold") else N.fill(align(a16, toks), toks, dur)
             if any(k in c for k in ("pitch", "size", "flat", "wobble")):
                 s = change(s, c.get("pitch", 1), c.get("size", 1), c.get("flat", 1), c.get("wobble", 0), c.get("rate", 6))
+        if c.get("radio"):
+            s = radio(s / np.abs(s).max())
         s = level(s, c.get("db", 0))
         if c.get("far"):
             s = far(s) * 0.5

@@ -322,7 +322,8 @@
    "need": [
     "set:dining_room",
     "set:cafeteria",
-    "prop:table"
+    "prop:table",
+    "set:kitchen"
    ]
   },
   {
@@ -866,7 +867,10 @@
     "mic"
    ],
    "need": [
-    "prop:microphone"
+    "prop:microphone",
+    "prop:microphone",
+    "held:hand_mic",
+    "prop:desk_mic"
    ]
   },
   {
@@ -885,7 +889,8 @@
    ],
    "need": [
     "prop:cereal_bowl",
-    "set:dining_room"
+    "set:dining_room",
+    "set:kitchen"
    ]
   },
   {
@@ -1149,6 +1154,51 @@
    ],
    "need": [
     "prop:power_machine_billion"
+   ]
+  },
+  {
+   "words": [
+    "radio",
+    "radios"
+   ],
+   "need": [
+    "prop:radio",
+    "prop:radios",
+    "held:old_radio",
+    "set:radio_room"
+   ]
+  },
+  {
+   "words": [
+    "tower"
+   ],
+   "need": [
+    "set:radio_hill"
+   ]
+  },
+  {
+   "words": [
+    "hill"
+   ],
+   "need": [
+    "set:radio_hill"
+   ]
+  },
+  {
+   "words": [
+    "chair"
+   ],
+   "need": [
+    "set:kitchen",
+    "set:dining_room"
+   ]
+  },
+  {
+   "words": [
+    "cake"
+   ],
+   "need": [
+    "prop:cake"
    ]
   }
  ]
