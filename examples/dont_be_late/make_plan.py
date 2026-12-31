@@ -100,9 +100,9 @@ HB = m0
 beat("This giant is about to eat my little brother.", RED, wear=PACK, place={BRO: [0, 44, 180]}, do=kick(BRO, 0, 2.3),
      giant=dict(at=GATE, start=pose(UPLOOK, A0, dict(aLr=48, aLe=50, aLs=20)), moves=[[0, dict(jaw=84, nod=-38), 1.0, "smooth"], ["@little", A1, .8, "smooth"], ["@brother+0.3", dict(jaw=30), .2, "in"]]),
      grab=[dict(what=BRO, keys=[[0, "handR", HANG]])],
-     cams=[cam(0, [0, 12, 12, 3, -1, 42, 30, 14, 96], ["@about", 7, 26, 14, -1, 43, 38, -7, 86, "out"]),
+     cams=[cam(0, [0, 13, 8, 24, -1, 43, 38, 14, 82], ["@about", 8, 18, 38, -1, 43, 42, -7, 70, "out"]),
            cam("@about", [0, 7, 30, 58, 0, 43.5, 40, -16, 66], ["@little-0.03", 4.5, 33, 55, -.3, 43.5, 39.5, 12, 62, "in"]),
-           cam("@little-0.03", [0, .6, -8.5, 1.2, 0, 0, .2, 8, 60], ["@brother", .2, -5.6, .9, 0, 0, .4, -6, 62, "slam"], ["@brother+0.6", 0, -4.6, .8, 0, 0, .4, -9, 66, "lin"], on=BRO)])
+           cam("@little-0.03", [0, .6, -9.5, 2.2, 0, 0, 1.5, 8, 62], ["@brother", .2, -7.0, 2.0, 0, 0, 1.9, -6, 64, "slam"], ["@brother+0.6", 0, -6.2, 1.9, 0, 0, 1.9, -9, 66, "lin"], on=BRO)])
 # 1 ---------------------------------------------------------------------------- the rule
 RUN = {"zoe": (-3, 14), "theo": (3, 9), "nora": (0, 22), "kai": (5, 19)}
 beat("In this town, when the school bell rings,", DAY, place={k: [x, y, 180] for k, (x, y) in RUN.items()},
@@ -254,8 +254,8 @@ beat("He picked up my brother by his backpack. And he opened his mouth.", RED, w
      giant=dict(at=G16, start=pose(LOOM, PK, dict(lean=52)), moves=[[0, PK, .22, "in"], ["@picked+0.12", PH, .55, "out"], ["@opened-0.05", PO, .75, "smooth"]]),
      grab=[dict(what=BRO, wait=1, keys=[["@picked+0.14", "handR", [0, 0, -2.2]], ["@picked+0.45", "handR", HANG]])],
      cams=[cam(0, [0, 5, 15, 1.0, 0, 26, 4, -10, 76], ["@picked+0.12", 3.5, 16.5, .9, 0, 26, 5, 8, 74, "slam"], ["@my", 4, 17, .8, 0, 30, 24, -8, 92, "out"]),
-           cam("@my", [0, 2.2, -8.8, 1.8, 0, 0, .6, 10, 58], ["@by", 1.2, -7.0, .6, 0, 0, .3, -7, 58, "slam"], ["@backpack-0.1", -1.0, -6.6, .4, 0, 0, .3, -9, 58, "lin"], on=BRO),
-           cam("@backpack-0.1", [0, 6.5, 5.5, 4.4, -.6, .6, .3, 12, 66], ["@and", 5.4, 4.6, 3.4, -.6, .6, .3, -4, 60, "slam"], on=BRO),
+           cam("@my", [0, 2.2, -9.2, 2.4, 0, 0, 1.6, 10, 60], ["@by", 1.2, -7.8, 1.6, 0, 0, 1.6, -7, 60, "slam"], ["@backpack-0.1", -1.0, -7.4, 1.4, 0, 0, 1.6, -9, 60, "lin"], on=BRO),
+           cam("@backpack-0.1", [0, 6.5, 5.5, 4.4, -.4, .6, .9, 12, 70], ["@and", 5.6, 4.9, 3.6, -.4, .6, 1.0, -4, 66, "slam"], on=BRO),
            cam("@and", [0, 11, 17, 34, 0, 38, 33, 8, 70], ["@opened+0.12", 9, 20, 34, 0, 38, 33, -7, 72, "out"]),
            cam("@opened+0.12", [0, 9, 13, 43, -1, 36, 34, 9, 72], ["@mouth+0.3", 6, 14, 42, -1, 36, 34, -7, 66, "lin"], ["@mouth+1.1", 3, 17, 40, -1, 36, 33.5, -12, 72, "in"])])
 # 17 --------------------------------------------------------------------------- the rule
