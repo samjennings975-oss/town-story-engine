@@ -214,7 +214,7 @@ beat("Up her sleeve.", TOWN, place={SIS: [0, 0, 0], ME: [27, 9.8, 180]}, sizes={
 # 23
 NX, NY, NZ = 0, 13.6, 81.3                                                          # the end of her nose (top)
 beat("All the way to the end of her nose.", TOWN, place={SIS: [0, 0, 0], ME: [NX, NY, 180]}, sizes={SIS: BIG, ME: .8}, **ST,
-     do=[*face(SIS, (0, "mad"), ("@nose", "crosseyed")), soar(ME, [0, 6.5, 11.4, 72], ["@end-0.05", 5.0, 11.4, 80.5], ["@end+0.08", 3.4, 12.6, 83.6], ["@her", NX, NY, NZ], yaw=180), do(ME, "climb", 0, until="@end"), pose(ME, "@her", "hips"), do(ME, "turn", "@nose", yaw=0), *face(ME, (0, "mad"), ("@nose", "smug"))],
+     do=[*face(SIS, (0, "mad"), ("@nose", "crosseyed")), soar(ME, [0, 6.5, 11.4, 72], ["@end-0.05", 5.0, 11.4, 80.5], ["@end+0.08", 3.4, 12.6, 83.6], ["@her", NX, NY, NZ], yaw=180), do(ME, "climb", 0, until="@end"), pose(ME, "@her", "hips"), soar(ME, ["@nose", NX, NY, NZ], ["@nose+0.1", NX, NY, NZ + 1.2], ["@nose+0.2", NX, NY, NZ], yaw=0), *face(ME, (0, "mad"), ("@nose", "smug"))],
      cams=[cam(0, [0, 20, 30, 74, 3, 10, 78, -9, 62], ["@to", 15, 32, 78, 3, 10, 80, 4, 58, "out"]),
            cam("@end-0.05", [0, -8, 30, 88, 1, 11, 81, 8, 52], ["@nose+0.4", -2.5, 36, 84, 0, 11, 81.4, -3, 50, "out"])])
 # 24 ----------------------------------------------------------------------------------------- face to face

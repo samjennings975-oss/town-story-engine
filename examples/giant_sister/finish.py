@@ -6,6 +6,7 @@ smears, speed lines, shock rings, dust, slamming captions, loud music and noises
     .venv/bin/python examples/giant_sister/finish.py --sheet out.jpg [n per beat] [beats, e.g. 3,7]
     .venv/bin/python examples/giant_sister/finish.py --stills 1,40,90 dir     (frame numbers from 0)
     .venv/bin/python examples/giant_sister/finish.py --sound sound.wav
+    .venv/bin/python examples/giant_sister/finish.py --thumb thumbnail.jpg
     .venv/bin/python examples/giant_sister/finish.py out.mp4
 
 Growing, shrinking and giant footsteps are read from the plan, so their shakes and noises always sit on the picture."""
@@ -71,13 +72,14 @@ SPLAT, FREEZE, BACK = w(26, "landed"), w(25, "ever", .35), w(25, "ever", 1.05)
 LOOK, MUM = w(30, "house", .47), w(30, "house", .95)
 # when, what, strength, where in the 3D scene (a name = that actor's feet)
 HITS = [(w(0, "feet", .10), "hit", .6, None), (w(2, "stood"), "stab", 1, (.55, 1.15, .1)), (ROOF, "boom", 1, (0, -9, 15)), (w(4, "homework", -.02), "hit", .5, None), (w(6, "shrink"), "land", .5, "dex"),
-        (CEIL, "boom", 1, (0, -9, 15)), (w(12, "clouds"), "hit", .7, None), (KICK, "big", 1.0, (0, 20, 5)), (w(14, "stop"), "hit", .5, None), (w(16, "two"), "land", .9, None),
+        (CEIL, "boom", 1, (0, -9, 15)), (w(12, "clouds"), "hit", .7, None), (KICK, "big", 1.0, (0, 20, 5)), (w(14, "stop"), "hit", .5, None), (w(16, "two"), "hit", .9, None),
         (SHOP1, "boom", .9, (-15, 14, 1)), (SHOP2, "big", .9, (15, 6, 1)), (SCHOOL, "big", 1.2, (0, 0, 1)), (w(20, "yelled"), "hit", .4, None), (w(24, "me"), "hit", .4, None),
         (w(26, "slipped"), "hit", .5, None), (SPLAT, "splat", 1, (1.5, 14, 74)), (w(30, "house", 1.27), "big", .8, None)]
 SHAKE = dict(hit=26, stab=34, boom=54, land=44, big=80, splat=40, step=30, grow=22)
 LOUD = {"two": 0xFFD21F, "hundred": 0xFFD21F, "fault": 0xFF3B30, "angrier": 0xFF3B30, "bigger": 0xFFD21F, "brick": 0xFF3B30, "roof": 0xFFD21F, "homework": 0xFF3B30, "laugh": 0x5CFFB0, "smallest": 0x33E1FF, "cake": 0xFF7AC0,
         "ceiling": 0xFFD21F, "clouds": 0x33E1FF, "kicked": 0xFF3B30, "bus": 0xFFD21F, "stop": 0xFF3B30, "angry": 0xFF3B30, "smashed": 0xFF3B30, "shops": 0xFFD21F, "school": 0xFFD21F, "cheered": 0x5CFFB0,
         "sorry": 0x33E1FF, "crumb": 0x33E1FF, "nose": 0xFFD21F, "huge": 0x33E1FF, "worst": 0xFF3B30, "dance": 0xFF7AC0, "slipped": 0xFF3B30, "giant": 0x8BEA3A, "bogey": 0x8BEA3A, "laughed": 0x5CFFB0, "shrank": 0x33E1FF, "perfect": 0x5CFFB0, "house": 0xFF3B30}
+ROOMS = {2, 4, 7, 9, 10}                              # bright indoor walls: hold the whites back
 QUIET = {5, 7, 9, 29}                                 # small plain captions, no effects: the silences make the loud parts loud
 JOLTS = [(a, SHAKE[k] * g) for a, k, g, _ in HITS] + [(a, SHAKE["step"] * (.35 if i == 5 else 1)) for a, i, _ in STEPS] + [(a, SHAKE["grow"] * min(1.6, .5 + s / 12)) for a, i, _, r, s in GROW if s > r]
 
@@ -109,12 +111,12 @@ GRADE = {}
 
 def grade(kind):
     if kind not in GRADE:
-        s = dict(day=1.24, night=1.15, sad=.75)[kind]
+        s = dict(day=1.24, night=1.15, sad=.75, room=1.2)[kind]
         lr, lg, lb = .3 * (1 - s), .59 * (1 - s), .11 * (1 - s)
         m = [lr + s, lg, lb, 0, 0, lr, lg + s, lb, 0, 0, lr, lg, lb + s, 0, 0, 0, 0, 0, 1, 0]
         x = np.linspace(0, 1, 256)
         c = x + .10 * np.sin(2 * np.pi * (x - .5)) * .8                                       # deeper darks, brighter lights
-        r, g, b = (c * .92, c * .92, c * 1.03 + .02 * (1 - x)) if kind == "night" else (c * 1.03, c * 1.01, c)
+        r, g, b = (c * .92, c * .92, c * 1.03 + .02 * (1 - x)) if kind == "night" else (c * .9, c * .885, c * .875) if kind == "room" else (c * 1.03, c * 1.01, c)
         t = [[int(255 * clamp(v)) for v in q] for q in (r, g, b)]
         GRADE[kind] = skia.ColorFilters.Compose(skia.TableColorFilter.MakeARGB(list(range(256)), *t), skia.ColorFilters.Matrix(m))
     return GRADE[kind]
@@ -139,7 +141,7 @@ def whip(n):
     """How much the camera is rushing: the pictures right after a cut, and right before one, smear."""
     k = 0.0
     for c, i in CUTS:
-        if i in QUIET or c == 0 or abs(c / FPS - FREEZE) < .1 or abs(c / FPS - LOOK) < .1:
+        if i in QUIET or c == 0 or abs(c / FPS - FREEZE) < .1 or abs(c / FPS - BACK) < .1 or abs(c / FPS - LOOK) < .1:
             continue
         if 0 <= n - c < 3:
             k = max(k, (1, .55, .2)[n - c])
@@ -172,7 +174,7 @@ def text(c, s, x, y, size, col, edge=0x08040F, tilt=0.0, k=1.0, a=1.0, face=None
 
 # caption heights on the 1920-high picture: beat -> height, or {shot number: height}, where the usual place would cover a face
 USUAL = 1390
-PLACE = {}
+PLACE = {4: {1: 1540}, 7: {1: 1600}, 9: {0: 1640, 1: 1500}, 15: {0: 1640}, 16: {0: 1640}, 23: 1640, 24: {2: 1640}, 25: {1: 330, 2: 330}, 30: {0: 1570}}
 
 
 def caption(c, t):
@@ -192,7 +194,7 @@ def caption(c, t):
         n = int(round(t * FPS))
         y = y.get(sum(1 for f, q in CUTS if q == i and f <= n) - 1, USUAL)
     if i in QUIET:                                         # the quiet jokes: small and plain
-        text(c, word if word in ("I", "I'm") else word.lower(), 540, y, 96, 0xFFFFFF, face=SOFT)
+        text(c, word if word in ("I", "I'm") else word.lower(), 540, y, 128, 0xFFFFFF, face=SOFT)
         return
     col = LOUD.get(word.lower(), 0xFFFFFF)
     big = col != 0xFFFFFF
@@ -203,7 +205,7 @@ def caption(c, t):
         size = 270
     if i == 20 and word.lower() == "crumb":                # said by someone the size of one
         size = 90
-    text(c, word.upper(), 540, y, size, col, tilt=tilt, k=pop, wide=900)
+    text(c, word.upper(), 540, y, size, col, tilt=tilt, k=pop, wide=820)
 
 
 _page = {}
@@ -230,7 +232,7 @@ def picture(n):
     c.clear(0xFF000000)
     jx, jy, jr, jz = jolt(t)
     sm = whip(n)
-    kind = "night" if i == 8 else "sad" if i == 5 or FREEZE <= t < BACK or i == 30 and t < MUM else "day"
+    kind = "night" if i == 8 else "sad" if i == 5 or FREEZE <= t < BACK or i == 30 and t < MUM else "room" if i in ROOMS else "day"
     cx, cy = 540, 900
     c.save()
     c.translate(540 + jx, 960 + jy)
@@ -302,6 +304,12 @@ def picture(n):
             x, y, r = rnd(q, 1) * W, 200 + rnd(q, 2) * 900 + 200 * s, 26 * math.sin(math.pi * s) * (.5 + rnd(q, 4))
             for a in (0, 1):
                 c.drawLine(x - r * (1 - a), y - r * a, x + r * (1 - a), y + r * a, pen(0xFFF3B0, 6, .9 * math.sin(math.pi * s), ADD))
+    v = t - w(13, "town", .15)
+    if i == 13 and 0 <= v < .45:                           # the bus lands: a tiny twinkle in the distance
+        g = spot(13, k, (14, 560, 330))
+        for a in range(4):
+            q, z_ = a * math.pi / 4, (130 if a % 2 == 0 else 60) * math.sin(math.pi * v / .45)
+            c.drawLine(g[0] - z_ * math.cos(q), g[1] - z_ * math.sin(q), g[0] + z_ * math.cos(q), g[1] + z_ * math.sin(q), pen(0xFFFFFF, 9))
     for a, q, who in STEPS:                                # giant feet
         v = t - a
         if q == i and 0 <= v < .5 and i != 5:
@@ -323,7 +331,9 @@ def picture(n):
                     c.drawCircle(x, y, r, fill(0x8BEA3A))
                     c.drawCircle(x - r * .3, y - r * .3, r * .3, fill(0xFFFFFF, .7))
                 continue
-            if where or kind in ("stab", "big"):
+            if where is None:                              # only a shake, a noise and a bloom
+                continue
+            if where:
                 hit(c, p[0], p[1], v, 0xFFE0B0, 200 * g, int(a * 10))
             if kind in ("boom", "big", "land"):
                 shock(c, p[0], p[1], v, 0xFFFFFF, 1500, .45, 0, .5)
@@ -337,7 +347,7 @@ def picture(n):
     s.clear(0xFF000000)
     m = [3.2, 0, 0, 0, -2.5, 0, 3.2, 0, 0, -2.5, 0, 0, 3.2, 0, -2.5, 0, 0, 0, 1, 0]
     s.drawImageRect(snap, skia.Rect.MakeWH(270, 480), LINEAR, skia.Paint(ColorFilter=skia.ColorFilters.Matrix(m), ImageFilter=skia.ImageFilters.Blur(8, 8)))
-    c.drawImageRect(page("small", 270, 480).makeImageSnapshot(), skia.Rect.MakeWH(W, H), LINEAR, skia.Paint(BlendMode=ADD, Alphaf=.12))
+    c.drawImageRect(page("small", 270, 480).makeImageSnapshot(), skia.Rect.MakeWH(W, H), LINEAR, skia.Paint(BlendMode=ADD, Alphaf=.05 if kind == "room" else .12))
     c.drawPaint(shaded(skia.GradientShader.MakeRadial((540, 960), 1240, [0, 0, rgb(0x08030C, .6 if kind == "night" else .32)], [0, .55, 1])))
     if t >= MUM:                                           # Mum turns the whole picture red
         c.drawPaint(shaded(skia.GradientShader.MakeRadial((540, 900), 1300, [0, rgb(0xC01010, .1), rgb(0xC01010, .55)], [0, .5, 1]), a=ramp(t, MUM, MUM + .3)))
@@ -552,6 +562,32 @@ def sound(path):
     sf.write(path[:-4] + "_voice.wav", m.vo[:len(o)], SR)
 
 
+def loudness(path):
+    """How loud a sound file is overall. One fixed gain keeps the quiet moments quiet (loudnorm would lift them)."""
+    r = subprocess.run(["ffmpeg", "-i", path, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+
+
+def thumbnail(path, n=None):
+    """The boy on her nose, with a few huge words."""
+    im = raw(START[23] + 42 if n is None else n)[1]
+    pg = skia.Surface(W, H)
+    c = pg.getCanvas()
+    c.save()
+    c.translate(540, 900)
+    c.scale(1.1, 1.1)
+    c.translate(-540, -840)
+    c.drawImageRect(im, skia.Rect.MakeWH(W, H), SMOOTH, skia.Paint(ColorFilter=grade("day")))
+    c.restore()
+    radial(c, 540, 860, 760, 0xFFFFFF, 3, 60, .8)
+    c.drawPaint(shaded(skia.GradientShader.MakeRadial((540, 900), 1200, [0, 0, rgb(0x200010, .6)], [0, .6, 1])))
+    text(c, "MY SISTER IS", 540, 190, 150, 0xFFFFFF, tilt=-3, wide=960)
+    text(c, "200 FEET", 540, 1560, 270, 0xFFD21F, tilt=-4, wide=1000)
+    text(c, "TALL!", 540, 1770, 200, 0xFF3B30, tilt=-4, wide=1000)
+    from PIL import Image
+    Image.fromarray(pg.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3]).save(path, quality=92)
+
+
 def part(job):
     a, b, path = job
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-threads", "1", "-preset", "fast", "-crf", "18",
@@ -566,16 +602,17 @@ def part(job):
 def unpack(src):
     """The beats drawn on the laptop -> frames, after checking that none is missing, short or broken."""
     import shutil
-    bad = []
-    for i in range(len(BEATS)):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(i):
         d = "%s/segs/%d/frames" % (CLIP, i)
         shutil.rmtree(d, ignore_errors=True)
         os.makedirs(d)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "%s/ls_%02d.mp4" % (src, i), "-fps_mode", "passthrough", d + "/%04d.png"], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "%s/ls_%02d.mp4" % (src, i), "-fps_mode", "passthrough", "-compression_level", "1", d + "/%04d.png"], check=True)
         n = len(os.listdir(d))
-        if n != START[i + 1] - START[i]:
-            bad.append("beat %d has %d frames, expected %d" % (i, n, START[i + 1] - START[i]))
-    print("\n".join(bad) or "all beats complete")
+        return None if n == START[i + 1] - START[i] else "beat %d has %d frames, expected %d" % (i, n, START[i + 1] - START[i])
+    with ThreadPoolExecutor(3) as ex:
+        print("\n".join(m for m in ex.map(one, range(len(BEATS))) if m) or "all beats complete")
 
 
 def bakes():
@@ -621,6 +658,8 @@ if __name__ == "__main__":
         os.makedirs(sys.argv[3], exist_ok=True)
         for n in map(int, sys.argv[2].split(",")):
             Image.fromarray(picture(n)).save("%s/%04d.png" % (sys.argv[3], n))
+    elif sys.argv[1] == "--thumb":
+        thumbnail(sys.argv[2])
     elif sys.argv[1] == "--sound":
         sound(sys.argv[2])
     else:
@@ -633,6 +672,6 @@ if __name__ == "__main__":
             sound(tmp + "/sound.wav")
             files = r.get()
         open(tmp + "/list.txt", "w").write("".join("file '%s'\n" % os.path.abspath(f) for f in files))
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", tmp + "/list.txt", "-i", tmp + "/sound.wav", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", tmp + "/list.txt", "-i", tmp + "/sound.wav", "-c:v", "copy", "-af", "volume=%.2fdB,alimiter=limit=0.84:level=false:attack=2:release=60" % (-14 - loudness(tmp + "/sound.wav")), "-ar", "48000", "-c:a", "aac",
                         "-b:a", "256k", "-movflags", "+faststart", o], check=True)
         print("done", o, round(DUR, 2), "s")
