@@ -113,6 +113,15 @@ PROPS = {
     "giant_pencil": dict(size=(8.0, 7.0, 40.0)),
     "giant_eraser": dict(size=(8.0, 7.0, 40.0)),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
+    # gravity stops at three (2026-12-31), built in render/gravity_kit.py
+    "town_tree": dict(size=(9.0, 9.0, 16.0)), "town_tree2": dict(size=(8.0, 8.0, 14.0)),
+    "car_blue": dict(size=(5.4, 11.0, 4.4)), "car_yellow": dict(size=(5.4, 11.0, 4.4)), "car_red": dict(size=(5.4, 11.0, 4.4)),
+    "lamp_post": dict(size=(1.7, 1.7, 12.5)), "town_bench": dict(size=(6.0, 2.0, 3.2)),
+    "sofa": dict(size=(7.4, 4.0, 4.4)), "sofa_belt": dict(size=(7.4, 4.0, 4.4)),
+    "bird": dict(size=(5.0, 3.4, 2.0)),
+    "clock_minute": dict(size=(1.2, 0.6, 7.2)), "clock_hour": dict(size=(1.4, 0.6, 4.9)),
+    "house_open": dict(size=(14.0, 12.0, 9.0)), "roof_a": dict(size=(8.0, 13.4, 5.0)), "roof_b": dict(size=(8.0, 13.4, 5.0)),
+    "sky_town": dict(size=(92.0, 80.0, 50.0)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 

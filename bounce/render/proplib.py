@@ -1133,6 +1133,10 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "fishing_rod fishing_rod_backwards fish fish_blue fish_pink top_hat").split()}
 
 
+import gravity_kit  # noqa: E402  (the floating town)
+BUILDERS.update({n: v[0] for n, v in gravity_kit.PROPS.items()})
+
+
 def build(name, parent=None):
     k = Kit("prop_" + name)
     BUILDERS[name](k)

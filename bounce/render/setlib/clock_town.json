@@ -1,0 +1,10 @@
+{
+  "use": "a town square under a giant clock tower; also seen from high in the sky",
+  "look": "day",
+  "surface": "concrete",
+  "ambience": ["amb_street", 30],
+  "stage": [-20, -4, 20, 8],
+  "regions": [],
+  "lanes": [],
+  "spots": []
+}
