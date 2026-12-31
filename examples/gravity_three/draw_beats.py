@@ -47,6 +47,9 @@ def one(i):
     S = story.build(i)
     data = S.bake(story.FPS)
     n, d = len(data["frames"]), "%s/%02d" % (OUT, i)
+    for who, v in data["frames"][0]["actors"].items():     # the bake gives the very first frame no face: use the next one's
+        if v.get("face") is None and n > 1:
+            v["face"] = data["frames"][1]["actors"][who].get("face")
     cuts = {int(np.ceil(t * story.FPS - 1e-6)) for t, _ in S.cuts}
     os.makedirs(d, exist_ok=True)
     anim.save(data, d + ".json")
