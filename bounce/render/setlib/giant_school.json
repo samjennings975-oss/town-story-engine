@@ -1,0 +1,6 @@
+{
+ "use": "a school with a big bell, a classroom you can see into and jump out of, a gate and the town behind it (the giant story)",
+ "look": "day", "surface": "concrete", "ambience": null,
+ "regions": [[[-200, -20, -4, 29], "grass"], [[4, -20, 200, 29], "grass"], [[-30, -46, -6, -20.4], "wood"]],
+ "stage": [-20, -18, 20, 28], "lanes": [], "spots": []
+}

@@ -112,6 +112,15 @@ PROPS = {
     "school_rubble": dict(size=(22.0, 8.0, 4.6)),
     "giant_pencil": dict(size=(8.0, 7.0, 40.0)),
     "giant_eraser": dict(size=(8.0, 7.0, 40.0)),
+    # the giant who eats latecomers (2026-12-31)
+    "school_bell":  dict(size=(4.4, 4.4, 4.5)),
+    "bell_rope":    dict(size=(0.7, 0.7, 5.5)),
+    "ice_cream_van": dict(size=(8.0, 14.0, 15.0)),
+    "ice_cream":    dict(size=(1.0, 1.0, 2.4), hand=True),
+    "school_bag":   dict(size=(1.6, 1.2, 1.9), hand=True),
+    "door_bar":     dict(size=(0.9, 7.4, 1.2)),
+    "padlock":      dict(size=(0.7, 1.5, 2.0)),
+    "letter":       dict(size=(1.3, 0.1, 0.85), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}

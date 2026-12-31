@@ -911,6 +911,14 @@ def wear(kind, arg, parts):
         for x in (-0.72, 0.72):
             k.box((0.34, 1.3, 0.2), (x, 0, 1.03), c, bevel=0.06, rough=0.9)
         out.append(("Torso", k.root))
+    elif kind == "backpack":
+        k = Kit("wear_backpack")
+        _pack(k, arg or "#e0322f")
+        for o in list(k.root.children):
+            o.location.y -= 1.0
+        for x in (-0.6, 0.6):
+            k.box((0.26, 1.16, 1.3), (x, 0.02, 0.42), "#1f2937", bevel=0.05, rough=0.9)
+        out.append(("Torso", k.root))
     else:
         raise ValueError("unknown thing to wear %r" % kind)
     return out
@@ -1120,6 +1128,82 @@ def power_aura(k):                                    # golden rays standing rou
     S.point((0, 3.2, 3.0), "#ffe08a", 260.0, 1.5).parent = k.root
 
 
+# ------------------------------------------------------------------ the giant who eats latecomers (2026-12-31)
+
+def school_bell(k):                                   # hangs from z = 0; swing it with the path's pitch
+    k.box((0.5, 0.5, 1.0), (0, 0, -0.5), "#3b2a1c", bevel=0.08)
+    k.cyl(0.55, 0.5, (0, 0, -1.1), "#ffc531", rough=0.22)
+    k.sphere(1.25, (0, 0, -1.95), "#ffc531", scale=(1, 1, 0.8), rough=0.22, segs=32)
+    k.cyl(1.95, 1.9, (0, 0, -2.85), "#ffc531", r2=1.2, sides=36, rough=0.22)
+    k.torus(1.95, 0.24, (0, 0, -3.75), "#e29a12", seg=40, rough=0.25)
+    k.sphere(0.55, (0, 0, -4.0), "#5b3018", rough=0.4)
+
+
+def bell_rope(k):                                     # hangs from z = 0
+    k.cyl(0.11, 5.2, (0, 0, -2.6), "#e8d3a2", sides=10, rough=0.95)
+    k.sphere(0.32, (0, 0, -5.2), "#d7263d", rough=0.9)
+
+
+def ice_cream_van(k):                                 # 14 long, front toward +y
+    pink, cream, dark = "#ff7ab8", "#fff4e0", "#1b1b1f"
+    k.box((6.6, 13.6, 2.4), (0, 0, 2.3), pink, bevel=0.35, rough=0.35)
+    k.box((6.6, 9.6, 5.0), (0, -1.9, 5.8), cream, bevel=0.35, rough=0.4)
+    k.box((6.0, 3.0, 2.6), (0, 3.9, 4.5), pink, bevel=0.5, rough=0.35)
+    k.box((5.4, 0.3, 2.0), (0, 5.4, 4.6), "#1f3550", rot=(24, 0, 0), bevel=0.05, rough=0.1)
+    for s in (-1, 1):
+        k.box((0.2, 5.0, 2.4), (s * 3.3, -2.0, 6.2), "#5b2a4a", bevel=0.04)
+        for q in range(5):
+            k.box((1.5, 1.0, 0.25), (s * 3.9, -4.0 + q, 7.7), ("#ff3f7f", "#ffffff")[q % 2], rot=(0, s * 22, 0), bevel=0.04)
+        k.box((0.9, 5.2, 0.2), (s * 3.6, -2.0, 4.9), "#ffffff", bevel=0.04)
+        for y in (-4.2, 4.2):
+            k.cyl(1.35, 0.9, (s * 3.0, y, 1.35), dark, rot=(0, 90, 0), sides=22)
+            k.cyl(0.65, 0.96, (s * 3.0, y, 1.35), "#ffffff", rot=(0, 90, 0), sides=16)
+        k.sphere(0.5, (s * 2.3, 6.75, 2.7), "#fff6cf", scale=(1, 0.4, 1), emit=1.2)
+        k.cyl(0.2, 1.3, (s * 2.0, 2.2, 8.7), "#ffd23f", rot=(-90, 0, 0), r2=0.75, sides=16)      # loudspeakers
+    k.cyl(0.25, 3.0, (0, -2.4, 9.8), "#e2a04e", r2=1.35, sides=12, rough=0.8)                       # the big cone on top
+    k.sphere(1.6, (0, -2.4, 11.9), "#ff9ecb", rough=0.6)
+    k.sphere(1.25, (0, -2.4, 13.4), "#fff4e0", rough=0.6)
+    k.sphere(0.45, (0, -2.4, 14.7), "#e0242b", rough=0.3)
+    t = S_text("ICES", (0, 6.95, 2.2), 1.3, "#ffffff")
+    t.parent = k.root
+
+
+def ice_cream(k):
+    k.cyl(0.06, 1.1, (0, 0, 0.55), "#e2a04e", r2=0.42, sides=12, rough=0.8)
+    k.sphere(0.5, (0, 0, 1.35), "#ff9ecb", rough=0.6)
+    k.sphere(0.38, (0, 0, 1.9), "#fff4e0", rough=0.6)
+    k.sphere(0.14, (0, 0, 2.3), "#e0242b", rough=0.3)
+
+
+def _pack(k, c):
+    k.box((1.6, 0.95, 1.75), (0, 0, 0), c, bevel=0.25, rough=0.8)
+    k.box((1.2, 0.35, 0.8), (0, -0.55, -0.35), "#ffd23f", bevel=0.12, rough=0.8)
+    k.box((1.5, 1.0, 0.5), (0, 0, 0.72), "#1f2937", bevel=0.18, rough=0.8)
+    k.torus(0.28, 0.08, (0, 0.1, 1.05), "#1f2937", rot=(90, 0, 0), seg=16, ring=8)
+
+
+def school_bag(k):
+    _pack(k, "#e0322f")
+
+
+def door_bar(k):                                      # a heavy beam across a door, along y
+    k.box((0.7, 7.4, 0.9), (0, 0, 0), "#7a4a2c", bevel=0.08, rough=0.8)
+    for y in (-3.0, 3.0):
+        k.box((0.85, 0.7, 1.15), (0, y, 0), "#3f4756", bevel=0.05, rough=0.35)
+
+
+def padlock(k):
+    k.box((0.7, 1.5, 1.3), (0, 0, 0.65), "#ffc531", bevel=0.14, rough=0.25)
+    k.torus(0.5, 0.13, (0, 0, 1.45), "#c9d2dd", rot=(0, 90, 0), seg=22, ring=8, rough=0.2)
+    k.cyl(0.18, 0.1, (-0.36, 0, 0.7), "#1b1b1f", rot=(0, 90, 0), sides=12)
+
+
+def letter(k):
+    k.box((1.3, 0.06, 0.85), (0, 0, 0.42), "#fffdf5", bevel=0.02)
+    k.box((0.26, 0.08, 0.26), (0.42, 0.01, 0.62), "#e0242b", bevel=0.01)
+
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -1130,6 +1214,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "toon_school_bit2 school_rubble giant_pencil giant_eraser "
     "meteor bus car baby baby_hero power_machine power_machine_zero power_machine_billion force_shield power_aura "
     "boot boot_skate skate_blade hammer workbench danger_sign ice_crack "
+    "school_bell bell_rope ice_cream_van ice_cream school_bag door_bar padlock letter "
     "fishing_rod fishing_rod_backwards fish fish_blue fish_pink top_hat").split()}
 
 

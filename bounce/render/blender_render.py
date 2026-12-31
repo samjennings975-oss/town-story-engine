@@ -576,6 +576,8 @@ for i, fr in enumerate(frames):
     for name, st in fr["actors"].items():
         rig = rigs[name]
         r = rig["root"]
+        size = data.get("sizes", {}).get(name, 1.0)          # a smaller (or bigger) copy of a character
+        r.scale = (size,) * 3
         r.location = st["loc"]
         r.rotation_euler = (0, 0, st["yaw"])
         r.keyframe_insert("location", frame=f)
@@ -675,5 +677,7 @@ if STILLS:
         scene.render.filepath = os.path.join(outdir, "%04d" % f_)
         bpy.ops.render.render(write_still=True)
 else:
+    scene.frame_set(scene.frame_start)               # the first picture of a run has the wrong faces: draw it once for nothing
+    bpy.ops.render.render(write_still=False)
     bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)

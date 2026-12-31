@@ -124,6 +124,13 @@ LOOKS["night_fire"] = dict(LOOKS["night"], bloom=0.5, night=True,        # a bri
     sun=dict(energy=3.6, elev=42.0, az=-24.0, color="#ffe3cf", angle=2.0),
     ambient=dict(color="#8480cc", strength=0.85),
     night_sky=[(0.0, "#7a3b5e"), (0.08, "#4a2a63"), (0.3, "#241c4e"), (1.0, "#0c0d2b")])
+LOOKS["giant_sky"] = dict(LOOKS["dusk"], exposure=0.12, sat=1.18, bloom=0.4, bloom_threshold=0.9,      # the bell has rung: a red sky, faces still readable
+    haze=dict(color="#e0705a", start=90.0, scale=260.0, max=0.55),
+    sun=dict(energy=3.3, elev=38.0, az=145.0, color="#ffc08a", angle=2.0),
+    ambient=dict(color="#b592e6", strength=0.75),
+    sky=[(0.0, "#ffb347"), (0.06, "#ff7a3c"), (0.22, "#d8344f"), (0.55, "#6b2a86"), (1.0, "#2a1c55")],
+    clouds=[(0.5, "#a8324f"), (0.75, "#ffb37a")])
+LOOKS["giant_day"] = dict(LOOKS["day"], sun=dict(energy=2.9, elev=46.0, az=145.0, color="#fff1dc", angle=2.0))      # the sun on the other side, so the giant's front is lit
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -1278,6 +1285,14 @@ def _sign(p, fps):
 
 
 def prop(p, fps=24):
+    if p.get("kind") == "giant":                     # the town giant (render/giant.py, moves/giant_moves.py)
+        import giant
+        r = giant.build(p["track"])
+        for o in _all_children(r):
+            for t, v in p.get("vis") or []:
+                o.hide_render = not v
+                o.keyframe_insert("hide_render", frame=int(round(t * fps)) + 1)
+        return r
     if p.get("kind") == "sign":
         r = _sign(p, fps)
         obs = _all_children(r)
